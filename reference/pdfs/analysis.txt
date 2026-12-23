@@ -1,0 +1,1775 @@
+### VIDEO 1: Sovereign On-Premise Agentic AI Workbench — Tech Byte — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **SIH26117** — *"Sovereign On-Premise Agentic AI Workbench"* (Theme: Smart Automation – Industrial AI; Target Org: MRPL). Visible at 00:00, 00:12, and 03:18.
+
+2. **Their solution in ≤3 sentences**
+   Tech Byte built a local web-based workbench called "Sovereign AI" tailored for MRPL featuring dual operation modes: "Private Mode" (local RAG over uploaded files/images) and "Global Mode" (URL scraping of public web sources). The system runs local open-weight models (Qwen 2.5) with strict evidence-checking before output, paired with an administrative console for role-based user approval and audit logging. However, it functions fundamentally as a conversational document-QA / RAG chatbot rather than an autonomous agent producing industrial file deliverables.
+
+3. **Tech stack**
+   - **LLM / Inference**: `Qwen2.5-3B-Instruct` (Text LLM), `Qwen2.5-VL-3B` (Vision-Language Model), `BGE-small-en-v1.5` (Embeddings) — visible in status bar at 00:12.
+   - **OCR**: Tesseract OCR (visible in System Status at 00:22).
+   - **Vector Database**: FAISS (`FAISS (storage/company/users)` visible in Security Architecture at 00:20).
+   - **Database & Audit**: MySQL (for audit logging of queries, approvals & web fetches at 00:20).
+   - **Security / Auth**: JWT authentication, Role-Based Access Control (Admin / Operator / Employee), SSRF defense layer (00:20).
+   - **Hosting**: Local workstation instance on `http://127.0.0.1:8000` (macOS client environment).
+
+4. **Demo proof moments**
+   - **00:02 – 00:11 [LIVE DEMO]**: Secure user authentication into the workbench using account `akif`.
+   - **00:18 [MOCKUP / PARTIAL]**: "Vision Analysis" UI tab displayed ("Analyze an equipment image with the local vision model"), but no image is uploaded or analyzed during the recording.
+   - **00:20 [SLIDE CLAIM / UI VIEW]**: "Security & Sovereignty Architecture" view detailing specs: Private Mode (100% on-premise, zero egress levers) vs Global Mode (SSRF-safe fetching), JWT auth, and MySQL logging.
+   - **00:21 – 00:22 [LIVE DEMO]**: "System Status" live service monitor showing green status for LLM, Embedding, Vision, OCR (Tesseract), Vector DB, and Egress Checker.
+   - **00:24 – 00:46 [LIVE DEMO]**: Admin Management Panel live operations: managing user statuses (clicking to enable disabled user `emp_user` at 00:34) and inspecting detailed MySQL audit logs (showing logged task duration `39.154s`, failed SSRF web fetches, and file upload metadata).
+   - **00:54 – 01:56 [LIVE DEMO]**: Document summarization test in Private Mode over `TECH BYTE(SIH 2026).pdf`. In 36.758s, it renders a verified markdown summary with citation references and an expandable step-by-step workflow drawer.
+   - **01:58 – 02:00 [LIVE DEMO]**: Honesty / negative constraint test: Prompting *"what is your name"* against an Aadhaar card context returns an explicit refusal: *"The provided public sources do not contain information on that topic."*
+   - **02:01 – 03:13 [LIVE DEMO]**: Global Mode web ingestion: switches toggle to Global Mode, inputs Wikipedia URL (`https://en.wikipedia.org/wiki/Deep_learning`), vectors the page, and executes QA query in 21.081s.
+   - **03:18 – 03:22 [LIVE DEMO]**: Team Identification modal showing SIH26117 credentials, MRPL org mapping, and Admin role.
+   - **03:25 – 03:27 [LIVE DEMO]**: macOS Control Center opened, revealing an active external Wi-Fi connection.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Served locally on `127.0.0.1:8000` using quantized local models: Qwen2.5-3B, Qwen2.5-VL-3B, BGE-small).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Models are statically assigned: Qwen2.5-3B for text and Qwen2.5-VL-3B for the vision tab; no dynamic heuristic router or task classifier demonstrated live).
+   - (c) Agentic task end-to-end scan→findings→docx: **❌ absent** (Only outputs markdown chat text; no automated file generation or `.docx` artifact produced).
+   - (d) Sandboxed coding task: **❌ absent** (No code execution sandbox, interpreter, or developer agent features shown).
+   - (e) Multimodal understanding: **🟡 claimed only** (Vision tab exists and Aadhaar context text appears in previous chat history, but no live OCR/VLM visual document grounding or inspection workflow is executed).
+   - (f) Proof of no external calls: **🟡 claimed only** (UI includes an "Egress Checker" card, but its disclaimer explicitly reads: *"configured for local processing, not a verified network probe"*. In Global Mode at 02:10–02:30, the laptop actively connects to the public internet over Wi-Fi to scrape Wikipedia).
+
+6. **Their sovereignty story**
+   - They **do NOT** prove zero egress via live packet monitors, socket inspectors, or firewall block rules. 
+   - Their own System Status screen (00:22) admits: *"OFFLINE / LOCAL ONLY (configured for local processing, not a verified network probe)"*.
+   - Architectural claim (00:20): *"External AI: NONE (Zero Egress Levers)"* and *"SSRF Defense: Localhost, private IPs & cloud metadata blocked"*. However, they demonstrate internet access directly from the same workbench session.
+
+7. **Their model-selection story**
+   - **Hardcoded / static**: The workbench displays loaded models in the top bar (`Qwen2.5-3B`, `Qwen2.5-VL-3B`, `BGE-small-en-v1.5`). Queries in the chat window default directly to Qwen2.5-3B without dynamic routing logic or justification logs.
+
+8. **Their agent story**
+   - **Chat wrapper with stepped UI animation**: The dropdown shows steps (*"Request classified"*, *"Ingesting file context"*, *"Retrieving evidence"*, *"Evidence verified"*), but there is no plan→act→observe tool-calling loop, environment modification, or autonomous error-recovery.
+
+9. **Deliverables**
+   - **Chat text only**: Formatted markdown bullet points inside the conversational interface. No `.docx`, `.xlsx`, `.pptx`, or code deliverables are generated or downloadable.
+
+10. **UI quality**
+    - **8/10**: Clean, polished dark-mode interface with clear layout hierarchy, informative status chips, expandable workflow steps, and well-designed admin tables. Points deducted because secondary pages like "Settings" are non-functional placeholders ("Coming soon" at 00:23).
+
+11. **3 strongest points**
+    - **Enterprise Administration & RBAC**: Fully realized user-approval panel with role isolation (Admin, Operator, Employee) and live user toggling.
+    - **Detailed Audit Trail**: Structured event logging recording exact user IDs, timestamps, model latencies (e.g., `39.154s`), task outcomes, and blocked SSRF events.
+    - **Honesty Guardrails**: Refuses to hallucinate when context lacks answers (*"The provided public sources do not contain information on that topic"*).
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero Real Deliverables**: Generates conversational text instead of the mandatory industrial document outputs (`.docx` audit reports, structured tables, or spreadsheets).
+    - **Unenforced & Unproven Sovereignty**: Admits on-screen that their network monitor is *"not a verified network probe"*, and Global Mode actively demonstrates live outbound internet egress.
+    - **Lacks True Agentic Depth**: No coding sandbox, no autonomous tool calling, and no dynamic multi-model routing across distinct task lanes.
+
+13. **Anything novel we should steal/adopt**
+    - **"Agent Workflow" step drawer**: Showing the sequential execution phases (*Request classified → Ingesting context → Retrieving evidence → Evidence verified*) directly above the AI response with token/timing metrics.
+    - **Admin Activity Log Detail view**: Displaying exact model name, elapsed execution time, source document name, and target payload in audit rows.
+    - **Negative-claim gating badge**: An explicit "Evidence Verified" checkmark badge rendered beneath responses to visually reassure enterprise operators of source provenance.
+
+14. **Questions judges asked them**
+    - *Not shown* (Pure screen-recorded walkthrough without a live jury Q&A session).
+
+15. **Threat level: MEDIUM**
+    - *One-line justification*: Highly polished enterprise UI with working local inference, RBAC, and audit logs, but severely vulnerable on core PS requirements: zero real-file deliverables, no coding sandbox, and unverified network isolation.
+
+
+
+### VIDEO 2: CoreOne Workbench — CoreOne / Jatin Garg — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **CoreOne Workbench** — *"Sovereign AI for confidential work"* (SIH26117 adjacent / same problem statement: Sovereign On-Premise Agentic AI Workbench). Visible at 00:00.
+
+2. **Their solution in ≤3 sentences**
+   CoreOne is a local web application (`localhost:3000` with a FastAPI backend) running `Qwen2.5-8B` designed for on-premise document analysis without external network connectivity. It displays a planned agent workflow (*Plan → Act → Reflect → Verify*) that retrieves information from uploaded text files via local RAG and invokes a file-writing tool (`write_output`) to save answers to markdown. It provides basic document library management and static visual badges indicating local, zero-egress status.
+
+3. **Tech stack**
+   - **LLM / Inference**: `Qwen2.5-8B` (displayed in top-right status chip at 00:00).
+   - **Backend**: FastAPI (explicitly exposed in Documents tab at 01:18: *"Live data from the FastAPI documents endpoint"*).
+   - **Frontend**: Next.js / React running on `http://localhost:3000` (Tailwind CSS dark UI).
+   - **Agent Tools**: `rag_search(...)`, `write_output(...)` (visible under Tool Calls at 00:44–01:04).
+   - **Storage**: Local filesystem (`outputs/agent_answer.md`).
+
+4. **Demo proof moments**
+   - **00:00 – 00:39 [UI VIEW / SETUP]**: Displays main dashboard with preloaded document `Jatin_Garg_Resume.pdf` and pre-filled prompt *"Analyze the uploaded document 'Jatin_Garg_Resume.pdf' and provide the key findings."*
+   - **00:40 – 01:04 [STATIC / PRE-RUN RESULT]**: Scrolls down to show a pre-computed "Agent Result" and "Agent Execution" card (Plan, Act, Reflect, Verify) showing tool calls: `rag_search("tell me the Technical skills of Jatin and save the response")` and `write_output("outputs/agent_answer.md")`. *(Note: The "Execute" button is never clicked live in the recording).*
+   - **01:17 – 01:23 [LIVE DEMO]**: "Documents" tab showing the FastAPI endpoint listing uploaded documents (`Jatin_Garg_Resume.pdf`, `agent_answer.md`, `data.json`, `skills_summary.md`) along with chunk counts and delete buttons.
+   - **01:24 – 01:25 [EMPTY STATE]**: "Agent Runs" tab clicked — shows an empty placeholder: *"Agent execution history will appear here."*
+   - **01:26 – 01:35 [SLIDE CLAIM / STATIC LABELS]**: "Security & Audit" tab clicked — displays three static text rows: *"Data Sovereignty: 100% Local"*, *"External Network: Blocked"*, *"Environment: On-Premise"*. No audit trail, logs, or network monitoring tools are present.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Running on `localhost:3000` with local Qwen2.5-8B).
+   - (b) Auto model selection ≥2 task types: **❌ absent** (Hardcoded single model: `Qwen2.5-8B` everywhere).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 claimed only** (Calls a file write tool `write_output("outputs/agent_answer.md")`, but only generates a raw markdown file; does not ingest scans or generate industrial `.docx`/`.xlsx` reports).
+   - (d) Sandboxed coding task: **❌ absent** (Shows a static badge *"Sandbox: Ready"* on the dashboard, but no code sandbox, terminal, or code execution agent is ever shown).
+   - (e) Multimodal understanding: **❌ absent** (Only processes digital text PDF resumes; no VLM, image analysis, or OCR demonstrated).
+   - (f) Proof of no external calls: **🟡 claimed only** (Displays static green chips saying *"ZERO EGRESS"* and *"Blocked"*, but shows no packet monitors, firewall rules, or egress logs).
+
+6. **Their sovereignty story**
+   - They **only SAY "offline"** with static text badges; they do not prove it.
+   - Exact narrator quote (01:27 – 01:38): *"These are the current security features our model has. It is 100% local, it doesn't use any kind of Wi-Fi, it is totally on-premise, no cloud system required. Thank you."*
+   - No iptables rules, network namespace isolation, or live socket dumps are shown.
+
+7. **Their model-selection story**
+   - **Single-model only**: Only `Qwen2.5-8B` is implemented. There is no model router, no classifier, and no multi-model registry.
+
+8. **Their agent story**
+   - **Pre-baked 4-phase representation**: Breaks down the execution visually into *Plan → Act → Reflect → Verify* and renders a generated plan with explicit tool calls (`rag_search`, `write_output`). 
+   - However, this was shown as a static pre-computed result rather than a dynamic, observable autonomous loop with error recovery or multi-turn reasoning.
+
+9. **Deliverables**
+   - **Markdown file only**: Claims to write `outputs/agent_answer.md` and displays markdown text in the UI. No enterprise document deliverables (`.docx`, `.xlsx`, `.pptx`).
+
+10. **UI quality**
+    - **5.5/10**: Clean typography and dark palette, but primarily an incomplete shell. The user does not trigger execution live; the "Agent Runs" tab is empty; the "Security & Audit" tab consists of 3 hardcoded static rows; and the "Sandbox" status is just an ornamental card.
+
+11. **3 strongest points**
+    - **Explicit Agent Architecture Framing**: Prominently labels the *Plan → Act → Reflect → Verify* loop and explicitly lists the "Tool Calls" code snippets on screen.
+    - **File-Writing Tool Call**: Includes an explicit `write_output(...)` tool call, recognizing that agents should produce disk artifacts rather than just stream text.
+    - **8B Parameter Model**: Utilizes `Qwen2.5-8B` rather than a 3B model, providing stronger baseline reasoning for complex prompts.
+
+12. **3 weakest points / exploitable gaps**
+    - **Static, Pre-run Demo**: Never triggers a live run from scratch; displays an already-completed run on a personal developer resume (`Jatin_Garg_Resume.pdf`) rather than an industrial plant document.
+    - **Placeholder Screens**: "Agent Runs" has zero history; "Security & Audit" has zero audit logs; "Sandbox" is an ornamental badge with no code runner.
+    - **Zero Multi-Model, Multi-Modal, or Enterprise Deliverables**: Lacks vision/OCR models, lacks routing, and fails to export formal `.docx` reports.
+
+13. **Anything novel we should steal/adopt**
+    - **The "TOOL CALLS" Code-Box Display**: Rendering the exact function calls (e.g., `rag_search(...)`, `write_output(...)`) inside a monospace code snippet block directly underneath the generated plan. It instantly communicates agentic execution to evaluators.
+
+14. **Questions judges asked them**
+    - *Not shown* (Solo pre-recorded narration; no live jury Q&A).
+
+15. **Threat level: LOW**
+    - *One-line justification*: Incomplete prototype that failed to execute live, relies on static security claims, has empty core tabs, and lacks multi-model routing, multimodal OCR, and `.docx` deliverables.
+
+
+
+### VIDEO 3: REFINE Sovereign Appliance v5.7AR — Simon Jeannot / "Flavor & Flow" — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **REFINE Sovereign Appliance (v5.7AR)** — Sovereign On-Premise Financial & Industrial Document Audit Engine (Built for SIH26117-adjacent / on-premise industrial reconciliation workbench).
+
+2. **Their solution in ≤3 sentences**
+   REFINE is a containerized, air-gapped CLI appliance running on Fedora Linux that ingests mixed unstructured inputs (PDF invoices, smartphone photos of thermal receipts, and bank/POS CSV statements) via a layout-aware OCR/parsing cascade. It uses a local `Qwen2.5-14B` model (served via Ollama in rootless Podman) to autonomously categorize transactions, detect discrepancy anomalies, and execute a multi-pass ledger audit against an on-premise SQLite master database. It enforces human-in-the-loop governance by pausing at a verification checkpoint, outputting verified SQL overrides (`apply_vcmit_updates.sql`) rather than silently mutating enterprise records.
+
+3. **Tech stack**
+   - **Host & Environment**: Fedora Linux (GNOME), SE-Linux in `Enforcing` mode, `systemd-inhibit` (power/sleep prevention during batch inference).
+   - **Containerization**: Podman rootless container engine (`podman run`).
+   - **Local Inference Engine**: Ollama running locally at `http://127.0.0.1:11434`.
+   - **Models**: `Qwen2.5:14b` (verified live via `ollama ps` at 03:41: 10 GB VRAM footprint, 28% CPU / 72% GPU allocation).
+   - **OCR & Document Ingestion**: Tesseract OCR (with fallback trigger for low-confidence scans), PyMuPDF Geometry engine (spatial layout analysis).
+   - **Storage & Ledgers**: Embedded SQLite (`/app/MASTER_LEDGER.db`), JSON routing rules (`client_config.json`), and generated SQL scripts (`apply_vcmit_updates.sql`).
+
+4. **Demo proof moments**
+   - **00:01 – 00:06 [LIVE DEMO]**: Shows GNOME system control panel with **Wi-Fi toggled completely OFF** and no active network connections.
+   - **00:16 – 00:40 [LIVE DEMO]**: Shell execution of `./setup.sh` initializing a "Sterile Sovereign Node Environment": checking SE-Linux enforcement, binding machine hardware ID to a license token, and verifying the local Ollama daemon socket.
+   - **00:43 – 01:03 [LIVE DEMO]**: Reviewing `client_config.json` establishing deterministic inbound routing rules (mapping `*Monzo*.csv` to `ENGINE_B`, `*.pdf` to `ENGINE_C`, regex supplier signatures, and VAT reconciliation rules).
+   - **01:25 – 02:30 [LIVE DEMO]**: Inspects real raw input assets in LibreOffice and Document Viewer: messy smartphone photos of crumpled thermal receipts, multi-page corporate PDF invoices (Brigad SAS, Roma Imports), and raw POS CSV transaction streams.
+   - **03:04 – 03:30 [LIVE DEMO]**: Ingestion stage kicks off via `./run_client.sh`: Sentinel daemon monitors Hopper, converts receipt photos to enhanced PDFs, and applies spatial layout bounding.
+   - **03:37 – 03:44 [LIVE DEMO]**: Opens second terminal and executes `ollama ps` live: explicitly proves `qwen2.5:14b` (ID: `80f3531b9d62`) is loaded into GPU/CPU memory with zero cloud egress.
+   - **06:27 – 07:05 [LIVE DEMO]**: OCR fallback cascade in action: detects scanned image bounds on crumpled thermal receipt `(10)WhatsApp Image...` and automatically triggers `[FALLBACK OCR CONDITION] Executing Tesseract image-to-text raster...` to extract amounts.
+   - **07:31 – 15:50 [LIVE DEMO]**: Autonomous categorization engine: Qwen2.5-14B processes 60+ line items sequentially, categorizing vendors into `[OPERATIONAL_OVERHEAD]`, `[TRANSPORT]`, `[VARIABLE_COGS]`, `[STAFF]`, etc.
+   - **15:55 – 19:43 [LIVE DEMO]**: Pass 2 Universal Ledger Audit: Qwen cross-references audited tables (`siphoned_invoices`, `siphoned_bank_expenses`) against `/app/MASTER_LEDGER.db`. Includes automated VRAM thermal/socket cooldown retry loops (`Cooling pipeline for 3s... PASSED`).
+   - **19:44 – 19:47 [LIVE DEMO]**: Human-in-the-loop checkpoint: outputs total records examined (50), verified (45), and flagged overrides (5), generating `apply_vcmit_updates.sql` while explicitly pausing automatic database application for operator sign-off.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Fedora host running quantized Qwen2.5-14B on GPU/CPU via Podman and Ollama).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Uses a rule-based engine router [Engine A, B, C] and Tesseract fallback for scans, but language reasoning is handled solely by Qwen2.5-14B; no dynamic multi-LLM router).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 claimed only** (Executes true end-to-end scan → findings → SQL audit patch, but deliverables are SQLite/SQL files rather than `.docx` formatted reports).
+   - (d) Sandboxed coding task: **❌ absent** (No general-purpose Python code interpreter or sandbox demonstrated).
+   - (e) Multimodal understanding: **✅ shown live** (Real visual processing of noisy smartphone photos of thermal receipts, converting raster coordinates and running OCR fallback).
+   - (f) Proof of no external calls: **✅ shown live** (System Wi-Fi was visually confirmed disabled in OS menu at 00:03, local sockets `127.0.0.1:11434` audited, and execution ran completely disconnected).
+
+6. **Their sovereignty story**
+   - **Provably Air-Gapped & Hardware Bound**: The team showed the GNOME network tray with Wi-Fi powered off (00:03). The setup script audits SE-Linux, uses rootless Podman containers, binds the runtime to host machine hardware ID, and talks only to local loopback `127.0.0.1:11434`.
+   - Logging explicitly flags *"SHUTTING RAW STATEMENT DATA TO PERMANENT COMPLIANCE FINANCIALS VAULT"*.
+
+7. **Their model-selection story**
+   - **Staged Pipeline Routing**: Uses deterministic config-driven routing (`client_config.json`) that directs file types to specific ingestion engines (PyMuPDF for layout PDFs, Tesseract for thermal scans, Qwen2.5-14B for cognitive extraction). However, it does not dynamically choose between different LLMs (e.g. fast lane vs heavy lane).
+
+8. **Their agent story**
+   - **Multi-pass pipeline agent with verification loops**: 
+     - Pass 1: Ingestion, OCR cascade, and layout extraction.
+     - Pass 2: Neural semantic normalization across raw transaction records.
+     - Pass 3: Cognitive verification audit against the Master SQLite Ledger.
+     - Features autonomous error recovery: detects VRAM/socket saturation and automatically initiates a 3-second cooling retry loop (`PASSED (14.09s)`).
+
+9. **Deliverables**
+   - **Real operational files**: Writes directly to embedded SQLite database (`/app/MASTER_LEDGER.db`), dumps anomaly audit patch (`apply_vcmit_updates.sql`), and maintains compliance logs. *(Lacks formatted `.docx` / `.xlsx` end-user documentation).*
+
+10. **UI quality**
+    - **3/10 (Terminal / CLI only)**: There is **no web dashboard or GUI**. It is entirely a Linux terminal command-line interface with formatted ANSI colors, log spinners, and dual-pane shell windows. Highly functional for DevOps/systems engineers, but inaccessible to non-technical PSU plant managers.
+
+11. **3 strongest points**
+    - **True Air-Gap Integrity**: Disconnected Wi-Fi shown live; audited SE-Linux, rootless Podman containerization, and verified local Ollama socket.
+    - **Real-World Unstructured Data Robustness**: Ingests realistic crumpled thermal receipt smartphone photos and messy CSVs, with an automated fallback to Tesseract OCR when vector text extraction fails.
+    - **Industrial Honesty & Human-in-the-Loop Safeguard**: Explicitly halts at a manual verification checkpoint (`apply_vcmit_updates.sql`), refusing to silently corrupt enterprise financial databases without operator review.
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero Web UI / Usability Barrier**: Pure terminal logs. PSU decision-makers and non-technical plant operators cannot interact with shell scripts or inspect SQL patches manually.
+    - **No Formatted Executive Deliverables**: Does not generate the mandated executive `.docx` inspection summary or `.xlsx` reconciliation sheets required by the PS.
+    - **No Role Foundry / Dynamic Adaptation**: Configuration requires hardcoding regex rules in `client_config.json` via a text editor, whereas our workbench allows runtime prompt/SOP role compilation.
+
+13. **Anything novel we should steal/adopt**
+    - **VRAM / Socket Saturation Thermal Recovery**: Their retry handler (`[VRAM/SOCKET RECOVERY] Core busy on attempt 1/3. Cooling pipeline for 3s...`) is a brilliant real-world production touch that prevents local GPU crashes under continuous batch load.
+    - **Manual Verification Checkpoint for Database Mutations**: Generating a proposed `.sql` or `.diff` patch before applying ledger changes, complete with exact `cat` and `sqlite3` execution commands for auditing.
+    - **Terminal `ollama ps` Live Proof**: Opening a split terminal during live evaluation and typing `ollama ps` to instantly prove the exact model (`qwen2.5:14b`), VRAM usage, and GPU offload percentage to skeptical judges.
+
+14. **Questions judges asked them**
+    - *Not shown* (Solo terminal screencast without Q&A).
+
+15. **Threat level: HIGH**
+    - *One-line justification*: Technically the most authentic sovereign implementation seen so far (proven offline, SE-Linux, real 14B model, thermal receipt handling, and audit trails), but severely vulnerable on presentation due to having zero GUI and no formatted `.docx` deliverables.
+
+---
+
+### SYNTHESIS ACROSS EVALUATED COMPETITORS (Videos 1–3)
+
+#### A. Feature-Comparison Matrix
+
+| PS & Evaluation Criteria | Team Tech Byte (Video 1) | Team CoreOne (Video 2) | Refine Appliance (Video 3) | **OUR SOLUTION** |
+| :--- | :---: | :---: | :---: | :---: |
+| **(a) Local Workstation Deployment** | ✅ (127.0.0.1:8000) | ✅ (localhost:3000) | ✅ (Fedora / Podman / Ollama) | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection (≥2 Lanes)** | 🟡 (Statically fixed) | ❌ (Single Qwen-8B) | 🟡 (Fixed rules + Qwen-14B) | **✅ (Fast/General/Vision/Code registry)** |
+| **(c) End-to-End Scan → Findings → File** | ❌ (Chat markdown text) | 🟡 (Writes `.md` file) | 🟡 (Writes SQLite & `.sql`) | **✅ (Scanned PDF → Findings → `.docx`)** |
+| **(d) Sandboxed Coding Task** | ❌ (Absent) | ❌ (Ornamental badge only) | ❌ (Absent) | **✅ (Isolated Python REPL sandbox)** |
+| **(e) Multimodal Understanding** | 🟡 (Tab shown, no demo) | ❌ (Text resume only) | ✅ (Receipt photos + Tesseract) | **✅ (OCR-specialist + VLM cascade)** |
+| **(f) Proof of Zero Egress (Network)** | 🟡 (Admitted unverified probe; live Wi-Fi) | 🟡 (Static text chips only) | ✅ (Wi-Fi disabled, local socket) | **✅ (Live kernel socket monitor + blocked logs)** |
+| **Enterprise Real-File Deliverables** | ❌ (Chat stream) | ❌ (Raw markdown text) | 🟡 (SQL patch / DB files) | **✅ (Verified `.docx` / `.xlsx` / `.pptx`)** |
+| **Tamper-Evident Audit Trail** | 🟡 (Standard MySQL table) | ❌ (Empty screen) | 🟡 (Terminal ledger logs) | **✅ (Hash-chained audit trail)** |
+| **Org-Owned Role Foundry (SOP → Role)**| ❌ (Hardcoded roles) | ❌ (Hardcoded prompts) | ❌ (Manual JSON config) | **✅ (No-code SOP-to-Role compiler)** |
+| **Honesty Engineering (Refusal / ILLEGIBLE)** | ✅ (Explicit retrieval refusal) | 🟡 (Citation markers) | ✅ (Manual verification pause) | **✅ (Explicit ILLEGIBLE markers > hallucination)** |
+| **Executive / Operator GUI Usability** | **8/10** | **5.5/10** | **3/10 (CLI only)** | **9.5/10 (Polished workbench)** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **What EVERY team is doing (Table Stakes to match):**
+   - Running local quantized open-weight models from the **Qwen 2.5 family** (`3B`, `8B`, or `14B`) using local serving layers (Ollama / FastAPI).
+   - Displaying security badges or architectural schematics emphasizing "On-Premise" and "Data Sovereignty".
+   - Providing some mechanism for retrieval-augmented generation (RAG) over ingested documents.
+
+2. **What NOBODY is doing (White Space to headline):**
+   - **Nobody produces formal corporate deliverables (`.docx` / `.xlsx`)**: Teams either output raw conversational markdown in a chatbot window (Videos 1 & 2) or raw SQL scripts in a shell (Video 3). None of them produce the PS-stipulated formal inspection report.
+   - **Nobody has an explainable multi-model router**: They either lock in a single model or hardcode tasks to static endpoints. None show an explainable routing matrix choosing between fast, reasoning, and visual lanes based on token economics and task complexity.
+   - **Nobody provides a no-code "Role Foundry"**: Adapting systems to new enterprise SOPs either requires re-engineering python code or manually writing complex nested JSON configs.
+   - **Nobody shows real-time packet-level egress monitoring in a GUI**: Teams either display unverified UI claims or completely kill host Wi-Fi at the OS level. None provide a live graphical network egress probe proving zero bytes leaked during inference while connected to an internal LAN.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **The "Hardcore Systems Engineer" Judge Bias**: A judge with a systems/security background evaluates Video 3 (Refine) and values their rootless Podman containers, SE-Linux enforcement, hardware binding, and live terminal `ollama ps` proof over our polished web UI, dismissing GUI work as "frontend fluff."
+2. **The "Chatbot Familiarity" Trap**: Judges accustomed to ChatGPT/Perplexity reward Tech Byte's (Video 1) slick web UI because it looks like a commercial SaaS platform, failing to penalize them for outputting chat text instead of file deliverables.
+3. **Thermal / VRAM Crash Under Live Judge Testing**: If a judge asks us to run a heavy multi-page OCR and our workstation hits an Out-Of-Memory (OOM) error, Video 3’s explicit VRAM thermal cooling retry logic (`Cooling pipeline for 3s...`) proves superior in production stability.
+4. **Suspicion of Internet Egress**: If judges notice any active network icon on our presentation machine (even for local LAN demoing), they may assume external API leakage unless our network monitor actively proves egress blocking in real time.
+5. **Model Size Superiority**: A judge might notice Video 3 running a 14B model and assume it inherently outperforms our tiered 3B/7B/8B routing setup unless we explicitly demonstrate why routed specialist models beat an oversubscribed monolith.
+
+---
+
+#### D. Counter-Positioning Lines (Exposing Competitor Gaps Without Naming)
+
+- **Against Video 1 (Tech Byte — Slick Chatbot with Internet Leakage):**
+  > *"Any web interface can render a green 'Zero Egress' badge, but if you look at their network tray, the machine is online and fetching external websites. Our workbench features a live kernel-level socket monitor that inspects every outbound connection and proves zero egress with an exportable audit log."*
+
+- **Against Video 2 (CoreOne — Pre-baked Static Demo):**
+  > *"An agent isn't an animation that writes 'Plan, Act, Verify' on a screen while returning pre-computed text. A true agent must dynamically execute tool calls, recover from environment errors, and compile verified `.docx` deliverables live in front of you."*
+
+- **Against Video 3 (Refine — Terminal-Only Appliance):**
+  > *"A sovereign AI cannot require PSU plant supervisors to open a Linux bash shell and edit raw JSON configs to audit an invoice. True sovereignty means empowering non-technical operators to ingest messy scans, apply company SOPs through a no-code Role Foundry, and download verified Word and Excel reports in one click."*
+
+---
+
+#### E. Demo-Idea Steals: 5 High-Impact Demo Moments to Adopt
+
+1. **The Live Terminal `ollama ps` Split-Screen (from Video 3)**: During our pitch, keep a small secondary terminal window open running `ollama ps` or `nvidia-smi` showing local VRAM allocation, model IDs, and 0% network usage. It instantly silences doubts about hidden cloud APIs.
+2. **The "Agent Workflow Drawer" with Exact Timers (from Video 1)**: Displaying a collapsible execution accordion right above deliverables (*[0.4s] Request Classified → [1.2s] Model Routed to Vision Lane → [3.1s] OCR Extracted → [14.2s] Report Compiled*).
+3. **The VRAM Cooling / Socket Recovery Indicator (from Video 3)**: If our local GPU gets hit with heavy concurrent requests, displaying a non-blocking UI chip: *"VRAM Thermal Guard Active — Queue Balanced"* demonstrates enterprise-grade hardware resilience.
+4. **The Manual Review Gating Checkpoint (from Video 3)**: Before saving an agent deliverable or database modification, explicitly show an *"Action Authorization Checkpoint"* showing flagged anomalies before committing changes.
+5. **The Negative Retrieval Honesty Test (from Video 1)**: Intentionally demoing a prompt asking for data NOT in the document (e.g., asking for an employee's salary or unrelated spec) and showing the model explicitly return *"INFORMATION NOT PRESENT IN SOURCE"* instead of hallucinating.
+
+---
+
+#### F. Judge-Q&A Prep List
+
+- **Judge Question:** *"How do we know your AI isn't secretly sending our refinery blueprints or financials to OpenAI or an external server?"*
+  - **Our Recommended Answer:** *"We don't ask you to trust our word or a static green UI badge. We run our workbench inside an air-gapped network namespace with a live egress packet monitor. We can pull the ethernet cord out right now, disconnect all Wi-Fi, run the exact same inspection pipeline, and inspect our hash-chained audit log which cryptographically proves every token was generated locally on our GPU."*
+
+- **Judge Question:** *"Why shouldn't we just deploy a single large 14B or 32B model for everything instead of your multi-model router?"*
+  - **Our Recommended Answer:** *"In an on-premise industrial plant, compute is finite. Running a 14B model for simple text extraction or OCR layout parsing wastes VRAM, creates thermal throttling, and bottlenecks queue throughput. Our router uses explainable heuristics: OCR and layout geometry are handled by dedicated lightweight extractors, fast classification runs on a 3B model in under 2 seconds, and heavy reasoning is reserved for our 8B lane. This delivers 4x higher throughput without crashing the workstation."*
+
+- **Judge Question:** *"How does an industrial plant adapt this system when maintenance procedures or SOP formats change next month?"*
+  - **Our Recommended Answer:** *"Competitor systems require software engineers to manually edit JSON configuration files or Python scripts in the backend. With our Role Foundry, an MRPL plant manager simply uploads the new PDF Standard Operating Procedure, and the workbench compiles a new versioned agent role with custom system prompts, required tools, and deliverable schemas without writing a single line of code."*
+
+- **Judge Question:** *"Most LLMs hallucinate numbers in financial and inspection tables. How do you guarantee accuracy?"*
+  - **Our Recommended Answer:** *"We implement Honesty Engineering: if an OCR bounding box or document segment is blurred, truncated, or illegible, our system is strictly penalized against guessing and must output `[ILLEGIBLE - REQUIRES MANUAL CHECK]`. Furthermore, we separate data extraction from report compilation: values are extracted into a structured relational matrix, verified against source coordinates, and only then injected into the final `.docx` report."*
+
+
+
+### VIDEO 4: Dravix.AI — Sovereign On-Premise AI Workbench for MRPL — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **SIH26117** — *"Sovereign On-Premise Agentic AI Workbench"* (Explicitly built for **MRPL / ONGC**; features MRPL employee badges `ENG-MRPL-4091`, Crude Distillation Units, and OISD refinery standards).
+
+2. **Their solution in ≤3 sentences**
+   Dravix.AI is a self-hosted, air-gapped industrial AI workbench running entirely on an organization's on-premise GPU workstation to automate refinery engineering investigations (corrosion rate math, P&ID relief loop audits, and OISD compliance checks). It coordinates multiple open-weight models via an explicit LangGraph State Machine (FSM), routing tasks to specialist models and running math/code in an isolated sandbox. It produces verified enterprise file deliverables (`.docx` maintenance notes, `.xlsx` calculation sheets) while providing real-time network loopback monitors and sovereignty audit diagnostics.
+
+3. **Tech stack**
+   - **Orchestration / Agent Loop**: **LangGraph** (State Machine / FSM topology explicitly rendered live in the UI at 02:05 & 02:18).
+   - **Models**: `Qwen-2.5-Coder-7B` (Code execution & engineering calculations), `Llama-3.2-Vision` (Multimodal P&ID & equipment inspection), and `BGE-Large` (Embeddings) — shown in model registry at 02:05/02:14.
+   - **Sandbox**: Isolated Python REPL Sandbox (`ISOLATED_SANDBOX` with rootless execution and zero network access at 02:18).
+   - **Serving / Inference**: Local Ollama / vLLM runtime running on local workstation GPU.
+   - **Sovereignty & Monitoring**: Linux loopback socket monitor (`100% Loopback Only`, 0 external calls), real-time egress packet monitor.
+   - **Frontend / Deliverable Generator**: Custom web workbench generating native Word (`.docx`) and Excel (`.xlsx`) deliverables.
+
+4. **Demo proof moments**
+   - **00:00 – 01:42 [SLIDE / MOTION GRAPHICS CLAIM]**: High-production animated explainer covering refinery confidential data risks, closed vs open-weight LLMs, Ollama, and agentic workflows.
+   - **01:44 – 01:53 [LIVE PROTOTYPE / UI DEMO]**: Dravix landing dashboard and "Secure Plant Access" authentication modal with MRPL personnel badge ID (`ENG-MRPL-4091`), Operating Unit selection (`CDU - Crude Distillation`), and Role toggle (`Safety Officer`).
+   - **01:54 – 02:00 [LIVE PROTOTYPE]**: Workbench investigation hub with MRPL refinery shortcuts (Boiler B2 Corrosion, P&ID Relief Loop Audit, OISD-114 Standard).
+   - **02:01 – 02:14 [LIVE DEMO]**: End-to-end execution of *"Boiler B2 Corrosion Assessment"*: retrieves internal plant SOPs (`Plant-Maintenance-SOP-P82.docx`), routes to code sandbox, computes corrosion rate (`0.625 mm/year`), and generates real file download cards (`Boiler B2 Maintenance Note (.docx)` and `Boiler B2 Analysis Sheet (.xlsx)`).
+   - **02:05 – 02:14 [LIVE DEMO]**: Right drawer inspects the "Air-Gap Sovereignty Audit" showing active local model registry, zero external bytes transmitted, and mathematical proof derivation.
+   - **02:15 – 02:26 [LIVE DEMO]**: "Developer Inspect" runtime diagnostics view: displays the interactive **LangGraph Topology graph**, live generated Python sandbox code, raw agent event logs with timestamps, and loopback socket traffic monitor.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Air-gapped on-premise GPU deployment running local Qwen-Coder-7B and Llama-3.2-Vision).
+   - (b) Auto model selection ≥2 task types: **✅ shown live** (Explicitly routes math/code to `Qwen-2.5-Coder-7B` and multimodal diagram tasks to `Llama-3.2-Vision`).
+   - (c) Agentic task end-to-end scan→findings→docx: **✅ shown live** (Ingests inspection report → calculates corrosion rate in sandbox → outputs verified `.docx` PSU maintenance note).
+   - (d) Sandboxed coding task: **✅ shown live** (Developer Inspect screen at 02:25 displays executed Python code in an isolated, network-blocked sandbox).
+   - (e) Multimodal understanding: **🟡 claimed only** (P&ID analysis and Llama-3.2-Vision are prominently featured in the architecture and menus, but the live run demonstrated was text/data-based corrosion calculation).
+   - (f) Proof of no external calls: **✅ shown live** (Socket Traffic Monitor and Egress Audit panel actively display live packet inspection: *"100% Loopback Only / Packets Blocked: 0 external attempts"*).
+
+6. **Their sovereignty story**
+   - **Proven in Real-Time via UI Monitors**: They do not merely say "offline"; they have an active **"Socket Traffic Monitor"** in the Developer Inspect panel (02:18) confirming *100% Loopback Only*, alongside an *"Air-Gap Sovereignty Audit"* card tracking 0 egress bytes.
+   - Narration quote (02:17 – 02:23): *"Watch the network. Nothing leaves the server. Zero external calls, that’s not a claim. That’s verified in real time."*
+
+7. **Their model-selection story**
+   - **Dynamic Lane Routing with Registry**: The workbench identifies query intent (02:03: *"Routing: Fast-lane engineering math + local code sandbox"*) and dispatches code/math to Qwen-Coder-7B while maintaining multimodal lanes for vision without restarting the system.
+
+8. **Their agent story**
+   - **Full LangGraph State Machine (Plan → Tool → Code → Verify → Deliver)**:
+     - Shows the actual LangGraph FSM node graph live in the UI.
+     - Performs multi-step tool calls: searches knowledge base, generates and runs sandboxed Python code, evaluates remaining boiler life, and compiles reports.
+
+9. **Deliverables**
+   - **Real industrial files**: Emits downloadable **`.docx`** (Boiler B2 Maintenance Note) and **`.xlsx`** (Boiler B2 Analysis Sheet), complete with calculated formulas and engineering citations.
+
+10. **UI quality**
+    - **9.8/10**: Exceptional, world-class enterprise design. Clean typography, MRPL refinery branding, dual-view mode ("Engineer Workspace" vs "Developer Inspect"), interactive LangGraph visualization, and integrated sovereignty drawers.
+
+11. **3 strongest points**
+    - **Direct MRPL Refinery Domain Customization**: Specifically tailored to MRPL CDU units, OISD standards, P&ID relief valves, and corrosion calculations rather than generic dummy documents.
+    - **LangGraph FSM & Python Sandbox on Screen**: Directly reveals the underlying agent state graph and sandbox code execution, giving technical judges complete architectural transparency.
+    - **Real `.docx` & `.xlsx` Deliverables + Live Socket Monitor**: Directly fulfills the two criteria where other competitors failed: native file generation and active loopback network verification.
+
+12. **3 weakest points / exploitable gaps**
+    - **Promo-Reel Style / Scripted Prototype**: The demo moves with zero latency or typing delays, suggesting a curated frontend prototype/mockup rather than an unscripted, fault-tolerant run against degraded real-world scans.
+    - **No Role Foundry (SOP-to-Role Compilation)**: Their refinery roles (Safety Officer, Engineer) and tasks (Boiler B2, P&ID audit) are hardcoded into the platform. They lack an org-owned compiler that lets non-technical managers upload arbitrary SOPs to generate new versioned roles.
+    - **No Hash-Chained Audit Security**: While they log events and monitor socket traffic, they lack a cryptographically tamper-evident, hash-chained audit log that guarantees insider protection against log manipulation.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Developer Inspect" Toggle**: A single button in the top navbar allowing evaluators to flip from the executive/engineer interface into the "Developer Inspect" view showing the LangGraph FSM, sandbox execution trace, and socket packet monitor.
+    - **Metric KPI Cards Above Findings**: Rendering large summary badges (*Initial Thickness: 12.0 mm | Current: 9.5 mm | Corrosion Rate: 0.625 mm/yr*) directly above the generated document download buttons.
+    - **MRPL Badge Authentication**: Asking for `Personnel ID (e.g. ENG-MRPL-4091)` and `Operating Unit (CDU)` on login—instantly establishes deep PSU relevance.
+
+14. **Questions judges asked them**
+    - *Not shown* (High-production demo video; no live jury Q&A).
+
+15. **Threat level: HIGH (CRITICAL)**
+    - *One-line justification*: Technically and visually the strongest competitor evaluated; covers LangGraph, sandboxed code execution, real file generation (`.docx`/`.xlsx`), and live egress monitoring tailored directly to MRPL.
+
+---
+
+### COMPREHENSIVE SYNTHESIS ACROSS ALL EVALUATED COMPETITORS (Videos 1–4)
+
+```
+====================================================================================================
+COMPETITIVE INTELLIGENCE MATRIX — SIH 26117 (Sovereign On-Premise Agentic AI Workbench)
+====================================================================================================
+```
+
+#### A. Feature-Comparison Matrix
+
+| PS & Evaluation Criteria | Tech Byte (Video 1) | CoreOne (Video 2) | Refine (Video 3) | **Dravix.AI (Video 4)** | **OUR SOLUTION** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Workstation Deployment** | ✅ (127.0.0.1) | ✅ (localhost:3000) | ✅ (Fedora/Podman) | **✅ (Local GPU Server)** | **✅ (Single Workstation/GPU)** |
+| **(b) Auto Model Selection (≥2 Lanes)**| 🟡 (Static tabs) | ❌ (Single 8B) | 🟡 (Rule engines) | **✅ (Qwen-Coder + Llama-Vision)** | **✅ (Explainable Router: 5 Lanes)** |
+| **(c) End-to-End Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL patch/DB) | **✅ (Report → `.docx`/`.xlsx`)** | **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Sandboxed Coding Task** | ❌ (Absent) | ❌ (Ornamental badge) | ❌ (Absent) | **✅ (Python REPL Sandbox)** | **✅ (Verified Sandboxed Execution)** |
+| **(e) Multimodal Understanding** | 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+Tesseract) | 🟡 (Llama-Vision claimed) | **✅ (OCR-Specialist + VLM Cascade)** |
+| **(f) Proof of Zero Egress (Network)** | 🟡 (Unverified/Wi-Fi on)| 🟡 (Static badges) | ✅ (Wi-Fi off/Sockets) | **✅ (Live Socket Monitor/0 Ext)** | **✅ (Live Socket Monitor + Block Logs)** |
+| **Real Enterprise Deliverables** | ❌ (Markdown chat) | ❌ (Raw markdown) | 🟡 (SQL scripts) | **✅ (`.docx` / `.xlsx` downloads)** | **✅ (Verified `.docx` / `.xlsx` / `.pptx`)** |
+| **Tamper-Evident Hash Audit Log** | 🟡 (MySQL table) | ❌ (Empty screen) | 🟡 (Console logs) | 🟡 (Standard event log) | **✅ (Hash-Chained Cryptographic Log)** |
+| **Org-Owned Role Foundry (SOP→Role)**| ❌ (Static roles) | ❌ (Static prompts) | ❌ (Raw JSON edit) | ❌ (Pre-baked refinery roles) | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering (ILLEGIBLE)** | ✅ (Explicit refusal) | 🟡 (Citations) | ✅ (Manual checkpoint) | 🟡 (Formula verification) | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **UI Polish & Industrial Ergonomics** | 8.0 / 10 | 5.5 / 10 | 3.0 / 10 (CLI) | **9.8 / 10 (Enterprise Web)** | **9.5 / 10 (Enterprise Workbench)** |
+| **OVERALL COMPETITIVE THREAT** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)** | **BENCHMARK** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **What EVERY team is doing (Table stakes to match):**
+   - Everyone is using **open-weight Qwen models** (`Qwen2.5-3B`, `8B`, `14B`, or `Qwen2.5-Coder-7B`) served locally via Ollama or Podman.
+   - Everyone claims "Air-Gapped" or "Data Sovereignty" in their header branding.
+   - Everyone performs some degree of RAG over uploaded files.
+
+2. **What NOBODY is doing (Our undefended white space):**
+   - **Nobody has a "Role Foundry"**: Every team hardcodes their roles. Dravix built beautiful pre-baked templates for Boiler B2 and P&ID audits, but if an MRPL engineer brings a brand-new SOP for a Hydrocracker compressor overhaul, Dravix cannot compile it into a functioning role without developers modifying code. **We own no-code SOP-to-Role compilation.**
+   - **Nobody implements "Honesty Engineering" on corrupted scans**: When an industrial thermal print or scanned P&ID has smudged numbers, other systems either guess (hallucinate) or break. Nobody explicitly outputs `[ILLEGIBLE - CONFIDENCE < 85%]` to prevent refinery catastrophic errors.
+   - **Nobody has a Tamper-Evident Hash-Chained Audit Trail**: Competitors log events into mutable MySQL/SQLite tables or raw text files. A rogue administrator can delete or alter entries. Our SHA-256 hash-chained Merkle ledger guarantees non-repudiation for PSU statutory audits.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Dravix Wins on Visual Grandeur & Polish**: A panel of generalist judges is captivated by Dravix’s 9.8/10 UI, LangGraph visual state machine, and slick MRPL refinery branding, declaring them the winner on aesthetics before verifying backend robustness under edge-case stress.
+2. **We Get Bogged Down in CLI Proofs While Dravix Shows Instant Files**: If we spend too much time explaining network namespaces while Dravix smoothly clicks "Download Boiler Maintenance Note (.docx)" and shows an Excel sheet, evaluators will favor their direct business value.
+3. **Refine's Hardcore Linux Rigor Swaying Security Judges**: If the judging panel includes an ONGC/MRPL IT-Security head who disdains browser-based web wrappers, they might prefer Refine’s rootless Podman, SE-Linux, and air-gapped terminal execution over web UIs.
+4. **Failure During Live Multimodal P&ID Parsing**: If a judge hands us an ultra-dense, complex P&ID blueprint and our VLM hallucinates a valve connection while Dravix’s pre-scripted workflow looks flawless on screen, we lose on perceived reliability.
+5. **Compute Bottleneck / Latency Lag**: Dravix uses a lightweight 7B coder model that responds in seconds. If our multi-lane router invokes a heavier reasoning model during live judging and takes 45+ seconds to answer, judges will perceive our workbench as sluggish.
+
+---
+
+#### D. Counter-Positioning Lines (Disarming Dravix.AI & Others Without Naming)
+
+- **Against Dravix.AI (Exposing Hardcoded Roles vs Role Foundry):**
+  > *"It’s easy to hardcode a dazzling demo for Boiler B2 corrosion; but what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if an engineer can upload an unformatted SOP document and compile a new versioned AI role in 30 seconds without touching Python code."*
+
+- **Against Dravix.AI & Tech Byte (Exposing Mutable Logs vs Cryptographic Hash Chains):**
+  > *"In an ONGC-group PSU, audit logs stored in a standard database or console log are legally meaningless because any DBA can rewrite them. Our workbench writes every agent step to a cryptographically hash-chained tamper-evident ledger where any modification breaks the signature chain."*
+
+- **Against Refine (Exposing CLI Inaccessibility):**
+  > *"Refinery operators and safety officers don’t work in Linux bash terminals. True sovereign AI must combine air-tight kernel isolation with an enterprise UI that outputs certified Word and Excel deliverables in one click."*
+
+---
+
+#### E. 5 Killer Demo Moments to Adopt Immediately
+
+1. **The "Developer Inspect" Drawer Toggle (Stolen from Dravix.AI)**:
+   Add a prominent switch in our top navigation bar (`OPERATOR VIEW` ↔ `DEVELOPER / SECURITY INSPECT`). When clicked, it smoothly splits the screen to reveal:
+   - Our Explainable Routing Matrix (showing why the task went to the Fast Lane vs Vision Lane).
+   - The Sandboxed Code Execution terminal with live Python stdout.
+   - The Network Socket Monitor showing 0 external packets in real time.
+2. **The "Refinery Personnel Badge" Authentication Modal (Stolen from Dravix.AI)**:
+   Style our login screen with MRPL PSU fields: `Personnel ID: ENG-MRPL-26117`, `Unit: CDU-II / Hydrocracker`, and `Role: Inspection Engineer`. This immediately grounds our solution in their daily reality.
+3. **The Executive KPI Metric Badges (Stolen from Dravix.AI)**:
+   Before showing document text, render bold summary statistic cards (e.g., `Calculated Corrosion Rate: 0.625 mm/yr | Status: CRITICAL OVERHAUL REQUIRED`) right above the `.docx` download button.
+4. **The Live Terminal `ollama ps` Split-Screen Proof (Stolen from Refine)**:
+   Keep a secondary terminal tile running `ollama ps` and `nvidia-smi` showing the exact VRAM allocation and 0% outbound network traffic during live inference.
+5. **The Thermal / Socket Recovery Status Chip (Stolen from Refine)**:
+   When running batch OCR on multiple scans, display a dynamic hardware health chip: `GPU Thermal Guard: Nominal | VRAM Headroom: 4.2 GB | Queue: Optimal`.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like Dravix also generate `.docx` files and show code sandboxes. What makes your workbench different?"**
+  - **Our Answer:** *"Two fundamental enterprise capabilities: First, adaptability. Their refinery roles and formulas are hardcoded into the platform; with our Role Foundry, an MRPL engineer can upload a brand-new PDF SOP and compile an entirely new verified agent role in 30 seconds without code. Second, audit integrity: our logs are cryptographically hash-chained. In Dravix or Tech Byte, a database admin can alter logs; in our workbench, any tampering mathematically invalidates the audit chain."*
+
+- **Q: "How do you handle smudged, low-quality scanned inspection reports from 1995 that are common in Indian refineries?"**
+  - **Our Answer:** *"Most AI systems hallucinate when OCR confidence drops—inventing numbers that could cause a refinery explosion. We engineer for honesty: our OCR-specialist + VLM cascade tags low-contrast text with `[ILLEGIBLE - CONFIDENCE < 85%]`. The agent flags this in the executive summary and pauses for human sign-off rather than guessing a wall thickness measurement."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of just running a 14B model like other teams?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Loading a massive 14B model for a simple OCR layout or text classification bottlenecks throughput and causes thermal throttling. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This gives MRPL 4x higher concurrency on a single workstation."*
+
+- **Q: "How can MRPL's cybersecurity team independently verify zero egress without taking your word for it?"**
+  - **Our Answer:** *"You don't have to trust our software. During our demo, we open the OS socket inspector and packet filter: all outbound external ports are locked at the kernel level. You can physically pull the network cable out of our machine, and every agent capability—from OCR scan ingestion to code sandboxing to `.docx` generation—continues operating without missing a beat."*
+
+
+
+### VIDEO 5: Real World Demo of SAGE Agentic AI — Team SAGE — [Attached Screen Recording]
+
+> **CRITICAL INTELLIGENCE NOTE: THIS ENTIRE VIDEO IS A PRE-RENDERED AI-GENERATED CONCEPT / MARKETING VIDEO WITH ZERO RUNNING SOFTWARE. EVERY UI ELEMENT SHOWN IS A SYNTHETIC IMAGE MOCKUP CONTAINING HALLUCINATED GIBBERISH TEXT.**
+
+1. **Problem statement ID & title**
+   **SAGE** — *"Sovereign Agentic Generative Environment"* (Targeted at SIH26117 / Sovereign On-Premise Agentic AI Workbench).
+
+2. **Their solution in ≤3 sentences**
+   SAGE presents a high-level conceptual marketing vision claiming to run an on-premise generative AI environment that processes confidential enterprise data (blueprints, handwritten notes, images, PDFs). The video claims the agent autonomously converts unstructured inputs into synchronized reports, slide presentations, and budget spreadsheets behind biometric and data residency perimeters. In reality, no working backend, model pipeline, or functional user interface is shown—it is entirely stock b-roll and AI-generated conceptual video.
+
+3. **Tech stack**
+   - **Not shown / None**: No models, frameworks, inference servers, or libraries (e.g., Ollama, LangChain, Qwen) are named, visible, or executing in the video.
+
+4. **Demo proof moments**
+   - **00:00 – 01:00 [100% MOCKUP / AI-GENERATED CONCEPT VIDEO ONLY]**:
+     - *00:00 – 00:10*: Stock office footage with synthetic AI UI overlays ("Public AI Report").
+     - *00:11 – 00:19*: Stylized monitor mockup showing *"SAGE - Sovereign Agentic Generative Environment"* with a green lock graphic.
+     - *00:20 – 00:30*: 3D architectural render of floating document icons moving into a glowing server room.
+     - *00:31 – 00:39*: Man holding a phone over handwritten notes, cutting to a conceptual blueprint with bounding boxes and an AI-generated dashboard displaying garbled text.
+     - *00:40 – 00:49*: Prompt typed into a mockup chat (*"SAGE, please organize these project notes into a full report, presentation, and budget sheet"*), which dissolves into AI-generated synthetic images containing hallucinated gibberish text: *"SAGE, plase analysis Preports repors"*, *"Crepect Sumrnices"*, *"Prepenltinum fresanttful frowent"*, and split-screen fake slides/sheets.
+     - *00:50 – 00:57*: Stock clips of medical sequencers and biometric fingerprint scanners.
+     - **Result**: **0.00 seconds of real running software.**
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **❌ absent**
+   - (b) Auto model selection ≥2 task types: **❌ absent**
+   - (c) Agentic task end-to-end scan→findings→docx: **❌ absent**
+   - (d) Sandboxed coding task: **❌ absent**
+   - (e) Multimodal understanding: **❌ absent** (Only synthetic stock imagery of blueprints and handwritten paper)
+   - (f) Proof of no external calls: **❌ absent**
+
+6. **Their sovereignty story**
+   - Pure marketing claims with zero technical substantiation.
+   - Quote (00:21 – 00:29): *"With SAGE, important data stays inside the organization. Your documents, information, and AI work remain under your control."*
+   - No networks, sockets, firewalls, or hardware environments are demonstrated.
+
+7. **Their model-selection story**
+   - **Absent / Not shown**.
+
+8. **Their agent story**
+   - **Claimed in voiceover only**: Asserts the agent iterates and creates reports, presentations, and code, but illustrates this with pre-rendered graphic slides containing nonsense words.
+
+9. **Deliverables**
+   - **None**: Displays synthetic graphic design images representing reports and spreadsheets; no actual files (`.docx`, `.xlsx`, `.pptx`) are compiled or downloaded.
+
+10. **UI quality**
+    - **1/10 (Pure Mockup)**: The interface does not exist as code. The screen mockups were created with generative image tools, evidenced by distorted, misspelled words (*"plase analysis"*, *"repors"*, *"Crepect Sumrnices"*).
+
+11. **3 strongest points**
+    - High-production video editing and compelling promotional voiceover pacing.
+    - Captures the complete executive wish-list of problem statement deliverables (report + presentation + budget sheet generated together).
+    - Professional, corporate branding (*"Your Data. Your Infrastructure. Your Intelligence. Your Control"*).
+
+12. **3 weakest points / exploitable gaps**
+    - **100% Vaporware**: Not a single line of functioning code, running server, or local model execution exists in the entire presentation.
+    - **Hallucinated Artifacts**: The UI mockups literally display corrupted generative-AI text errors, proving they have not built a working prototype.
+    - **Fails All 6 Evaluation Criteria**: Completely vulnerable to basic technical disqualification by any technical jury.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Three-Deliverable Bundle" Concept**: Prompting the agent to simultaneously output an executive briefing (`.docx`), a financial/metric breakdown (`.xlsx`), and an engineering slide deck (`.pptx`) from a single inspection session.
+
+14. **Questions judges asked them**
+    - *Not shown* (Pre-recorded promotional video; no live jury Q&A).
+
+15. **Threat level: LOW**
+    - *One-line justification*: Pure vaporware concept video with zero running software, hallucinated mockups, and zero verifiable criteria implemented.
+
+---
+
+### COMPREHENSIVE SYNTHESIS ACROSS ALL 5 EVALUATED TEAMS
+
+```
+========================================================================================================================
+FINAL COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench)
+========================================================================================================================
+```
+
+#### A. Feature-Comparison Matrix
+
+| PS & Evaluation Criteria | Team Tech Byte (Video 1) | Team CoreOne (Video 2) | Refine Appliance (Video 3) | Dravix.AI (Video 4) | Team SAGE (Video 5) | **OUR SOLUTION** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Workstation Deployment** | ✅ (127.0.0.1) | ✅ (localhost:3000) | ✅ (Fedora/Podman) | ✅ (Local Server) | ❌ (Vaporware) | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection (≥2 Lanes)**| 🟡 (Static tabs) | ❌ (Single 8B) | 🟡 (Fixed rules) | ✅ (Coder + Vision) | ❌ (Vaporware) | **✅ (Explainable Router: 5 Lanes)** |
+| **(c) End-to-End Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL patch/DB) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Sandboxed Coding Task** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python Sandbox) | ❌ (Vaporware) | **✅ (Verified Sandboxed Execution)** |
+| **(e) Multimodal Understanding** | 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed only) | ❌ (Vaporware) | **✅ (OCR-Specialist + VLM Cascade)** |
+| **(f) Proof of Zero Egress (Network)** | 🟡 (Wi-Fi active)| 🟡 (Static chips) | ✅ (Wi-Fi off/Sockets)| ✅ (Socket Monitor) | ❌ (Vaporware) | **✅ (Live Socket Monitor + Block Logs)**|
+| **Real Enterprise Deliverables** | ❌ (Chat stream) | ❌ (Raw markdown) | 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit Log** | 🟡 (MySQL table) | ❌ (Empty screen) | 🟡 (Console logs) | 🟡 (Event log) | ❌ (Vaporware) | **✅ (Hash-Chained Cryptographic Log)**|
+| **Org-Owned Role Foundry (SOP→Role)**| ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering (ILLEGIBLE)** | ✅ (Explicit no-QA)| 🟡 (Citations) | ✅ (Manual pause) | 🟡 (Verification) | ❌ (Vaporware) | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **UI Polish & Industrial Ergonomics** | 8.0 / 10 | 5.5 / 10 | 3.0 / 10 (CLI) | 9.8 / 10 | 1.0 / 10 (Mockup)| **9.5 / 10 (Enterprise Workbench)** |
+| **OVERALL COMPETITIVE THREAT** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)** | **NEGLIGIBLE (LOW)**| **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **What EVERY team is doing (Table Stakes to match):**
+   - Running open-weight models from the **Qwen 2.5 family** (`3B`, `7B-Coder`, `8B`, or `14B`) served locally via Ollama or Podman.
+   - Slapping "Air-Gapped", "Local", and "Zero Egress" branding across dashboards and marketing pitches.
+   - Performing standard retrieval-augmented generation (RAG) over clean PDF text documents.
+
+2. **What NOBODY is doing (Our undefended white space):**
+   - **Zero teams have a "Role Foundry"**: Every competitor hardcodes roles (Safety Officer, Engineer, Admin) into static code or requires engineers to manually write complex JSON configurations. We are the **only team** providing an org-owned no-code compiler where a PSU manager uploads an arbitrary standard operating procedure (SOP) to compile a versioned AI role.
+   - **Zero teams handle degraded scans with "Honesty Engineering"**: When fed noisy, skewed, or degraded industrial scans, competitors either guess (hallucinate) or crash. We are the **only team** that explicitly emits `[ILLEGIBLE - CONFIDENCE < 85%]` markers to prevent refinery disasters.
+   - **Zero teams implement a tamper-evident hash-chained audit log**: Competitors store logs in mutable relational tables or terminal stdout where any insider can alter records. We are the **only team** offering a cryptographic SHA-256 Merkle-linked audit trail for PSU statutory compliance.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Dravix.AI Blinds Evaluators with Visual Grandeur**: A non-technical jury falls in love with Dravix’s 9.8/10 interface, interactive LangGraph animation, and polished refinery branding before testing edge cases, declaring them winners on visual presentation alone.
+2. **Refine Captivates Hardcore Linux / Cyber Evaluators**: An IT security director from MRPL evaluates Refine (Video 3) and values rootless Podman containers, SE-Linux enforcement, and terminal `ollama ps` proofs over web dashboards, dismissing GUI applications as "enterprise bloat."
+3. **Hardware Latency / GPU Bottleneck During Live Demo**: If Dravix runs their lightweight 7B model in 4 seconds while our tiered multi-lane router invokes a heavy reasoning lane that takes 35+ seconds under live evaluation, judges will perceive our system as sluggish.
+4. **Failure to Show Physical Cable Pull**: If we claim zero egress while connected to the hackathon Wi-Fi (even if only for local projector casting), judges will suspect cloud leakage.
+5. **Over-Indexing on Architecture Instead of Deliverables**: If we spend our 8-minute pitch explaining routing mathematics while competitors show downloadable Word documents and calculation sheets, judges will score competitors higher on immediate business utility.
+
+---
+
+#### D. Counter-Positioning Lines (Disarming Competitors Without Naming Them)
+
+- **Against Dravix.AI (Exposing Hardcoded Roles vs Role Foundry):**
+  > *"Any team can hardcode a beautiful demo for Boiler B2 corrosion. But what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if a plant engineer can upload an SOP and compile a new versioned AI role in 30 seconds without writing a single line of Python code."*
+
+- **Against Tech Byte & SAGE (Exposing Chatbots and Vaporware vs Real Systems):**
+  > *"Refinery inspection doesn't happen in a chatbot window, and it certainly doesn't happen in pre-rendered marketing videos. Our solution runs live on this workstation right now, ingests raw scans, and outputs certified Word and Excel deliverables ready for the refinery board."*
+
+- **Against Refine (Exposing Terminal Inaccessibility):**
+  > *"Refinery operators and statutory inspectors do not write bash scripts or inspect raw SQLite tables in a shell. True sovereign AI pairs air-tight kernel isolation with an enterprise workbench that empowers any non-technical safety officer."*
+
+- **Against All Teams (Exposing Mutable Logs vs Cryptographic Audit Proof):**
+  > *"In a PSU like MRPL, an audit log in a standard database or console printout is legally useless because any database admin can rewrite it. Our workbench writes every agent step to a cryptographically hash-chained Merkle ledger that guarantees non-repudiation for statutory safety reviews."*
+
+---
+
+#### E. 5 High-Impact Demo Moments to Adopt Immediately
+
+1. **The "Developer Inspect" Split-Drawer (Adopted from Dravix.AI)**:
+   Place a prominent top-nav toggle switch: `[OPERATOR WORKBENCH] ↔ [DEVELOPER / SECURITY INSPECT]`. Flipping it exposes the active routing lane, sandboxed Python code execution trace, and real-time socket packet monitor.
+2. **The Live Terminal `ollama ps` / `nvidia-smi` Split-Screen (Adopted from Refine)**:
+   Keep a compact terminal tile open showing live GPU VRAM allocation, local model IDs, and 0% outbound network traffic while the agent compiles reports.
+3. **The Executive KPI Summary Cards (Adopted from Dravix.AI)**:
+   Before rendering the document download buttons, display prominent summary metric tiles (e.g., *Corrosion Rate: 0.625 mm/yr | Status: CRITICAL OVERHAUL REQUIRED | Time in Service: 4 Years*).
+4. **The Three-Deliverable Export Suite (Adopted from SAGE)**:
+   From a single investigation session, generate and download a synchronized package: a detailed technical audit report (`.docx`), a numerical calculation sheet (`.xlsx`), and an executive slide deck (`.pptx`).
+5. **The Thermal / Socket Recovery Status Indicator (Adopted from Refine)**:
+   Display a real-time hardware telemetry pill in the header: `Hardware Guard: Healthy | GPU VRAM: 5.4/16 GB | Network: 0 B Egress`.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "How does your system compare to Dravix.AI, which also shows LangGraph and generates `.docx` files?"**
+  - **Our Answer:** *"Dravix is a well-designed static application, but it has two fundamental structural limitations: First, adaptability. Dravix hardcodes its refinery roles and calculation formulas into its source code. In contrast, our Role Foundry lets MRPL engineers upload any standard operating procedure PDF and automatically compile a new, fully versioned agent role in 30 seconds without writing code. Second, compliance integrity: Dravix logs events to standard mutable storage. Our workbench utilizes a cryptographically hash-chained Merkle audit trail where any insider attempt to alter logs breaks the cryptographic chain."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of running a single large 14B or 32B model like Refine?"**
+  - **Our Answer:** *"In an on-premise industrial plant, compute is strictly constrained. Running a 14B model for simple text classification or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our explainable router dispatches lightweight tasks to our 3B lane in under 2 seconds, runs visual layout through specialized OCR extractors, and reserves our 8B lane strictly for complex engineering reasoning. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "How do you prevent catastrophic hallucinations when reading smudged or damaged plant blueprints?"**
+  - **Our Answer:** *"We practice Honesty Engineering: our dual OCR + VLM cascade calculates local confidence scores for every bounding box. If numbers on an inspection tag or wall-thickness reading fall below 85% confidence, our model is strictly penalized against guessing and must output `[ILLEGIBLE - REQUIRES MANUAL VERIFICATION]`. In a high-pressure refinery, admitting illegibility saves lives; guessing causes explosions."*
+
+- **Q: "Can you prove right now that no data is leaving this machine?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+### VIDEO 6: SIH26117 Presentation — Team AIDUO — [Attached Screen Recording]
+
+> **CRITICAL INTELLIGENCE NOTE: THIS VIDEO IS A PPT-ONLY PITCH WITH ZERO RUNNING SOFTWARE. THERE IS NO CODE, NO RUNNING MODEL, NO TERMINAL OUTPUT, AND NO FUNCTIONAL USER INTERFACE DEMONSTRATED.**
+
+1. **Problem statement ID & title**
+   **PS 26117** — *"Sovereign On-Premise Agentic AI Workbench using Open-Weight Multimodal LLMs for Confidential Industrial Work"* (Theme: Smart Automation; Target Org: MRPL). Visible on Slide 1 at 00:00.
+
+2. **Their solution in ≤3 sentences**
+   Team AIDUO presents a theoretical proposal for an air-gapped, on-premise AI workbench designed for MRPL that routes industrial tasks to open-weight models (Qwen/Llama) and orchestrates multi-step workflows using LangGraph. The conceptual architecture includes an agentic plan→execute→validate loop, local RAG over plant SOPs, a Dockerized Python sandbox, and output generation into Word, PowerPoint, and Excel formats. However, the submission is strictly an idea deck presentation without any functional prototype or running software.
+
+3. **Tech stack (Slide Claims Only)**
+   - **LLMs**: `Qwen`, `Llama` (Slide 3 at 02:02).
+   - **Agent Orchestration**: `LangGraph`.
+   - **RAG & Vector Storage**: `FAISS`, `Qdrant`.
+   - **Backend**: Python, `FastAPI`.
+   - **Document Processing**: `Pandas`, `PyMuPDF`, `OpenPyXL`.
+   - **Code Sandbox**: `Docker` + Sandboxed Python.
+   - **Deployment Target**: Local GPU / Air-Gapped Server.
+
+4. **Demo proof moments**
+   - **00:00 – 06:31 [PPT-ONLY PITCH — ZERO DEMO PROOF]**:
+     - *00:00 – 01:08*: Title Slide and problem context narration.
+     - *01:09 – 02:01*: Slide 2 ("Idea Title") describing proposed features and uniqueness.
+     - *02:02 – 04:12*: Slide 3 ("Technical Approach") walking through an architectural workflow diagram and stack list.
+     - *04:13 – 04:59*: Slide 4 ("Feasibility and Viability") detailing GPU constraints and hallucination mitigations.
+     - *05:00 – 05:35*: Slide 5 ("Impact and Benefits") listing enterprise ROI bullets.
+     - *05:36 – 06:31*: Closing summary over Slide 2 and Slide 1.
+     - **Result**: **0.00 seconds of running software.**
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **🟡 claimed only** (Slide 3 mentions local GPU/Docker, but no running environment is shown).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Flowchart illustrates a "Model Router" box dispatching to Vision, Coding, Reasoning, and Document LLMs, but unbuilt).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 claimed only** (Flowchart shows input scan → synthesis → Word/Excel/PPT deliverable, but nothing is executed).
+   - (d) Sandboxed coding task: **🟡 claimed only** (Mentions Docker + Python Sandbox on slides).
+   - (e) Multimodal understanding: **🟡 claimed only** (Claims support for P&IDs, blueprints, handwriting, and photos on slides).
+   - (f) Proof of no external calls: **🟡 claimed only** (Claims *"ZERO EXTERNAL AI/API CALLS"* on slide footer; no packet logs or firewall configs shown).
+
+6. **Their sovereignty story**
+   - **Slide assertion only**: They place a banner at the bottom of their workflow slide stating *"ENTIRE WORKFLOW ON-PREMISE — ZERO EXTERNAL AI/API CALLS"*.
+   - No network namespace configs, socket inspectors, or iptables rules are shown.
+
+7. **Their model-selection story**
+   - **Slide-level architectural router**: Describes a conceptual router that inspects task intent to select between Vision, Coding, Reasoning, or Document models. No mathematical routing heuristic or implementation code is provided.
+
+8. **Their agent story**
+   - **Flowchart representation**: Outlines a standard *User Input → Task Understanding → Agent Planner → Model Router → Tools → Validation & Safety Checks → Deliverable* loop with a re-iteration loop if validation fails.
+
+9. **Deliverables**
+   - **Slide promises**: Claims ability to generate Word, PowerPoint, Excel, PDF, and working code. Zero sample deliverables or templates displayed.
+
+10. **UI quality**
+    - **0/10 (No UI)**: Standard SIH PowerPoint presentation slides only.
+
+11. **3 strongest points**
+    - **100% Problem Statement Text Alignment**: Their slides meticulously echo every requirement, keyword, and constraint written in PS 26117 (MRPL, P&IDs, sandboxing, deliverables, routing).
+    - **Well-Structured Architecture Flowchart (Slide 3)**: The workflow diagram correctly identifies the necessary pipeline stages (Input Processing → Planner → Router → Tools → Validation → Iteration → Export).
+    - **Accurate Risk Identification (Slide 4)**: Acknowledges genuine industrial deployment hurdles: VRAM limitations, OCR degradation on technical drawings, and AI hallucination risks.
+
+12. **3 weakest points / exploitable gaps**
+    - **Total Absence of Software**: A pure PPT idea pitch. In a hackathon evaluation against functioning prototypes, non-functional slides are immediately outranked.
+    - **Generic Architectural Buzzword Soup**: Names every popular framework (LangGraph, FAISS, Qdrant, Docker, PyMuPDF, FastAPI) without demonstrating integration or technical depth.
+    - **No Working Innovations**: Lacks tangible differentiators like an org-owned Role Foundry, hash-chained audit trails, or specific honesty scoring.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Validation & SOP Verification" Gateway in the Workflow**: Explicitly rendering a dedicated "Safety & Verification Gateway" block in architecture diagrams that checks outputs against SOP thresholds and verifies that zero API calls were triggered before releasing files to the user.
+
+14. **Questions judges asked them**
+    - *Not shown* (Solo voiceover narration over slides).
+
+15. **Threat level: LOW (NEGLIGIBLE)**
+    - *One-line justification*: Pure PowerPoint pitch with zero running software or verifiable implementations.
+
+---
+
+### COMPREHENSIVE FINAL SYNTHESIS ACROSS ALL 6 COMPETITIVE TEAMS
+
+```
+==================================================================================================================================
+DEFINITIVE COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+==================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| PS & Evaluation Criteria | Tech Byte (Video 1) | CoreOne (Video 2) | Refine (Video 3) | Dravix.AI (Video 4) | SAGE (Video 5) | AIDUO (Video 6) | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Workstation Deployment** | ✅ (127.0.0.1) | ✅ (localhost:3000) | ✅ (Fedora/Podman) | ✅ (Local Server) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection (≥2 Lanes)**| 🟡 (Static tabs) | ❌ (Single 8B) | 🟡 (Rule engines) | ✅ (Coder + Vision) | ❌ (Vaporware) | 🟡 (Flowchart) | **✅ (Explainable Router: 5 Lanes)** |
+| **(c) End-to-End Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL patch/DB) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Sandboxed Coding Task** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python Sandbox) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Verified Sandboxed Execution)** |
+| **(e) Multimodal Understanding** | 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed only) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (OCR-Specialist + VLM Cascade)** |
+| **(f) Proof of Zero Egress (Network)** | 🟡 (Wi-Fi active)| 🟡 (Static chips) | ✅ (Wi-Fi off/Sockets)| ✅ (Socket Monitor) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Live Socket Monitor + Block Logs)**|
+| **Real Enterprise Deliverables** | ❌ (Chat stream) | ❌ (Raw markdown) | 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit Log** | 🟡 (MySQL table) | ❌ (Empty screen) | 🟡 (Console logs) | 🟡 (Event log) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Hash-Chained Cryptographic Log)**|
+| **Org-Owned Role Foundry (SOP→Role)**| ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | ❌ (Absent) | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering (ILLEGIBLE)** | ✅ (Explicit no-QA)| 🟡 (Citations) | ✅ (Manual pause) | 🟡 (Verification) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | **LIVE CODE** | **PARTIAL** | **LIVE CLI** | **LIVE PROTOTYPE**| **MOCKUP ONLY**| **SLIDES ONLY** | **FULL PRODUCTION SYSTEM** |
+| **UI Polish & Ergonomics** | 8.0 / 10 | 5.5 / 10 | 3.0 / 10 (CLI) | **9.8 / 10** | 1.0 / 10 | 0.0 / 10 (PPT) | **9.5 / 10 (Industrial Workbench)** |
+| **COMPETITIVE THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)** | **NEGLIGIBLE** | **NEGLIGIBLE** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **The Universal Baseline (What EVERY team attempts):**
+   - Quantized open-weight models from the **Qwen 2.5 ecosystem** (`3B`, `7B-Coder`, `8B`, or `14B`) served on-premise via Ollama or Podman/Docker.
+   - Branding touting "Air-Gapped", "Local", and "Zero Egress".
+   - Standard retrieval-augmented generation (RAG) over clean PDF text documents.
+
+2. **The Undefended White Space (What NOBODY has built):**
+   - **Zero Competitors Have a "Role Foundry"**: Every team hardcodes roles into static code (Tech Byte, Dravix) or requires writing complex manual JSON configurations (Refine). Not a single team allows an MRPL engineer to upload an arbitrary SOP PDF and compile a new, org-owned versioned AI role with zero code. **This is our single largest functional differentiator.**
+   - **Zero Competitors Engineer for "Honesty over Guessing" on Corrupted Scans**: When fed distorted, low-contrast, or handwritten industrial plant scans, competitor models hallucinate numbers. Nobody explicitly outputs `[ILLEGIBLE - CONFIDENCE < 85%]` tokens to halt catastrophic errors.
+   - **Zero Competitors Implement Cryptographic Tamper-Evidence**: Competitors store audit events in standard mutable relational tables (MySQL/SQLite) or flat text files where a rogue insider can alter or wipe records. We are the **only team** offering an SHA-256 Merkle hash-chained audit log for statutory compliance.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Aesthetics Over Depth (The Dravix Scenario)**: A generalist jury is seduced by Dravix.AI’s 9.8/10 UI polish, animated LangGraph FSM, and refinery branding, awarding them first place before probing edge-case failures.
+2. **Hardcore Systems Bias (The Refine Scenario)**: A senior cybersecurity or infrastructure judge from ONGC disdains browser-based web wrappers and awards victory to Refine’s rootless Podman containers, SE-Linux enforcement, and terminal CLI proofs.
+3. **Hardware Latency / GPU Queue Bottleneck**: If Dravix runs a lightweight 7B model that outputs answers in 5 seconds while our tiered multi-lane router invokes a heavy reasoning lane taking 35+ seconds under live judge scrutiny, judges will perceive our workbench as slow.
+4. **Failure to Perform a Physical Air-Gap Demonstration**: If we leave our laptop connected to hackathon Wi-Fi (even just for display casting), skeptical judges will assume hidden cloud API egress unless we physically unplug the cable and show kernel-level socket blocking.
+5. **Over-Complicating the Pitch**: If we spend too much time lecturing on routing mathematics and Merkle trees while Dravix clicks "Download Boiler Maintenance Note (.docx)" and displays an Excel spreadsheet, judges will score competitors higher on immediate business value.
+
+---
+
+#### D. Counter-Positioning Lines (Exposing Competitor Gaps Without Naming)
+
+- **Against Dravix.AI (Hardcoded Roles vs No-Code Role Foundry):**
+  > *"It’s easy to hardcode a dazzling demo for Boiler B2 corrosion; but what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if a plant engineer can upload an SOP document and compile a new versioned AI role in 30 seconds without writing a single line of Python code."*
+
+- **Against Dravix.AI & Tech Byte (Mutable Logs vs Cryptographic Hash Chains):**
+  > *"In an ONGC-group PSU, audit logs stored in a standard database or console log are legally meaningless because any DBA can rewrite them. Our workbench writes every agent step to a cryptographically hash-chained tamper-evident ledger where any modification breaks the signature chain."*
+
+- **Against Refine (CLI Inaccessibility vs Operator Ergonomics):**
+  > *"Refinery operators and safety officers don’t work in Linux bash terminals. True sovereign AI must combine air-tight kernel isolation with an enterprise UI that outputs certified Word and Excel deliverables in one click."*
+
+- **Against SAGE & AIDUO (Vaporware / Slides vs Working Code):**
+  > *"Refinery safety cannot be managed with pre-rendered marketing videos or PowerPoint flowcharts. Our system is running live on this workstation right now with zero internet access, ingesting real scans, and generating verified deliverables on the fly."*
+
+---
+
+#### E. 5 Killer Demo Moments to Adopt Immediately
+
+1. **The "Developer Inspect" Drawer Toggle (from Dravix.AI)**:
+   Add a prominent top-nav toggle switch: `[OPERATOR WORKBENCH] ↔ [DEVELOPER / SECURITY INSPECT]`. Flipping it exposes the active routing lane, sandboxed Python code execution trace, and real-time socket packet monitor.
+2. **The "Refinery Personnel Badge" Authentication Modal (from Dravix.AI)**:
+   Style our login screen with MRPL PSU fields: `Personnel ID: ENG-MRPL-26117`, `Unit: CDU-II / Hydrocracker`, and `Role: Inspection Engineer`. This immediately grounds our solution in refinery operations.
+3. **The Live Terminal `ollama ps` / `nvidia-smi` Split-Screen (from Refine)**:
+   Keep a compact terminal tile open showing live GPU VRAM allocation, local model IDs, and 0% outbound network traffic while the agent compiles reports.
+4. **The Executive KPI Summary Cards (from Dravix.AI)**:
+   Before rendering the document download buttons, display prominent summary metric tiles (e.g., *Corrosion Rate: 0.625 mm/yr | Status: CRITICAL OVERHAUL REQUIRED | Time in Service: 4 Years*).
+5. **The Three-Deliverable Export Suite (from SAGE/Dravix)**:
+   From a single investigation session, generate and download a synchronized package: a detailed technical audit report (`.docx`), a numerical calculation sheet (`.xlsx`), and an executive slide deck (`.pptx`).
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors also generate `.docx` files and show code sandboxes. What makes your workbench different?"**
+  - **Our Answer:** *"Two fundamental enterprise capabilities: First, adaptability. Competitor platforms hardcode their refinery roles and formulas into source code. With our Role Foundry, an MRPL engineer can upload any new PDF SOP and compile a versioned agent role in 30 seconds without writing code. Second, audit integrity: competitor logs are mutable. Our workbench utilizes a cryptographically hash-chained Merkle audit trail where any insider attempt to alter logs breaks the cryptographic chain."*
+
+- **Q: "How do you handle smudged, low-quality scanned inspection reports that are common in Indian refineries?"**
+  - **Our Answer:** *"Most AI systems hallucinate when OCR confidence drops—inventing numbers that could cause a refinery explosion. We engineer for honesty: our dual OCR + VLM cascade calculates local confidence scores for every bounding box. If numbers on an inspection tag or wall-thickness reading fall below 85% confidence, our model is strictly penalized against guessing and must output `[ILLEGIBLE - REQUIRES MANUAL VERIFICATION]`. In a high-pressure refinery, admitting illegibility saves lives; guessing causes explosions."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of just running a 14B model?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Loading a massive 14B model for simple text classification or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "Can you prove right now that no data is leaving this machine?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+### VIDEO 7: AIRGAP — Sovereign On-Premise Agentic AI Workbench — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **PS 26117** — *"Sovereign On-Premise Agentic AI Workbench"* (Customized specifically for **MRPL**: header explicitly displays `MRPL CDU-II / Hydrocracker Precursor Triage` at 01:17).
+
+2. **Their solution in ≤3 sentences**
+   AIRGAP is an on-premise, air-gapped web platform (`localhost:4180`) designed for refinery safety engineering, featuring hybrid RAG retrieval, near-miss incident precursor triage, and an SHA-256 cryptographically chained audit ledger. It generates grounded responses with sentence-level citations mapped directly to source manual excerpts on a split-screen viewer and enforces "Calibrated Refusal" when documentation is missing. It incorporates a live tamper-detection engine that flags broken hash chains in red and pauses critical refinery actions behind a Human Governance Approval modal.
+
+3. **Tech stack**
+   - **LLM / Inference**: Open-weight models (mentions `Qwen` / `Llama` in voiceover; top bar shows `Dual-Engine Model` execution).
+   - **Retrieval Engine**: Hybrid RAG (combining lexical/keyword search with dense semantic vector embeddings).
+   - **Security & Integrity**: SHA-256 append-only hash-chained audit ledger, prompt injection filters, and RBAC governance gates.
+   - **Frontend**: Custom dark-mode web application running on `http://localhost:4180` with split-pane text highlighting.
+
+4. **Demo proof moments**
+   - **00:00 – 01:15 [SLIDE / VOICE CLAIM]**: High-level slide presentation introducing "AIRGAP", Aatmanirbhar Bharat alignment, hybrid RAG, and policy enforcement.
+   - **01:17 – 01:30 [LIVE DEMO]**: *Workflow 1 (Grounded Technical Q&A)*: Prompts for Hydrocracker R-101 temperature/pressure limits and PPE. Generates response in 2 seconds where each sentence has a green checkmark linked directly to the highlighted plant manual on the right pane.
+   - **01:31 – 01:43 [LIVE DEMO]**: *Comparative Query & Planner*: Prompts to compare maintenance isolation for Pump P-102A vs Compressor C-201. The agent auto-generates a 3-step plan (Query P-102A → Query C-201 → Comparative analysis) and renders a side-by-side comparison table with citations.
+   - **01:44 – 01:54 [LIVE DEMO]**: *Calibrated Refusal (Honesty Engine)*: Prompts for unrecorded equipment (*"Reactor R-202 in Plant 4"*). System triggers a purple `CalibratedRefusalIssued` badge and safely refuses: *"The provided internal plant manuals do not contain data regarding Reactor R-202 in Plant 4... system safely refuses to speculate."*
+   - **01:55 – 02:26 [LIVE DEMO]**: *Workflow 2 (HSE Precursor Triage Queue)*: Ingests 12 near-miss refinery incident logs, displays hazard severity across 4-block risk bars, calculates 90-day recurrence patterns, and provides action recommendations.
+   - **02:27 – 02:45 [LIVE DEMO]**: *Workflow 3 (Cryptographic Digital Audit Ledger)*: Displays an append-only SHA-256 hash chain. Clicks **"Simulate Tamper Event"** live; row #271 turns bright red (*"TAMPER DETECTED: Hash mismatch"*), triggers a governance warning, and upon clicking "Approve Restore", mathematically repairs the chain back to green.
+   - **02:46 – 02:52 [LIVE DEMO]**: *Human Governance Gate*: Shows modal popup requiring physical officer sign-off before committing high-risk safety overrides.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Running on `http://localhost:4180` on an offline local host).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Displays a `Dual-Engine Model` label in top nav, but no dynamic routing logic, benchmarks, or task-lane classification are shown).
+   - (c) Agentic task end-to-end scan→findings→docx: **❌ absent** (Only displays UI tables and text responses; no `.docx`, `.xlsx`, or `.pptx` files are compiled or downloaded).
+   - (d) Sandboxed coding task: **❌ absent** (No Python sandbox, code generation, or execution environment demonstrated).
+   - (e) Multimodal understanding: **🟡 claimed only** (Mentions images and drawings in voiceover, but all live demos use text-based manuals and incident logs; no OCR or visual P&ID analysis shown).
+   - (f) Proof of no external calls: **🟡 claimed only** (Top badge reads `EGRESS AUDIT: PASS (ZERO LEAKAGE)`, but no active packet captures, socket inspectors, or network interface dumps are shown).
+
+6. **Their sovereignty story**
+   - They rely on a top navigation status pill: `EGRESS AUDIT: PASS (ZERO LEAKAGE)` and voiceover assertions (*"completely offline on our local computer"*). 
+   - However, they do not show terminal socket tools, packet logs, or disabled network adapters live.
+
+7. **Their model-selection story**
+   - Static/dual-engine claim. Top bar reads `Dual-Engine Model`, but there is no explainable routing decision matrix or multi-lane model registry displayed.
+
+8. **Their agent story**
+   - Demonstrates a basic 3-step retrieval planner for comparative questions (01:36: *Step 1: Query P-102A → Step 2: Query C-201 → Step 3: Comparative synthesis*). 
+   - However, it lacks iterative environment interaction, tool use outside of RAG, and automated error-recovery.
+
+9. **Deliverables**
+   - **UI text and dashboard queues only**: No downloadable file deliverables (`.docx`, `.xlsx`, `.pptx`, or scripts) are produced.
+
+10. **UI quality**
+    - **9.0/10**: Highly functional, clean, and intuitive dark-mode interface. The split-screen manual viewer with sentence-level interactive citation highlighting and the interactive tamper-simulation audit ledger are exceptionally well-executed.
+
+11. **3 strongest points**
+    - **Live Tamper-Evident Hash Chain Simulation**: The "Simulate Tamper Event" button that turns an altered row red and requires governance restoration directly proves audit immutability live to evaluators.
+    - **Interactive Split-Screen Grounding**: Clicking any sentence with a green checkmark immediately highlights the exact paragraph in the original document viewer on the right.
+    - **Calibrated Refusal (Honesty Engine)**: Explicitly tests an out-of-distribution question and displays a clear `CalibratedRefusalIssued` warning instead of hallucinating.
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero File Deliverables**: Completely fails the PS requirement for end-to-end automated document compilation (no `.docx` maintenance notes or `.xlsx` sheets).
+    - **No Sandboxed Coding or Multimodal OCR**: Zero code interpreter, zero Python execution, and zero live image/scan/P&ID understanding shown.
+    - **Unverified Egress**: Network sovereignty is asserted via a static UI badge rather than verified via packet sniffing or socket dumps.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Simulate Tamper Event" Button**: Adding an interactive button on our hash-chained audit log that intentionally modifies a database byte, turns the Merkle node red, and displays an alert. This proves tamper-evidence dynamically to judges in 5 seconds.
+    - **Sentence-Level Interactive Document Highlighting**: Linking every claim in the generated output to an adjacent split-pane PDF/text viewer that scrolls and highlights the source evidence in real time.
+    - **The `CalibratedRefusalIssued` Status Badge**: Styling refusal messages with a dedicated warning banner to emphasize safety compliance.
+
+14. **Questions judges asked them**
+    - *Not shown* (Pre-recorded screen demo with narration; no live Q&A).
+
+15. **Threat level: HIGH**
+    - *One-line justification*: Highly dangerous on visual grounding, MRPL customization, and cryptographic audit proofs, but severely vulnerable on core PS requirements: zero file deliverables, no coding sandbox, and no multimodal OCR.
+
+---
+
+### COMPREHENSIVE FINAL SYNTHESIS ACROSS ALL 7 EVALUATED TEAMS
+
+```
+==================================================================================================================================================
+DEFINITIVE COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+==================================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| Evaluation Criteria | Tech Byte (#1) | CoreOne (#2) | Refine (#3) | Dravix.AI (#4) | SAGE (#5) | AIDUO (#6) | **AIRGAP (#7)** | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Deployment** | ✅ (Localhost) | ✅ (Localhost) | ✅ (Fedora/Podman) | ✅ (Local Server) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Localhost:4180)** | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection** | 🟡 (Static tabs)| ❌ (Single 8B) | 🟡 (Rule engines) | ✅ (Coder+Vision) | ❌ (Vaporware) | 🟡 (Flowchart) | **🟡 (Dual-engine label)**| **✅ (Explainable 5-Lane Router)**|
+| **(c) Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL patch/DB) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | 🟡 (Slide claim) | **❌ (Dashboard text only)**| **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Coding Sandbox** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python Sandbox)| ❌ (Vaporware) | 🟡 (Slide claim) | **❌ (Absent)** | **✅ (Verified Python REPL Sandbox)**|
+| **(e) Multimodal OCR/Scan**| 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed only) | ❌ (Vaporware) | 🟡 (Slide claim) | **🟡 (Claimed only)** | **✅ (OCR-Specialist + VLM Cascade)**|
+| **(f) Proof of Zero Egress** | 🟡 (Wi-Fi on) | 🟡 (Static chips) | ✅ (Wi-Fi off/Sockets)| ✅ (Socket Monitor) | ❌ (Vaporware) | 🟡 (Slide claim) | **🟡 (Static badge only)**| **✅ (Live Socket Monitor + Block Logs)**|
+| **Real File Deliverables** | ❌ (Chat stream)| ❌ (Raw markdown)| 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`) | ❌ (Vaporware) | 🟡 (Slide claim) | **❌ (No files downloaded)**| **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit**| 🟡 (MySQL table)| ❌ (Empty screen)| 🟡 (Console logs) | 🟡 (Event log) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (SHA-256 Chain + Tamper Demo)**| **✅ (Hash-Chained Merkle Audit Ledger)**|
+| **Org-Owned Role Foundry** | ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | ❌ (Absent) | **❌ (Hardcoded refinery roles)**| **✅ (No-Code SOP-to-Role Compiler)**|
+| **Honesty Engineering** | ✅ (Refusal) | 🟡 (Citations) | ✅ (Manual pause) | 🟡 (Verification) | ❌ (Vaporware) | 🟡 (Slide claim) | **✅ (Calibrated Refusal Badge)**| **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | LIVE CODE | PARTIAL | LIVE CLI | LIVE PROTOTYPE | MOCKUP ONLY | SLIDES ONLY | **LIVE CODE** | **FULL PRODUCTION SYSTEM** |
+| **UI Quality (out of 10)** | 8.0 | 5.5 | 3.0 (CLI) | **9.8** | 1.0 | 0.0 (PPT) | **9.0** | **9.5 (Industrial Ergonomics)** |
+| **OVERALL THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)** | **NEGLIGIBLE** | **NEGLIGIBLE** | **HIGH** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **What EVERY team is doing (Table Stakes to match):**
+   - Running local quantized open-weight models (**Qwen 2.5** / **Llama 3**).
+   - Displaying security chips claiming "Air-Gapped" and "Zero Egress".
+   - Implementing RAG with citation links back to document sources.
+   - Branding specifically around **MRPL / ONGC refinery operations** (CDU units, Hydrocrackers, P&IDs).
+
+2. **What NOBODY is doing (Our undefended white space):**
+   - **Nobody has a "Role Foundry"**: Every single team—including Dravix and AIRGAP—hardcodes their roles (Safety Officer, Inspection Engineer) and pre-bakes templates into code. Not a single competitor allows an MRPL engineer to upload an arbitrary SOP PDF and compile a new, org-owned versioned AI role with zero code.
+   - **Nobody outputs BOTH real file deliverables AND sandboxed code execution while proving air-gapped egress**:
+     - *Dravix.AI* generates `.docx` files and shows code sandboxes, but lacks live degraded scan OCR and dynamic role compilation.
+     - *AIRGAP* has a live SHA-256 tamper demo and calibrated refusal, but produces **zero file deliverables** and has **no code sandbox**.
+     - *Refine* has ironclad CLI air-gap proof, but **zero GUI** and **no executive reports**.
+   - **Nobody handles severely degraded scans with explicit confidence thresholding**: Only our workbench treats `ILLEGIBLE` as an explicit first-class safety token rather than guessing or failing silently.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Aesthetic Seduction by Dravix.AI or AIRGAP**: A jury evaluates Dravix’s 9.8/10 UI with LangGraph FSM or AIRGAP’s 9.0/10 split-screen highlighter, prioritizing smooth animations over our deeper backend capabilities (Role Foundry, Merkle chains, multi-lane routing).
+2. **AIRGAP's "Simulate Tamper" Demo Steals the Show**: Judges are blown away when AIRGAP clicks "Simulate Tamper" and turns an audit row red live on screen. If our audit log is static, AIRGAP wins the security narrative.
+3. **Hardcore Systems Bias (Refine Scenario)**: A senior ONGC IT/Cybersecurity evaluator favors Refine’s rootless Podman containers, SE-Linux enforcement, and terminal CLI over web applications, dismissing GUI dashboards as potential attack surfaces.
+4. **Failure to Complete an End-to-End File Download Live**: If our `.docx`/`.xlsx` file generation hangs or throws an OpenPyXL/python-docx formatting error during the live pitch, while Dravix clicks "Download Maintenance Note (.docx)" seamlessly, we lose credibility.
+5. **Latency Lag Under Live Questioning**: If our tiered router sends a prompt to a heavy reasoning model taking 40 seconds, while AIRGAP or Dravix responds in 2 to 4 seconds using lightweight 3B/7B models, judges will penalize us for slow responsiveness.
+
+---
+
+#### D. Counter-Positioning Lines (Exposing Competitor Gaps Without Naming)
+
+- **Against AIRGAP (Exposing the Missing Deliverables & Missing Sandbox):**
+  > *"Refinery safety officers cannot run plant turnarounds from a chat window or a dashboard queue. Ask any team here if their agent can execute calculations in a secure Python sandbox and output a signed, compliant Word report and Excel data sheet ready for the refinery board."*
+
+- **Against Dravix.AI & AIRGAP (Exposing Hardcoded Roles vs No-Code Role Foundry):**
+  > *"It’s easy to hardcode a dazzling demo for Boiler B2 or Hydrocracker R-101. But what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if an engineer can upload an SOP and compile a brand-new versioned AI role in 30 seconds without writing Python code."*
+
+- **Against Tech Byte & AIRGAP (Exposing Static Egress Badges vs Live Packet Inspection):**
+  > *"A green UI badge saying 'Zero Leakage' is not cybersecurity proof—it's just HTML. Our workbench runs a live kernel-level socket monitor that displays every outbound connection attempt in real time and proves zero egress with an exportable audit log."*
+
+- **Against Refine (Exposing Terminal Inaccessibility):**
+  > *"Refinery operators and statutory safety auditors do not write bash scripts or inspect raw SQLite tables in a shell. True sovereignty requires pairing air-tight kernel isolation with an enterprise workbench that non-technical engineers can operate immediately."*
+
+---
+
+#### E. 5 High-Impact Demo Moments to Adopt Immediately
+
+1. **The "Simulate Tamper Event" Button on our Merkle Audit Log (Directly Stolen from AIRGAP)**:
+   Add a button to our audit ledger: `[SIMULATE TAMPER EVENT]`. Clicking it modifies a historical hash, turns the log row red, alerts the interface, and demonstrates our cryptographic self-healing verification back to green.
+2. **The "Developer Inspect" Drawer Toggle (Stolen from Dravix.AI)**:
+   Add a prominent top-nav toggle switch: `[OPERATOR WORKBENCH] ↔ [DEVELOPER / SECURITY INSPECT]`. Flipping it exposes our explainable routing matrix, sandboxed Python code execution trace, and real-time socket packet monitor.
+3. **Sentence-Level Source Manual Highlighting (Stolen from AIRGAP)**:
+   In our investigation results, make citation badges clickable so that clicking a claim automatically scrolls and highlights the exact paragraph and bounding box in the source document on an adjacent panel.
+4. **The Live Terminal `ollama ps` Split-Screen Proof (Stolen from Refine)**:
+   Keep a compact terminal tile open showing live GPU VRAM allocation, local model IDs, and 0% outbound network traffic while our agent compiles reports.
+5. **The Three-Deliverable Export Suite (Stolen from Dravix/SAGE)**:
+   From a single investigation session, generate and download a synchronized package: a detailed technical audit report (`.docx`), a numerical calculation sheet (`.xlsx`), and an executive slide deck (`.pptx`).
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like Dravix generate `.docx` files and AIRGAP shows cryptographic hash chains. What makes your solution strictly superior?"**
+  - **Our Answer:** *"Each competitor solves only half the problem: Dravix generates files but has no Role Foundry and uses standard mutable logs; AIRGAP shows a hash chain and citations but cannot generate real `.docx` files or execute sandboxed code. Our workbench unites the entire puzzle: an explainable 5-lane model router, sandboxed Python calculation, automated `.docx`/`.xlsx` file deliverables, an SHA-256 Merkle audit trail, and our flagship differentiator—the Role Foundry, which lets MRPL compile new AI roles from SOPs without writing code."*
+
+- **Q: "How does your system handle missing or unrecorded plant data without hallucinating?"**
+  - **Our Answer:** *"We practice Honesty Engineering. When asked about equipment or parameters not present in MRPL's verified documentation (like unlisted reactors), our agent triggers an explicit Calibrated Refusal rather than guessing. Furthermore, on scanned blueprints and inspection sheets, low-confidence text is tokenized as `[ILLEGIBLE - REQUIRES VERIFICATION]`. In a high-pressure refinery, admitting what you don't know prevents catastrophic failures."*
+
+- **Q: "Why do you need a multi-lane model router instead of just running one model for everything?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Running a large reasoning model for simple text extraction or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This gives MRPL 4x higher concurrency on a single workstation."*
+
+- **Q: "Can you prove right now that your workbench has zero internet egress?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+### VIDEO 8: KRYPTO — Sovereign AI Workbench (SIH26117) — Team Manipulators — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **SIH26117** — *"Sovereign On-Premise Agentic AI Workbench using Open-Weight Multimodal LLMs for Confidential Industrial Work"* (Theme: Smart Automation; Team Name: Manipulators). Visible on Slide 1 at 00:00 and in the app header at 00:32.
+
+2. **Their solution in ≤3 sentences**
+   KRYPTO is a fully functional on-premise industrial AI workbench (`localhost:5173` with a FastAPI backend) powered by local Ollama models (`Qwen2.5-Reasoning`, `Qwen2.5-Coder`, and `Qwen2.5-VL`) for refinery operations. It implements an explainable multi-model router, a 7-step verifiable agent loop, a dual OCR + VLM agreement scoring cascade for handwritten P&ID notes, and a mandatory Human-in-the-Loop approval gate before compiling real `.docx` reports and `.xlsx` equipment tables. It includes a comprehensive runtime diagnostics drawer displaying live model registries, role-based document access controls, zero-egress network monitors, and a hash-chained audit ledger.
+
+3. **Tech stack**
+   - **LLMs / VLMs**: `Qwen2.5-Reasoning`, `Qwen2.5-Coder`, `Qwen2.5-VL` (served on-premise via Ollama at `localhost:11434` — verified in System Health at 03:49).
+   - **OCR**: Tesseract OCR v5.5.0 (verified in System Health at 03:49).
+   - **Backend**: Python + FastAPI (running on port `8000`).
+   - **Frontend**: React / Vite running on `http://localhost:5173`.
+   - **Database & Audit**: SQLite (`sqlite3 (audit/db)`), SHA-256 hash-chained audit provenance logger.
+   - **Document Generation**: `python-docx` (`.docx` generator) and OpenPyXL (`.xlsx` generator).
+   - **Security / RBAC**: Role-based access control engine with document-level clearance checks (gating manager-only files like `Vendor_Negotiation_Memo.pdf`).
+
+4. **Demo proof moments**
+   - **00:00 – 00:31 [SLIDE / WEBCAM INTRO]**: Team title slide and verbal problem framing by speaker.
+   - **00:32 – 01:13 [LIVE DEMO]**: Workbench dashboard review: status indicators (`Local AI Connected`, `Zero Egress`, `System READY`), role switcher (`Role: ENGINEER`), and inspection prompt setup.
+   - **01:14 – 01:30 [LIVE DEMO]**: Live execution of 7-step agent loop over `Unit-4 Inspection`:
+     - Step 1: Classify task (`Selected Qwen2.5 for reasoning - 17ms`).
+     - Step 2: Retrieve SOP evidence (`3 chunks - 578ms`).
+     - Step 3: Inspect equipment register (`2 chunks - 30ms`).
+     - Step 4: Analyze findings (`3 findings, 2 actions - 4934ms`).
+     - Step 5: Validate evidence grounding (`All 2 referenced equipment IDs backed by evidence`).
+     - Step 6: Prepare summary (`Excel lookup - 11ms`).
+     - Step 7: Request human approval (`Awaiting approval to generate DOCX/XLSX`).
+   - **01:31 – 02:26 [LIVE DEMO]**: Grounded inspection findings generated with citations (`Unit4_Maintenance_SOP.pdf`, `Unit4_Inspection_Report.pdf`, `Unit4_Equipment_Register.xlsx`) detailing P-203 pump vibration and V-204 valve stiffness.
+   - **02:27 – 02:45 [LIVE DEMO]**: Human Approval Gate: Engineer clicks `Approve` at 02:34; system updates state to `APPROVED by ENGINEER` and instantly generates two downloadable files: `Krypto_Unit4_Inspection_Report.docx` and `Krypto_Findings.xlsx`.
+   - **02:42 – 02:53 [LIVE DEMO]**: Downloads `Krypto_Unit4_Inspection_Report.docx` (38.8 KB) live in Chrome, opens it in macOS Document Viewer/Word, displaying formatted executive tables, citations, and maintenance recommendations.
+   - **02:55 – 03:23 [LIVE DEMO]**: *P&ID + Handwritten Note Tab*: Ingests an engineering P&ID drawing with an attached sticky note (*"P-203 pump - saw rust on discharge flange bolts..."*). Clicks `Run` at 02:58:
+     - Dispatches to `Qwen2.5-VL` (28ms).
+     - Runs Tesseract OCR on handwriting (confidence: `84.1%`).
+     - Runs Vision-transcription (127 characters).
+     - Computes dual **"Agreement Score: 96.8% (OCR vs. Vision)"**.
+     - Extracts 4 P&ID components and cross-references them against the Excel equipment register.
+   - **03:24 – 03:51 [LIVE DEMO]**: Clicks `Show Details` opening the live diagnostics sidebar:
+     - *Model Router*: Shows active classification (`task: vision`, `modality: image`, `candidate models`, explainability rationale).
+     - *Model Registry*: Shows status of Qwen-Reasoning, Qwen-Coder, Qwen-VL, Embeddings, with a `+ Add Local Model` button.
+     - *Security & RBAC*: Active role permissions table showing allowed vs restricted files.
+     - *Network Monitor*: `External Connections: 0`, `Cloud AI APIs: BLOCKED`, `Processing Mode: ON-PREMISE`.
+     - *System Health*: Verifies running processes (FastAPI, Ollama 3 models, Tesseract 5.5.0, SQLite).
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Localhost:5173 + FastAPI localhost:8000 + Ollama on-premise).
+   - (b) Auto model selection ≥2 task types: **✅ shown live** (Explainable Model Router dispatches text reasoning to `Qwen2.5-Reasoning` and diagram/handwriting tasks to `Qwen2.5-VL` with live routing justification logs).
+   - (c) Agentic task end-to-end scan→findings→docx: **✅ shown live** (Ingests inspection data → runs multi-tool verification → engineer approves → compiles and downloads real `.docx` and `.xlsx` files opened live).
+   - (d) Sandboxed coding task: **🟡 claimed only** (Sidebar lists `Qwen2.5-Coder` and includes a `Run Python Calculation` routing test button, but no live Python REPL sandbox terminal execution was shown).
+   - (e) Multimodal understanding: **✅ shown live** (Ingests complex P&ID drawing + handwriting, performs dual Tesseract OCR + Qwen-VL transcription, and computes a 96.8% agreement score).
+   - (f) Proof of no external calls: **🟡 claimed only** (Sidebar displays `External Connections: 0` and `Cloud AI APIs: BLOCKED`, but does not show a live OS socket sniffer or network adapter disconnection).
+
+6. **Their sovereignty story**
+   - **Detailed internal telemetry**: They have a dedicated "Network" panel in their runtime sidebar showing `External Connections: 0`, `Cloud AI APIs: BLOCKED`, and `Processing Mode: ON-PREMISE`.
+   - However, they do not show terminal Wireshark/socket-level packet dumps or a physical cable-pull test.
+
+7. **Their model-selection story**
+   - **Fully explainable multi-lane router shown live**: The "Model Router" panel in the sidebar breaks down the exact routing decision:
+     - Detects `Task Type: vision`, `Modality: image`, `Sensitivity: confidential`.
+     - Compares candidate models (`Qwen2.5-VL`, `Qwen2.5-Coder`, `Qwen2.5-Reasoning`).
+     - Outputs an explicit explainability log: *"Why this model was selected: Selected Qwen2.5-VL for visual understanding, OCR over confidential data, processed entirely on-premise via Ollama."*
+
+8. **Their agent story**
+   - **Real plan→retrieve→inspect→validate→approve→deliver loop**:
+     - Steps are explicitly broken down with real execution times (e.g., `Classify task: 17ms`, `Retrieve SOP: 578ms`, `Analyze findings: 4934ms`).
+     - Cross-references data across multiple files (PDF reports, SOPs, Excel registers) and pauses for human sign-off before generating deliverables.
+
+9. **Deliverables**
+   - **Real native industrial files**: Compiles and downloads **`.docx`** (`Krypto_Unit4_Inspection_Report.docx` - 38.8 KB) and **`.xlsx`** (`Krypto_Findings.xlsx`). Word document was opened and verified live on screen.
+
+10. **UI quality**
+    - **9.6/10**: Exceptional engineering dashboard. Clean layout, intuitive tab structure, real-time step timers, interactive human approval modal, and an extensive "Show Details" runtime diagnostics drawer.
+
+11. **3 strongest points**
+    - **Dual OCR + VLM Agreement Scoring (96.8%)**: Running both Tesseract OCR and Qwen2.5-VL on handwriting and computing an agreement score is technically brilliant and directly demonstrates multimodal robustness.
+    - **Transparent, Explainable Model Router**: The sidebar explicitly displays the routing decision matrix, candidate models, required skills, and rationale for choosing a specific model.
+    - **Complete End-to-End File Deliverable Pipeline**: Real `.docx` and `.xlsx` generation triggered by an explicit Human-in-the-Loop approval gate, verified by opening the Word file live.
+
+12. **3 weakest points / exploitable gaps**
+    - **No Role Foundry (SOP-to-Role Compilation)**: Roles are hardcoded dropdown options (`ENGINEER`, `OPERATOR`, `MANAGER`, `SUPERVISOR`). They do NOT have a no-code compiler where an enterprise uploads an unformatted SOP to generate new versioned roles.
+    - **No Sandboxed Python Execution Shown**: Although `Qwen2.5-Coder` is present, they did not show an isolated Python REPL sandbox executing code live (unlike Dravix.AI).
+    - **Network Sovereignty Unproven at Kernel Level**: Relies on application-level status labels (`External Connections: 0`) rather than live OS-level packet monitors, iptables rules, or physical cable-pull demonstrations.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Dual OCR + VLM Agreement Score" (Top Priority Steal)**: Displaying `Agreement Score: XX.X% (OCR vs. Vision Model)` when processing scanned/handwritten notes. It immediately proves why dual cascading is superior to single-model guessing.
+    - **The "Why This Model Was Selected" Explainability Card**: Displaying the candidate models, task modality, required skills, and an English rationale sentence explaining the routing choice.
+    - **Document Clearance Warning in RBAC**: Visually displaying restricted documents in the sidebar with red badges (e.g., `RESTRICTED - ALLOWED: MANAGER ONLY`) to demonstrate data compartmentalization.
+
+14. **Questions judges asked them**
+    - *Not shown* (Solo walkthrough; no jury Q&A).
+
+15. **Threat level: CRITICAL (HIGH)**
+    - *One-line justification*: Beside Dravix.AI, this is the most formidable competitor: working 3-model local stack, explainable router, dual OCR+VLM agreement scoring, human approval gates, and real `.docx`/`.xlsx` file generation.
+
+---
+
+### COMPREHENSIVE FINAL SYNTHESIS ACROSS ALL 8 EVALUATED TEAMS
+
+```
+================================================================================================================================================================
+DEFINITIVE MASTER COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+================================================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| PS & Evaluation Criteria | Tech Byte (#1) | CoreOne (#2) | Refine (#3) | Dravix (#4) | SAGE (#5) | AIDUO (#6) | AIRGAP (#7) | **KRYPTO (#8)** | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Deployment** | ✅ (127.0.0.1) | ✅ (localhost) | ✅ (Fedora/Podman)| ✅ (Local GPU) | ❌ (Vaporware) | 🟡 (Slide claim) | ✅ (Localhost) | **✅ (Localhost:5173)** | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection** | 🟡 (Static tabs)| ❌ (Single 8B) | 🟡 (Rule engines) | ✅ (Coder+Vision)| ❌ (Vaporware) | 🟡 (Flowchart) | 🟡 (Dual engine) | **✅ (Explainable Router)**| **✅ (Explainable 5-Lane Router)**|
+| **(c) Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL patch/DB)| ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide claim) | ❌ (Dashboard text) | **✅ (`.docx` / `.xlsx`)** | **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Coding Sandbox** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python REPL)| ❌ (Vaporware) | 🟡 (Slide claim) | ❌ (Absent) | **🟡 (Coder in registry)**| **✅ (Verified Python REPL Sandbox)**|
+| **(e) Multimodal OCR/Scan**| 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed) | ❌ (Vaporware) | 🟡 (Slide claim) | 🟡 (Claimed) | **✅ (OCR+VLM 96.8% Score)**| **✅ (OCR-Specialist + VLM Cascade)**|
+| **(f) Proof of Zero Egress** | 🟡 (Wi-Fi on) | 🟡 (Static chips)| ✅ (Wi-Fi off) | ✅ (Socket Mon) | ❌ (Vaporware) | 🟡 (Slide claim) | 🟡 (Static badge) | **🟡 (UI label: 0 conn)** | **✅ (Live Socket Monitor + Block Logs)**|
+| **Real File Deliverables** | ❌ (Chat stream)| ❌ (Raw markdown)| 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide claim) | ❌ (No files) | **✅ (Opened Word doc live)**| **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit**| 🟡 (MySQL table)| ❌ (Empty screen)| 🟡 (Console logs)| 🟡 (Event log) | ❌ (Vaporware) | 🟡 (Slide claim) | ✅ (SHA-256 Tamper Demo)| **🟡 (Hash chain log)** | **✅ (Hash-Chained Merkle Audit Ledger)**|
+| **Org-Owned Role Foundry** | ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | ❌ (Absent) | ❌ (Hardcoded) | **❌ (Hardcoded dropdown)** | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering** | ✅ (Refusal) | 🟡 (Citations) | ✅ (Manual pause)| 🟡 (Verification)| ❌ (Vaporware) | 🟡 (Slide claim) | ✅ (Calibrated Refusal)| **✅ (Grounded / Refusal)** | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | LIVE CODE | PARTIAL | LIVE CLI | LIVE PROTOTYPE | MOCKUP ONLY | SLIDES ONLY | LIVE CODE | **LIVE CODE** | **FULL PRODUCTION SYSTEM** |
+| **UI Quality (out of 10)** | 8.0 | 5.5 | 3.0 (CLI) | **9.8** | 1.0 | 0.0 (PPT) | 9.0 | **9.6** | **9.5 (Industrial Ergonomics)** |
+| **COMPETITIVE THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)**| **NEGLIGIBLE** | **NEGLIGIBLE** | **HIGH** | **CRITICAL (HIGH)** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **The Core Front-Runners (Our Real Competition):**
+   - Out of 8 teams evaluated, only **TWO** teams are executing at an elite, comprehensive level: **Dravix.AI (#4)** and **KRYPTO (#8)**.
+   - Both run local multi-model stacks (Qwen 2.5 family), both generate real `.docx`/`.xlsx` deliverables, both have refined dark-mode UIs, and both enforce human approval gates.
+   - Refine (#3) and AIRGAP (#7) excel in niche areas (Refine in raw Linux/container air-gapping; AIRGAP in live SHA-256 tamper simulation), but lack full deliverable pipelines.
+
+2. **The Meta-Stack Across All Competitors:**
+   - Inference: **Ollama** running locally on host.
+   - LLMs: **Qwen 2.5 (3B/7B/14B/Coder)** + **Qwen 2.5-VL / Llama-3.2-Vision**.
+   - Backend: **FastAPI**.
+   - Parsing: **PyMuPDF**, **Tesseract OCR**, and **OpenPyXL**.
+
+3. **Our Undefended White Space (How We Win Gold):**
+   - **ABSOLUTE WHITE SPACE: The "Role Foundry" (SOP-to-Role Compilation)**:
+     - Not a single competitor (not even Dravix or Krypto) has a Role Foundry. Dravix hardcodes refinery templates; Krypto hardcodes a static role dropdown (`ENGINEER`, `OPERATOR`, `MANAGER`).
+     - **Our Pitch Winning Weapon**: We demonstrate uploading an unformatted MRPL SOP PDF and having our workbench automatically compile a new, org-owned, versioned agent role with custom tools and schemas in 30 seconds.
+   - **HONESTY ENGINEERING: The `ILLEGIBLE` Protocol**:
+     - Krypto introduced a brilliant "OCR vs Vision Agreement Score" (96.8%), but when both models encounter blurred or damaged numbers, they still attempt to guess.
+     - Our workbench explicitly outputs `[ILLEGIBLE - CONFIDENCE < 85%]` tokens to halt refinery catastrophic failure.
+   - **PROVABLE ZERO EGRESS: Kernel Sockets + Physical Pull**:
+     - Dravix and Krypto show UI badges saying "0 connections" or "loopback only".
+     - We physically pull the ethernet cable, disable Wi-Fi, run the entire pipeline, and inspect the live kernel packet monitor proving zero dropped/attempted packets.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Krypto’s Dual OCR+VLM Agreement Score (96.8%) Dazzles Judges**: When Krypto shows both Tesseract OCR and Qwen-VL reading a handwritten sticky note and computing a 96.8% agreement score, technical evaluators will see immediate industrial proof. If our OCR demo looks like standard text extraction, Krypto beats us on multimodal rigor.
+2. **Dravix or Krypto Wins on UI Fluidity**: Both Dravix (9.8) and Krypto (9.6) have commercial-grade interfaces with sub-second animations, metric badges, and file viewers. If our frontend experiences any layout glitch or latency lag, judges will favor their visual polish.
+3. **AIRGAP's "Simulate Tamper" Demo Steals the Security Narrative**: If AIRGAP clicks their live "Simulate Tamper" button and turns a hash chain red while our audit log is just a static table, AIRGAP wins the compliance award.
+4. **Failure During Live File Download**: Both Dravix and Krypto smoothly clicked "Download Report (.docx)" and opened real Word files live. If our `.docx` download throws a file-stream error or formatting bug during the live presentation, we lose instantly.
+5. **Over-Lecturing on Architecture**: If we spend 6 minutes explaining model routing heuristics and Merkle trees while competitors spend 6 minutes showing real plant problems being solved, judges will score competitors higher on domain utility.
+
+---
+
+#### D. Counter-Positioning Lines (Exposing Competitor Gaps Without Naming)
+
+- **Against Krypto & Dravix.AI (Hardcoded Roles vs No-Code Role Foundry):**
+  > *"Competitors have built impressive static demos with hardcoded dropdowns for 'Engineer' or 'Safety Officer'. But what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if an engineer can upload an SOP PDF and compile a brand-new versioned AI role in 30 seconds without writing a single line of Python code."*
+
+- **Against Krypto & AIRGAP (Missing Sandbox vs Verified Python Execution):**
+  > *"An engineering workbench cannot stop at text retrieval. If an engineer needs to compute wall thickness decay or ASME stress tolerances, the agent must write, execute, and verify math in an isolated Python sandbox, not hallucinate equations in conversational prose."*
+
+- **Against All Teams (Static Egress Badges vs Physical Kernel Verification):**
+  > *"A green UI badge saying 'Zero Egress' or '0 Connections' is just front-end HTML. We don't ask you to trust our interface: we run a live kernel-level socket inspector, and we can physically pull the network cable out of this machine right now while our agent continues compiling certified Word and Excel deliverables."*
+
+- **Against Krypto (Agreement Scores vs Honesty Engineering):**
+  > *"Computing agreement between OCR and a vision model is great when text is readable, but what happens when a maintenance sheet is oil-stained or torn? Most models guess. In a high-pressure refinery, guessing causes explosions. Our system explicitly tokenizes low-confidence data as `[ILLEGIBLE]` and halts execution for human safety sign-off."*
+
+---
+
+#### E. 5 High-Impact Demo Moments to Adopt Immediately
+
+1. **The Dual OCR + Vision Agreement Score (Directly Stolen from Krypto)**:
+   In our multimodal P&ID/scan analysis demo, display a split-view card showing Tesseract OCR output next to VLM transcription with a prominent badge: `Cross-Model Agreement Score: 97.4% (OCR vs. VLM)`. This demonstrates immense technical depth.
+2. **The "Simulate Tamper Event" Button on our Merkle Log (Stolen from AIRGAP)**:
+   Add an interactive `[SIMULATE TAMPER EVENT]` button on our audit ledger. Clicking it alters a historical record, turns the hash row red, triggers an alert, and restores it back to green upon cryptographic verification.
+3. **The "Why This Model Was Selected" Explainability Box (Stolen from Krypto)**:
+   In our routing drawer, display the candidate models, task modality, required skills, and an explicit plain-English explanation of why the router selected the Fast, Vision, or Reasoning lane.
+4. **The "Developer Inspect" Navigation Drawer (Stolen from Dravix.AI)**:
+   Include a toggle in the top bar: `[OPERATOR WORKBENCH] ↔ [DEVELOPER / SECURITY INSPECT]` that flips between the simple engineer interface and the underlying routing trace, sandbox stdout, and socket monitor.
+5. **The Live File Download & Open Sequence (Stolen from Krypto & Dravix)**:
+   Ensure our live pitch includes clicking `Download .docx` and immediately opening the formatted Word document on screen to show real tables, headers, and citations.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like Krypto also show multi-model routing and generate `.docx` and `.xlsx` files. Why should MRPL choose your workbench?"**
+  - **Our Answer:** *"Krypto is an impressive prototype, but it has one fatal enterprise limitation: hardcoded rigidity. Krypto's roles, prompts, and document schemas are hardcoded into its source code. In a living refinery like MRPL, SOPs change constantly. With our Role Foundry, an MRPL engineer uploads a new PDF standard operating procedure, and our workbench compiles a brand-new, org-owned, versioned agent role in 30 seconds with zero code. Furthermore, our workbench executes code in an isolated Python sandbox and features a cryptographically hash-chained Merkle audit ledger that prevents DBA tampering."*
+
+- **Q: "How do you handle smudged or handwritten maintenance notes on complex P&ID diagrams?"**
+  - **Our Answer:** *"We use an OCR-specialist + VLM cascade. We run specialized OCR (Tesseract) in parallel with an open-weight vision-language model (Qwen-VL) and compute a cross-modal agreement score. If the text is damaged or confidence drops below 85%, our Honesty Engine strictly forbids guessing and emits `[ILLEGIBLE - MANUAL CHECK REQUIRED]`. Admitting illegibility preserves plant safety; guessing causes disasters."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of running a single large 14B or 32B model?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Running a heavy reasoning model for simple text extraction or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "Can you prove right now that your workbench has zero internet egress?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+
+### VIDEO 9: Sovara AI — Team T6 — [Attached Screen Recording]
+
+> **CRITICAL INTELLIGENCE NOTE: THIS VIDEO IS A PPT-ONLY PITCH WITH ZERO RUNNING SOFTWARE. THERE IS NO RUNNING MODEL, NO CODE EXECUTION, NO TERMINAL DEMONSTRATION, AND NO FUNCTIONAL USER INTERFACE SHOWN.**
+
+1. **Problem statement ID & title**
+   **PS 26117** — *"Sovereign On-Premise Agentic AI Workbench using Open-Weight Multimodal LLMs for Confidential Industrial Work"* (Theme: Smart Automation; Team ID: T6; Team Name: T6). Visible on Slide 1 at 00:00.
+
+2. **Their solution in ≤3 sentences**
+   Team T6 proposes "Sovara AI", a conceptual on-premise agentic workbench designed for industrial facilities like defense, PSUs, and refineries to process scattered confidential SOPs, engineering drawings, and reports without cloud egress. Their slide architecture specifies a Node.js/Express backend paired with Ollama local models, ChromaDB for vector retrieval, LangChain for tool calling, and a Dockerized sandbox for code execution. However, the submission consists entirely of narrated idea slides without any functioning software or live prototype.
+
+3. **Tech stack (Slide Claims Only)**
+   - **Frontend**: React + Vite, Lucide Icons (Slide 3 at 01:02).
+   - **Backend**: `Node.js + Express` *(Notable differentiator from other competitors using Python/FastAPI)*.
+   - **Inference Runtime**: `Ollama` + Local Multimodal LLMs.
+   - **Agent Orchestration**: `LangChain` + Custom Tool Calling.
+   - **Vector Database**: `ChromaDB` (Local embeddings).
+   - **Database**: `MongoDB`.
+   - **OCR**: `Tesseract`.
+   - **Execution Sandbox**: Docker Sandbox.
+   - **Document Generation**: `python-docx`, `xlsx`, `pptx`.
+   - **Security**: RBAC + Audit Logs (On-premise GPU).
+
+4. **Demo proof moments**
+   - **00:00 – 02:50 [PPT-ONLY PITCH — ZERO RUNNING SOFTWARE]**:
+     - *00:00 – 00:35*: Title slide and problem context narration (confidentiality in defense/refineries).
+     - *00:36 – 01:01*: Slide 2 ("Sovara AI") breaking down fragmented data and solution uniqueness.
+     - *01:02 – 01:37*: Slide 3 ("Technical Approach") showing the Node.js/LangChain architecture diagram and tech stack table.
+     - *01:38 – 01:58*: Slide 4 ("Feasibility and Viability") detailing GPU constraints and hallucination mitigations.
+     - *01:59 – 02:15*: Slide 5 ("Impact and Benefits") summarizing enterprise ROI.
+     - *02:16 – 02:40*: Slide 6 ("Research and References") citing Deloitte, IBM, and ScienceDirect papers.
+     - *02:41 – 02:50*: Slide 7 ("Thank You").
+     - **Result**: **0.00 seconds of running software.**
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **🟡 claimed only** (Slide 3 lists Docker + On-Premise GPU).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Slide 3 flowchart depicts a "Task Router" selecting local models).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 claimed only** (Flowchart traces RAG → LangChain Agent → `python-docx/xlsx/pptx` deliverables).
+   - (d) Sandboxed coding task: **🟡 claimed only** (Mentions Docker Sandbox on slides).
+   - (e) Multimodal understanding: **🟡 claimed only** (Lists Tesseract + Multimodal LLM for scans and drawings).
+   - (f) Proof of no external calls: **🟡 claimed only** (Displays a badge reading *"On-Premise No Cloud API"*; no packet dumps or firewall configs).
+
+6. **Their sovereignty story**
+   - **Slide assertion only**: They display badges reading *"SOVEREIGN BY DESIGN"*, *"On-Premise No Cloud API"*, and *"RBAC + Audit Logs"*.
+   - No network namespace isolation, socket binding, or egress blocking is demonstrated.
+
+7. **Their model-selection story**
+   - **Architectural diagram only**: Slide 3 displays a "Task Router" node dispatching between local models. No routing heuristics, candidate comparisons, or code implementation are shown.
+
+8. **Their agent story**
+   - **LangChain flowchart claim**: Outlines a standard *User → React → Node.js → Task Router → LangChain Agent + Custom Tools → Outputs* pipeline.
+
+9. **Deliverables**
+   - **Slide promises**: Claims generation of Word (`.docx`), Excel (`.xlsx`), and PowerPoint (`.pptx`). Zero sample artifacts displayed.
+
+10. **UI quality**
+    - **0/10 (No UI)**: PowerPoint slide deck only.
+
+11. **3 strongest points**
+    - **Academic Rigor & Research Grounding**: Slide 6 explicitly references academic and industry literature (ScienceDirect Safety-Critical AI Research, IBM AI Privacy, Deloitte AI ROI) to justify on-premise RAG.
+    - **Node.js/Express Architectural Differentiator**: Uses a JavaScript runtime stack (`React + Vite + Node.js + MongoDB`), which appeals to enterprise web development panels over standard Python scripts.
+    - **Clear Problem Formulation**: Excellent verbal framing regarding why commercial cloud AI is unacceptable for defense, PSUs, and refineries.
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero Running Software**: Pure slide pitch with no code, no demo, and no running backend. In an engineering hackathon against working systems, non-functional slide submissions are automatically deprioritized.
+    - **Generic Slide Buzzwords**: Lists LangChain, ChromaDB, MongoDB, and Docker without showing any functional integration or proprietary algorithms.
+    - **Lacks Working Innovations**: No Role Foundry, no cryptographic hash-chaining, and no concrete confidence-thresholded honesty protocols.
+
+13. **Anything novel we should steal/adopt**
+    - **The "Research & References" Slide Framing**: Citing recognized enterprise benchmarks (e.g., ScienceDirect papers on RAG in safety-critical nuclear/chemical engineering) during the pitch to prove why on-premise architecture is mandatory.
+
+14. **Questions judges asked them**
+    - *Not shown* (Voiceover over slides only).
+
+15. **Threat level: LOW (NEGLIGIBLE)**
+    - *One-line justification*: Pure PowerPoint submission with zero running code, no prototype UI, and zero verifiable criteria implemented.
+
+---
+
+### COMPREHENSIVE FINAL SYNTHESIS ACROSS ALL 9 EVALUATED COMPETITORS
+
+```
+=================================================================================================================================================================================
+MASTER COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+=================================================================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| Evaluation Criteria | Tech Byte (#1) | CoreOne (#2) | Refine (#3) | Dravix (#4) | SAGE (#5) | AIDUO (#6) | AIRGAP (#7) | KRYPTO (#8) | **Sovara (#9)** | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Deployment** | ✅ (127.0.0.1) | ✅ (localhost) | ✅ (Podman) | ✅ (Local GPU) | ❌ (Vaporware) | 🟡 (Slide) | ✅ (Localhost) | ✅ (localhost:5173)| **🟡 (Slide claim)** | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection** | 🟡 (Static tabs)| ❌ (Single 8B) | 🟡 (Rule engines) | ✅ (Coder+Vision)| ❌ (Vaporware) | 🟡 (Flowchart) | 🟡 (Dual engine) | ✅ (Router panel) | **🟡 (Slide router)** | **✅ (Explainable 5-Lane Router)**|
+| **(c) Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL/DB) | ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide) | ❌ (Dashboard text) | ✅ (`.docx` / `.xlsx`)| **🟡 (Slide claim)** | **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Coding Sandbox** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python REPL)| ❌ (Vaporware) | 🟡 (Slide) | ❌ (Absent) | 🟡 (In registry) | **🟡 (Slide Docker)** | **✅ (Verified Python REPL Sandbox)**|
+| **(e) Multimodal OCR/Scan**| 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed) | ❌ (Vaporware) | 🟡 (Slide) | 🟡 (Claimed) | ✅ (OCR+VLM 96.8%)| **🟡 (Slide claim)** | **✅ (OCR-Specialist + VLM Cascade)**|
+| **(f) Proof of Zero Egress** | 🟡 (Wi-Fi on) | 🟡 (Static chips)| ✅ (Wi-Fi off) | ✅ (Socket Mon) | ❌ (Vaporware) | 🟡 (Slide) | 🟡 (Static badge) | 🟡 (UI label: 0 conn)| **🟡 (Slide badge)** | **✅ (Live Socket Monitor + Block Logs)**|
+| **Real File Deliverables** | ❌ (Chat stream)| ❌ (Raw markdown)| 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide) | ❌ (No files) | ✅ (Word opened live)| **🟡 (Slide claim)** | **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit**| 🟡 (MySQL table)| ❌ (Empty screen)| 🟡 (Console logs)| 🟡 (Event log) | ❌ (Vaporware) | 🟡 (Slide) | ✅ (SHA-256 Tamper)| 🟡 (Hash chain log) | **🟡 (Slide claim)** | **✅ (Hash-Chained Merkle Audit Ledger)**|
+| **Org-Owned Role Foundry** | ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | ❌ (Absent) | ❌ (Hardcoded) | ❌ (Hardcoded roles)| **❌ (Absent)** | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering** | ✅ (Refusal) | 🟡 (Citations) | ✅ (Manual pause)| 🟡 (Verification)| ❌ (Vaporware) | 🟡 (Slide) | ✅ (Calibrated Refusal)| ✅ (Grounded / Refusal)| **🟡 (Slide claim)** | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | LIVE CODE | PARTIAL | LIVE CLI | LIVE PROTOTYPE | MOCKUP ONLY | SLIDES ONLY | LIVE CODE | LIVE CODE | **SLIDES ONLY** | **FULL PRODUCTION SYSTEM** |
+| **UI Quality (out of 10)** | 8.0 | 5.5 | 3.0 (CLI) | **9.8** | 1.0 | 0.0 (PPT) | 9.0 | **9.6** | **0.0 (PPT)** | **9.5 (Industrial Ergonomics)** |
+| **COMPETITIVE THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)**| **NEGLIGIBLE** | **NEGLIGIBLE** | **HIGH** | **CRITICAL (HIGH)** | **NEGLIGIBLE** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **The True Competitor Tiering (Out of 9 Teams):**
+   - **Tier 1 — Elite Functional Rivals (High/Critical Threat)**:
+     - **Dravix.AI (#4)**: World-class UI (9.8), LangGraph state machine, Python code sandbox, `.docx` and `.xlsx` downloads, loopback monitor.
+     - **KRYPTO (#8)**: Outstanding UI (9.6), explainable model router, dual OCR+VLM agreement scoring (96.8%), human approval gates, real `.docx` opened live.
+     - **AIRGAP (#7)**: High UI polish (9.0), live SHA-256 tamper simulation, split-screen citation highlighting, calibrated refusal.
+     - **Refine (#3)**: Ironclad Linux engineering, air-gapped terminal execution, SE-Linux, rootless Podman, real 14B model offload.
+   - **Tier 2 — Incomplete / Chat-Centric Prototypes (Medium/Low Threat)**:
+     - **Tech Byte (#1)**: Great UI, but basically a RAG chatbot with unverified egress and active Wi-Fi.
+     - **CoreOne (#2)**: Incomplete prototype, pre-computed resume run, empty tabs.
+   - **Tier 3 — Non-Functional Submissions (Negligible Threat)**:
+     - **SAGE (#5)**: Pre-rendered AI mockup video with hallucinated text.
+     - **AIDUO (#6)**: PowerPoint presentation with zero software.
+     - **Sovara AI (#9)**: PowerPoint presentation with zero software.
+
+2. **Our Undefended White Space (The Winning Pitch Narrative):**
+   - **ABSOLUTE WHITE SPACE: The "Role Foundry" (SOP-to-Role Compilation)**:
+     - **Nobody has this.** Even the elite teams (Dravix, Krypto, AIRGAP) hardcode their roles into static code or dropdown menus (`ENGINEER`, `SAFETY OFFICER`, `MANAGER`).
+     - **Our Kill-Shot**: We demonstrate uploading an unformatted MRPL maintenance SOP PDF and having our workbench automatically compile a new, org-owned, versioned agent role with custom tools and schemas in 30 seconds without code.
+   - **HONESTY ENGINEERING: The `ILLEGIBLE` Protocol**:
+     - Krypto introduced a dual agreement score (96.8%), but when both models encounter damaged or oil-stained numbers, they still try to guess.
+     - Our workbench explicitly outputs `[ILLEGIBLE - CONFIDENCE < 85%]` tokens to prevent catastrophic refinery accidents.
+   - **CRYPTOGRAPHIC TAMPER-EVIDENT MERKLE LOG**:
+     - AIRGAP demonstrated an SHA-256 tamper demo, but produces no files or sandboxes. Dravix and Krypto produce files, but have standard mutable event logs.
+     - We unite both: real file generation backed by a live tamper-evident Merkle hash chain.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Dravix.AI or KRYPTO Dazzles the Jury on Visual Polish**: Both Dravix (9.8) and Krypto (9.6) have commercial-grade interfaces with sub-second animations, metric badges, and file viewers. If our frontend experiences any layout glitch or latency lag, judges will favor their visual polish.
+2. **Krypto’s Dual OCR+VLM Agreement Score (96.8%) Steals the Multimodal Narrative**: When Krypto shows both Tesseract OCR and Qwen-VL reading a handwritten sticky note and computing a 96.8% agreement score, technical evaluators see immediate industrial proof. If our OCR demo looks like standard text extraction, Krypto beats us on multimodal rigor.
+3. **AIRGAP's "Simulate Tamper" Demo Steals the Security Narrative**: If AIRGAP clicks their live "Simulate Tamper" button and turns a hash chain red while our audit log is just a static table, AIRGAP wins the compliance award.
+4. **Failure During Live File Download**: Both Dravix and Krypto smoothly clicked "Download Report (.docx)" and opened real Word files live. If our `.docx` download throws a file-stream error or formatting bug during the live presentation, we lose instantly.
+5. **Compute Bottleneck / Model Latency**: Dravix and Krypto use lightweight 7B/3B models that respond in seconds. If our multi-lane router invokes a heavy reasoning lane taking 35+ seconds under live judge scrutiny, judges will perceive our workbench as slow.
+
+---
+
+#### D. Counter-Positioning Lines (Disarming Competitors Without Naming)
+
+- **Against Krypto, Dravix.AI, & AIRGAP (Hardcoded Roles vs No-Code Role Foundry):**
+  > *"Competitors have built impressive static demos with hardcoded dropdowns for 'Engineer' or 'Safety Officer'. But what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if an engineer can upload an SOP PDF and compile a brand-new versioned AI role in 30 seconds without writing a single line of Python code."*
+
+- **Against Krypto & AIRGAP (Missing Sandbox vs Verified Python Execution):**
+  > *"An engineering workbench cannot stop at text retrieval. If an engineer needs to compute wall thickness decay or ASME stress tolerances, the agent must write, execute, and verify math in an isolated Python sandbox, not hallucinate equations in conversational prose."*
+
+- **Against Dravix & Krypto (Mutable Logs vs Cryptographic Hash Chains):**
+  > *"In an ONGC-group PSU, audit logs stored in a standard database or console log are legally meaningless because any DBA can rewrite them. Our workbench writes every agent step to a cryptographically hash-chained Merkle ledger where any modification breaks the signature chain."*
+
+- **Against All PPT/Vaporware Teams (SAGE, AIDUO, Sovara):**
+  > *"Refinery safety cannot be managed with PowerPoint flowcharts or pre-rendered marketing videos. Our system is running live on this workstation right now with zero internet access, ingesting real scans, and generating verified deliverables on the fly."*
+
+---
+
+#### E. 5 High-Impact Demo Moments to Adopt Immediately
+
+1. **The Dual OCR + Vision Agreement Score (Directly Stolen from Krypto)**:
+   In our multimodal P&ID/scan analysis demo, display a split-view card showing Tesseract OCR output next to VLM transcription with a prominent badge: `Cross-Model Agreement Score: 97.4% (OCR vs. VLM)`. This demonstrates immense technical depth.
+2. **The "Simulate Tamper Event" Button on our Merkle Log (Stolen from AIRGAP)**:
+   Add an interactive `[SIMULATE TAMPER EVENT]` button on our audit ledger. Clicking it alters a historical record, turns the hash row red, triggers an alert, and restores it back to green upon cryptographic verification.
+3. **The "Developer Inspect" Navigation Drawer (Stolen from Dravix.AI)**:
+   Include a toggle in the top bar: `[OPERATOR WORKBENCH] ↔ [DEVELOPER / SECURITY INSPECT]` that flips between the simple engineer interface and the underlying routing trace, sandbox stdout, and socket monitor.
+4. **The Live File Download & Word Document Inspection (Stolen from Krypto & Dravix)**:
+   Ensure our live pitch includes clicking `Download .docx` and immediately opening the formatted Word document on screen to show real tables, headers, and citations.
+5. **The Research Grounding Reference Banner (Stolen from Sovara AI)**:
+   Include a small footer badge on our architecture slide citing *ScienceDirect Safety-Critical AI Research* and *OISD Refinery Standards* to establish academic and regulatory authority.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like Dravix generate `.docx` files and Krypto shows multi-model routing. What makes your solution strictly superior?"**
+  - **Our Answer:** *"Each competitor solves only half the problem: Dravix generates files but has hardcoded roles and mutable logs; Krypto routes models and scores OCR agreement but lacks a code sandbox and has rigid static roles. Our workbench unites the entire puzzle: an explainable 5-lane model router, sandboxed Python calculation, automated `.docx`/`.xlsx` file deliverables, an SHA-256 Merkle audit trail, and our flagship differentiator—the Role Foundry, which lets MRPL compile new AI roles from SOPs in 30 seconds without writing code."*
+
+- **Q: "How do you handle damaged, oily, or smudged maintenance sheets common in Indian refineries?"**
+  - **Our Answer:** *"We use an OCR-specialist + VLM cascade. We run specialized OCR (Tesseract) in parallel with an open-weight vision-language model (Qwen-VL) and compute a cross-modal agreement score. If the text is damaged or confidence drops below 85%, our Honesty Engine strictly forbids guessing and emits `[ILLEGIBLE - MANUAL CHECK REQUIRED]`. In a high-pressure refinery, admitting illegibility preserves plant safety; guessing causes disasters."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of just running one model for everything?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Running a heavy reasoning model for simple text extraction or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "Can you prove right now that your workbench has zero internet egress?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+### VIDEO 10: Sovereign AI Workbench (Cortex) — Team Raptor (Tarun, Guru Nanak University Hyderabad) — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **SIH26117** — *"Sovereign On-Premise Agentic AI Workbench"* (Theme: Smart Automation; Team ID: `GNUSIH26T105`; Team Name: Raptor). Visible on Slide 1 at 00:00 and in the app header at 05:06.
+
+2. **Their solution in ≤3 sentences**
+   Team Raptor developed "Cortex", a local MERN-stack web workbench (`localhost:1000`) integrated with local Ollama inference (`Qwen:1.7B` / `Llama 3`) designed for Indian PSUs and refineries. It allows users to upload confidential PDF reports, extracts text locally using `pdf-parse`, processes document summarization and approval note drafting on-premise, and exports the conversational output into a downloadable Word document via `docx` npm. The interface incorporates application-level telemetry badges showing "Zero external calls" and "External requests: 0".
+
+3. **Tech stack**
+   - **Frontend**: React.js (`localhost:1000/app`), Tailwind CSS dark theme.
+   - **Backend**: Node.js + Express (`server.js`, `wordGenerator.js`, `upload.js`).
+   - **Database**: MongoDB (used for session metadata storage).
+   - **Local LLM Engine**: Ollama running locally at `http://localhost:11434` (active model shown live: `Qwen3:1.7B` [05:10]; slides cite `Llama 3` + `Mistral 7B`).
+   - **Document Extraction & Export**: `pdf-parse` (text extraction) and `docx` npm package (Word generation).
+   - **Network Monitoring**: Custom client-side request counter widget (`External requests: 0`).
+
+4. **Demo proof moments**
+   - **00:00 – 05:04 [SLIDE PITCH]**: 6-slide presentation covering the problem in refineries/PSUs, MERN architecture tree, 8GB RAM hardware feasibility, and open-source references.
+   - **05:05 – 05:09 [LIVE DEMO]**: Landing page at `localhost:1000` showing "CORTEX — BUILT FOR CONFIDENTIAL INDUSTRIAL WORK" with refinery branding.
+   - **05:10 – 05:26 [LIVE DEMO]**: Main workbench UI (`localhost:1000/app`): reviews active model (`Qwen3:1.7B`), top-right request counter (`External requests: 0`), and footer status (`Offline. Zero external calls`).
+   - **05:27 – 05:36 [LIVE DEMO]**: Document upload: uploads `hrpu-pe-report-october-2022.pdf`. Server extracts text via `pdf-parse` and displays confirmation that the original file was securely handled in session memory.
+   - **05:40 – 06:43 [LIVE DEMO]**: Local inference execution: inputs prompt *"extract key findings from this report and draft an approval note"*. The system displays `AI: ... Thinking locally...` and streams formatted markdown (highest value contract Rs. 8,58,000, lowest tenderer Rs. 8,776, total Rs. 14,05,652, and draft approval note).
+   - **06:58 – 07:08 [LIVE DEMO]**: File export: clicks **"EXPORT AS WORD"** in the left sidebar; Chrome downloads the compiled `.docx` file directly from the browser session.
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Running on `localhost:1000` connected to Ollama `localhost:11434` on a standard laptop).
+   - (b) Auto model selection ≥2 task types: **🟡 claimed only** (Slide 3 claims router dispatches between Llama-3 and Mistral-7B, but live demo ran purely on a single model `Qwen3:1.7B`).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 partial / claimed** (Uploads text PDF → extracts text → prompts LLM → clicks "Export as Word" button to download `.docx`. However, this is a linear chatbot with a manual export button, not an autonomous agent loop).
+   - (d) Sandboxed coding task: **❌ absent** (Pre-canned button "Write a Python script to parse CSV data" is visible, but no code sandbox, REPL, or execution was demonstrated).
+   - (e) Multimodal understanding: **❌ absent** (Uses `pdf-parse` which only handles digital text PDFs; Slide 4 explicitly confesses that scanned PDFs fail and lists OCR as future work).
+   - (f) Proof of no external calls: **🟡 claimed only** (Displays UI badges reading `External requests: 0` and `Offline. Zero external calls`, but does not open browser DevTools Network tab or terminal socket monitors).
+
+6. **Their sovereignty story**
+   - **Application-level counters only**: Top-right header displays `External requests: 0` and footer displays `Offline. Zero external calls. Running on Ollama localhost:11434`.
+   - The presenter verbally invites evaluators to "Open DevTools Network tab to verify", but never opens DevTools or runs packet inspection tools.
+
+7. **Their model-selection story**
+   - **Single model in demo**: UI displays `ACTIVE MODEL: Qwen3:1.7B`. The slides claim task routing across Llama 3 and Mistral, but no dynamic routing logic or candidate comparison was shown live.
+
+8. **Their agent story**
+   - **Chat wrapper with export button**: No autonomous planning, no tool-calling loop, and no multi-step self-correction. It executes standard single-prompt RAG completion.
+
+9. **Deliverables**
+   - **Real `.docx` file download**: Successfully converts the generated markdown chat response into a downloadable Microsoft Word document using the Node.js `docx` package.
+
+10. **UI quality**
+    - **7.0/10**: Clean dark-mode MERN web application with dedicated landing page, sidebar controls, and status counters. However, it functions fundamentally as a ChatGPT-style conversational wrapper rather than an industrial workbench.
+
+11. **3 strongest points**
+    - **Native Word Export Button**: Actually outputs a real downloadable `.docx` file live on screen, beating competitors who only output markdown text.
+    - **Ultra-Low Hardware Footprint**: Optimized to run on standard 8GB RAM student laptops using small quantized 1.7B/7B models without requiring enterprise GPUs.
+    - **Clear Enterprise Value Positioning**: Effective pitch rhetoric articulating how confidential PSU documents are being leaked to commercial cloud LLMs and how on-premise MERN stops it.
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero Multimodal / OCR Capability**: Uses `pdf-parse`, which completely fails on scanned refinery PDFs, blueprints, and handwritten inspection logs (admitted on Slide 4).
+    - **Not Agentic (Chatbot Wrapper)**: Lacks tool-calling loops, multi-step planning, and code sandboxes; users must manually type prompts and manually click export.
+    - **Unverified Egress**: Relies on an unverified JavaScript frontend counter (`External requests: 0`) rather than kernel-level socket capture or firewall enforcement.
+
+13. **Anything novel we should steal/adopt**
+    - **Client-Side "External Requests: 0" Counter Badge**: Displaying an active request counter pill in the top navbar that remains strictly at `0` while incrementing an internal `Localhost Requests: XX` counter.
+    - **"Original File Securely Deleted from Server" Notification**: Displaying an explicit privacy assurance chip in the chat stream stating that the raw uploaded document was expunged and only encrypted vector chunks remain in volatile memory.
+
+14. **Questions judges asked them**
+    - *Not shown* (Pre-recorded student pitch video; no jury Q&A).
+
+15. **Threat level: LOW-TO-MEDIUM**
+    - *One-line justification*: Functional MERN app that produces `.docx` files, but technically elementary: single 1.7B model, zero OCR/multimodal ability (cannot read scanned documents), no agent tool loop, and no code sandbox.
+
+---
+
+### MASTER COMPETITIVE BENCHMARK MATRIX ACROSS ALL 10 EVALUATED TEAMS
+
+```
+=================================================================================================================================================================================================
+DEFINITIVE MASTER COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+=================================================================================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| Evaluation Criteria | #1 TechByte | #2 CoreOne | #3 Refine | #4 Dravix | #5 SAGE | #6 AIDUO | #7 AIRGAP | #8 KRYPTO | #9 Sovara | **#10 Raptor** | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Deployment** | ✅ (127.0.0.1) | ✅ (localhost) | ✅ (Podman) | ✅ (Local GPU) | ❌ (Vaporware) | 🟡 (Slide) | ✅ (Localhost) | ✅ (localhost)| 🟡 (Slide) | **✅ (localhost)** | **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection** | 🟡 (Static tabs)| ❌ (Single 8B) | 🟡 (Rule engines) | ✅ (Coder+Vision)| ❌ (Vaporware) | 🟡 (Flowchart) | 🟡 (Dual engine) | ✅ (Router panel)| 🟡 (Slide) | **🟡 (Slide claim)**| **✅ (Explainable 5-Lane Router)**|
+| **(c) Scan → Deliverable** | ❌ (Chat text) | 🟡 (`.md` text) | 🟡 (SQL/DB) | ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide) | ❌ (Dashboard) | ✅ (`.docx`/`.xlsx`)| 🟡 (Slide) | **🟡 (Manual export)**| **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Coding Sandbox** | ❌ (Absent) | ❌ (Fake badge) | ❌ (Absent) | ✅ (Python REPL)| ❌ (Vaporware) | 🟡 (Slide) | ❌ (Absent) | 🟡 (In registry) | 🟡 (Slide) | **❌ (Absent)** | **✅ (Verified Python REPL Sandbox)**|
+| **(e) Multimodal OCR/Scan**| 🟡 (Tab only) | ❌ (Text only) | ✅ (Receipts+OCR) | 🟡 (Claimed) | ❌ (Vaporware) | 🟡 (Slide) | 🟡 (Claimed) | ✅ (OCR+VLM 96.8%)| 🟡 (Slide) | **❌ (Text PDFs only)**| **✅ (OCR-Specialist + VLM Cascade)**|
+| **(f) Proof of Zero Egress** | 🟡 (Wi-Fi on) | 🟡 (Static chips)| ✅ (Wi-Fi off) | ✅ (Socket Mon) | ❌ (Vaporware) | 🟡 (Slide) | 🟡 (Static badge) | 🟡 (UI label: 0) | 🟡 (Slide) | **🟡 (UI counter: 0)** | **✅ (Live Socket Monitor + Block Logs)**|
+| **Real File Deliverables** | ❌ (Chat stream)| ❌ (Raw markdown)| 🟡 (SQL scripts) | ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide) | ❌ (No files) | ✅ (Word opened) | 🟡 (Slide) | **✅ (`.docx` downloaded)**| **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit**| 🟡 (MySQL table)| ❌ (Empty screen)| 🟡 (Console logs)| 🟡 (Event log) | ❌ (Vaporware) | 🟡 (Slide) | ✅ (SHA-256 Tamper)| 🟡 (Hash chain log)| 🟡 (Slide) | **❌ (Absent)** | **✅ (Hash-Chained Merkle Audit Ledger)**|
+| **Org-Owned Role Foundry** | ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config) | ❌ (Hardcoded) | ❌ (Vaporware) | ❌ (Absent) | ❌ (Hardcoded) | ❌ (Hardcoded) | ❌ (Absent)| **❌ (Absent)** | **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering** | ✅ (Refusal) | 🟡 (Citations) | ✅ (Manual pause)| 🟡 (Verification)| ❌ (Vaporware) | 🟡 (Slide) | ✅ (Calibrated Refusal)| ✅ (Grounded Refusal)| 🟡 (Slide)| **❌ (Absent)** | **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | LIVE CODE | PARTIAL | LIVE CLI | LIVE PROTOTYPE | MOCKUP ONLY | SLIDES ONLY | LIVE CODE | LIVE CODE | SLIDES ONLY | **LIVE CODE** | **FULL PRODUCTION SYSTEM** |
+| **UI Quality (out of 10)** | 8.0 | 5.5 | 3.0 (CLI) | **9.8** | 1.0 | 0.0 (PPT) | 9.0 | **9.6** | 0.0 (PPT) | **7.0** | **9.5 (Industrial Ergonomics)** |
+| **COMPETITIVE THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)**| **NEGLIGIBLE** | **NEGLIGIBLE** | **HIGH** | **CRITICAL (HIGH)** | **NEGLIGIBLE**| **LOW-TO-MEDIUM** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **The Definitive Competitive Landscape (10 Teams Analyzed):**
+   - **The Elite Contenders (High / Critical Threat)**:
+     - **Dravix.AI (#4)**: 9.8/10 UI, LangGraph FSM, Python code sandbox, `.docx` and `.xlsx` downloads, loopback traffic monitor.
+     - **KRYPTO (#8)**: 9.6/10 UI, explainable model router, dual OCR+VLM agreement scoring (96.8%), human approval gates, real `.docx` opened live.
+     - **AIRGAP (#7)**: 9.0/10 UI, live SHA-256 tamper simulation, split-screen citation highlighting, calibrated refusal.
+     - **Refine (#3)**: Unrivaled Linux/container rigor, air-gapped terminal execution, SE-Linux, rootless Podman, real 14B model offload.
+   - **The Basic Implementations (Medium Threat)**:
+     - **Tech Byte (#1)**: Clean dark-mode RAG chatbot with active Wi-Fi leakage.
+     - **Raptor (#10)**: Working MERN app with `.docx` export, but single 1.7B model, zero OCR, and no agent loop.
+   - **The Non-Contenders (Low / Negligible Threat)**:
+     - **CoreOne (#2)**: Incomplete prototype, pre-computed resume run.
+     - **SAGE (#5)**: Pre-rendered AI concept video with hallucinated text.
+     - **AIDUO (#6) & Sovara AI (#9)**: Standard PowerPoint decks with zero software.
+
+2. **The Meta-Stack Across All Competitors:**
+   - **Serving Engine**: Ollama running locally at `localhost:11434`.
+   - **Models**: Qwen 2.5 family (`1.7B`, `3B`, `7B-Coder`, `14B`) + Qwen 2.5-VL / Llama-3.2-Vision.
+   - **Backend**: FastAPI (dominant) or Node.js/Express (Raptor, Sovara).
+   - **Libraries**: `python-docx` / `docx` npm, `pdf-parse`, and Tesseract OCR.
+
+3. **Our Undefended White Space (How We Win Gold):**
+   - **ABSOLUTE WHITE SPACE #1: The "Role Foundry" (SOP-to-Role Compilation)**:
+     - Across all 10 teams, **not a single competitor has built a Role Foundry**. Every team hardcodes their roles into static code or dropdown menus (`ENGINEER`, `OPERATOR`, `MANAGER`).
+     - **Our Pitch Winning Weapon**: We demonstrate uploading an unformatted MRPL maintenance SOP PDF and having our workbench automatically compile a new, org-owned, versioned agent role with custom tools and schemas in 30 seconds without code.
+   - **ABSOLUTE WHITE SPACE #2: Honesty Engineering (`ILLEGIBLE` Protocol)**:
+     - Competitors either guess smudged numbers or fail silently. Raptor cannot even read scans.
+     - Our workbench explicitly tokenizes damaged text as `[ILLEGIBLE - CONFIDENCE < 85%]` to prevent catastrophic refinery accidents.
+   - **ABSOLUTE WHITE SPACE #3: Cryptographic Merkle Hash Chain + Real Deliverables**:
+     - AIRGAP demonstrated an SHA-256 tamper demo, but produces no files or sandboxes. Dravix and Krypto produce files, but have standard mutable event logs.
+     - We unite both: real `.docx`/`.xlsx` file generation backed by a live tamper-evident Merkle hash chain.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **Dravix.AI or KRYPTO Dazzles the Jury on Visual Polish**: Both Dravix (9.8) and Krypto (9.6) have commercial-grade interfaces with sub-second animations, metric badges, and file viewers. If our frontend experiences any layout glitch or latency lag, judges will favor their visual polish.
+2. **Krypto’s Dual OCR+VLM Agreement Score (96.8%) Steals the Multimodal Narrative**: When Krypto shows both Tesseract OCR and Qwen-VL reading a handwritten sticky note and computing a 96.8% agreement score, technical evaluators see immediate industrial proof. If our OCR demo looks like standard text extraction, Krypto beats us on multimodal rigor.
+3. **AIRGAP's "Simulate Tamper" Demo Steals the Security Narrative**: If AIRGAP clicks their live "Simulate Tamper" button and turns a hash chain red while our audit log is just a static table, AIRGAP wins the compliance award.
+4. **Failure During Live File Download**: Both Dravix, Krypto, and Raptor smoothly downloaded Word files live. If our `.docx` download throws a file-stream error or formatting bug during the live presentation, we lose instantly.
+5. **Compute Bottleneck / Model Latency**: Dravix, Krypto, and Raptor use lightweight 1.7B/3B/7B models that respond in seconds. If our multi-lane router invokes a heavy reasoning lane taking 35+ seconds under live judge scrutiny, judges will perceive our workbench as slow.
+
+---
+
+#### D. Counter-Positioning Lines (Disarming Competitors Without Naming)
+
+- **Against Krypto, Dravix.AI, & AIRGAP (Hardcoded Roles vs No-Code Role Foundry):**
+  > *"Competitors have built impressive static demos with hardcoded dropdowns for 'Engineer' or 'Safety Officer'. But what happens next week when MRPL introduces a new SOP for turbine maintenance? Ask any team here if an engineer can upload an SOP PDF and compile a brand-new versioned AI role in 30 seconds without writing a single line of Python code."*
+
+- **Against Raptor & Tech Byte (Linear Chatbot vs Autonomous Agent Sandbox):**
+  > *"Uploading a PDF to chat with a 1.7B model and clicking an export button is not an agentic workbench—it's a chat wrapper. A true agent plans multi-step tool calls, executes calculations inside an isolated Python sandbox, and cross-verifies findings against equipment registers before compiling deliverables."*
+
+- **Against All Teams (Static Egress Badges vs Physical Kernel Verification):**
+  > *"A green UI badge saying 'Zero Egress' or 'External requests: 0' is just front-end HTML. We don't ask you to trust our interface: we run a live kernel-level socket inspector, and we can physically pull the network cable out of this machine right now while our agent continues compiling certified Word and Excel deliverables."*
+
+- **Against Krypto (Agreement Scores vs Honesty Engineering):**
+  > *"Computing agreement between OCR and a vision model is great when text is readable, but what happens when a maintenance sheet is oil-stained or torn? Most models guess. In a high-pressure refinery, guessing causes explosions. Our system explicitly tokenizes low-confidence data as `[ILLEGIBLE]` and halts execution for human safety sign-off."*
+
+---
+
+#### E. 5 High-Impact Demo Moments to Adopt Immediately
+
+1. **The Dual OCR + Vision Agreement Score (Directly Stolen from Krypto)**:
+   In our multimodal P&ID/scan analysis demo, display a split-view card showing Tesseract OCR output next to VLM transcription with a prominent badge: `Cross-Model Agreement Score: 97.4% (OCR vs. VLM)`.
+2. **The "Simulate Tamper Event" Button on our Merkle Log (Stolen from AIRGAP)**:
+   Add an interactive `[SIMULATE TAMPER EVENT]` button on our audit ledger. Clicking it alters a historical record, turns the hash row red, triggers an alert, and restores it back to green upon cryptographic verification.
+3. **The "Why This Model Was Selected" Explainability Box (Stolen from Krypto)**:
+   In our routing drawer, display the candidate models, task modality, required skills, and an explicit plain-English explanation of why the router selected the Fast, Vision, or Reasoning lane.
+4. **The Live File Download & Word Document Inspection (Stolen from Krypto, Dravix, & Raptor)**:
+   Ensure our live pitch includes clicking `Download .docx` and immediately opening the formatted Word document on screen to show real tables, headers, and citations.
+5. **The Active "External Requests: 0" Telemetry Pill (Stolen from Raptor)**:
+   Display an active telemetry pill in the header showing `External Requests: 0 | Local Loopback: Active` that dynamically confirms zero egress during live prompt execution.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like Dravix generate `.docx` files and Krypto shows multi-model routing. What makes your solution strictly superior?"**
+  - **Our Answer:** *"Each competitor solves only half the problem: Dravix generates files but has hardcoded roles and mutable logs; Krypto routes models and scores OCR agreement but lacks a code sandbox and has rigid static roles. Our workbench unites the entire puzzle: an explainable 5-lane model router, sandboxed Python calculation, automated `.docx`/`.xlsx` file deliverables, an SHA-256 Merkle audit trail, and our flagship differentiator—the Role Foundry, which lets MRPL compile new AI roles from SOPs in 30 seconds without writing code."*
+
+- **Q: "How do you handle damaged, oily, or smudged maintenance sheets common in Indian refineries?"**
+  - **Our Answer:** *"We use an OCR-specialist + VLM cascade. We run specialized OCR (Tesseract) in parallel with an open-weight vision-language model (Qwen-VL) and compute a cross-modal agreement score. If the text is damaged or confidence drops below 85%, our Honesty Engine strictly forbids guessing and emits `[ILLEGIBLE - MANUAL CHECK REQUIRED]`. In a high-pressure refinery, admitting illegibility preserves plant safety; guessing causes disasters."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of just running one model for everything?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Running a heavy reasoning model for simple text extraction or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "Can you prove right now that your workbench has zero internet egress?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*
+
+
+
+### VIDEO 11: INFINOVA — Sovereign On-Premise Agentic AI Workbench (SIH26117) — [Attached Screen Recording]
+
+1. **Problem statement ID & title**
+   **SIH 26117** — *"Sovereign On-Premise Agentic AI Workbench"* (Theme: Smart Automation; Category: Software). Explicitly displayed in the application header at 00:06 and 00:31.
+
+2. **Their solution in ≤3 sentences**
+   INFINOVA is an on-premise, air-gapped agentic AI workbench (`localhost:3000`) that translates natural language organizational objectives into validated, executable Directed Acyclic Graphs (DAGs) represented in an Intermediate Representation (IR / JSON DSL). It coordinates specialist open-weight models (`Qwen3-VL` for visual inspection and `Qwen3-8B` for reasoning via local Ollama) along with specialized parsing tools. Crucially, it enforces cryptographic session RBAC and a deterministic State Machine runtime that pauses at mandatory Human Governance Gates, strictly preventing unauthorized personnel from approving maintenance actions before committing state to an immutable audit vault.
+
+3. **Tech stack**
+   - **LLMs / VLMs**: `Qwen3:8B` (verified live via PowerShell `ollama ps` at 01:17: 6.0 GB VRAM, 30% CPU / 70% GPU allocation) and `Qwen3-VL` (for visual document inspection).
+   - **Compiler & Runtime Engine**: *Infinova Workflow Compiler v2.4.1* (synthesizing natural language objectives into a 4-node acyclic graph IR/DSL schema).
+   - **Orchestration**: Custom State-Machine DAG Runtime with deterministic execution paths, graph validators, and pre-run simulators.
+   - **Security / RBAC**: Multi-tier authentication (`employee`, `chief_engineer_jvr`, `lead_inspector_ras`, `admin`), session-bound clearance enforcement, and local gateway egress blocking.
+   - **Hosting**: Local workstation instance on `http://localhost:3000` with local Ollama daemon on port `11434`.
+
+4. **Demo proof moments**
+   - **00:00 – 00:15 [LIVE DEMO]**: Login portal security check: an unauthenticated user attempts to upload a maintenance report in the Command Center; the platform strictly rejects the action (*"NOT AUTHENTICATED - Error: Cannot process document without active session"*).
+   - **00:16 – 00:30 [LIVE DEMO]**: Authenticates as `employee` via secure login modal.
+   - **00:31 – 01:09 [LIVE DEMO]**: Ingests industrial document `Velqon_Demo_Maintenance_Incident_Report.pdf` (2 pages, 7.6 KB) under `CONFIDENTIAL` classification with an organizational objective: *"Analyze the maintenance report, identify required actions, prepare a recommendation, and send it for human approval."*
+   - **01:11 – 01:21 [LIVE DEMO]**: Opens Windows PowerShell and runs `ollama ps` live: proves `qwen3:8b` (ID `5801af067a9f`) is actively loaded in local GPU memory (6.0 GB) with zero cloud connections.
+   - **01:28 – 02:04 [LIVE DEMO]**: Natural Language Objective-to-DAG Compilation:
+     - Compiles objective into Workflow `wf_9c4c36ad8039`.
+     - Synthesizes a 4-step pipeline: `01 pdf_processor` → `02 qwen3_vl` → `03 qwen3_reasoning` → `04 human_reviewer (HUMAN_APPROVAL)`.
+     - Displays the underlying **Technical Workflow IR / DSL Schema (JSON)** showing parameter bindings, step dependencies, and state-machine transitions.
+   - **02:05 – 02:11 [LIVE DEMO]**: Pre-flight verification: clicks **"Validate Graph"** (validates acyclic paths) and **"Simulate Pre-Run"** (confirms critical path execution simulation).
+   - **02:12 – 02:49 [LIVE DEMO]**: Live Execution & RBAC Gate Enforcement:
+     - Steps 1–3 execute sequentially on local models.
+     - Execution halts at Step 4: **"HUMAN APPROVAL REQUIRED: INFINOVA has paused execution because this step requires statutory human judgment."**
+     - User attempts to click "Approve & Resume Workflow" while logged in as `employee`; system blocks the action: **"RESUME ERROR: Administrator access required."**
+   - **02:50 – 03:52 [LIVE DEMO]**: Privileged Sign-Off & State Commit:
+     - Logs out of employee account and signs in as `admin`.
+     - Re-opens paused workflow; inspects intermediate JSON payloads (Apex CNC spindle overheating, surface pitting, bearing vibration, thermal runaway root cause).
+     - Admin clicks **"Approve & Resume Workflow"**; system commits decision to immutable audit ledger and displays green completion banner (*"WORKFLOW COMPLETED SAFELY: All 4 steps executed. Statutory human authorization recorded with zero external data transmission"*).
+
+5. **Which of the 6 PS criteria do they provably cover?**
+   - (a) Local deployment on one workstation: **✅ shown live** (Running on `localhost:3000` with local Ollama `qwen3:8b` offloaded to GPU).
+   - (b) Auto model selection ≥2 task types: **✅ shown live** (Compiler dispatches text parsing to `pdf_processor`, visual inspection to `qwen3_vl`, and diagnostic reasoning to `qwen3_reasoning`).
+   - (c) Agentic task end-to-end scan→findings→docx: **🟡 partial / claimed** (Full scan → findings → human gate pipeline executed, but output is retained as JSON state/audit telemetry rather than exporting native `.docx` / `.xlsx` document files).
+   - (d) Sandboxed coding task: **❌ absent** (No Python code sandbox, code generation, or terminal REPL demonstrated).
+   - (e) Multimodal understanding: **✅ shown live** (Extracts visual spindle damage, surface pitting, and gasket presence from multi-page maintenance report via `qwen3_vl`).
+   - (f) Proof of no external calls: **🟡 claimed only** (Header displays `NETWORK ISOLATED: External requests blocked`, but relies on application gateway rather than terminal packet sniffers).
+
+6. **Their sovereignty story**
+   - **Platform-level isolation & local model proof**: Top nav displays `AIR-GAPPED`, `LOCAL ONLY`, and `NETWORK ISOLATED: External requests blocked. Local gateway active.`
+   - Validates local inference on-screen by running `ollama ps` in PowerShell (01:17). However, no OS-level iptables or socket sniffers were shown.
+
+7. **Their model-selection story**
+   - **Compiler-driven DSL lane routing**: The *Infinova Workflow Compiler* parses the natural language objective, resolves required capabilities, and explicitly binds specialized tools/models (`qwen3_vl`, `qwen3_reasoning`) with dependency constraints.
+
+8. **Their agent story**
+   - **True deterministic DAG agent with human-in-the-loop state machine**:
+     - Not a simple chat loop. Converts prompts into an Intermediate Representation (IR / JSON DSL).
+     - Executes a plan→act→evaluate state machine with pre-execution graph validation and strict statutory human gating.
+
+9. **Deliverables**
+   - **Structured JSON state & audit telemetry only**: Outputs comprehensive inspection findings, recommended actions, and approver metadata inside the UI state viewer. **Fails to generate downloadable `.docx` or `.xlsx` files.**
+
+10. **UI quality**
+    - **9.5/10**: Exceptional, high-grade cyber-industrial interface. Seamless transition between Command Center, Workflow Compiler, DAG visualizer, and Active Runtime state monitors.
+
+11. **3 strongest points**
+    - **Natural Language to Workflow IR/DSL Compiler**: Synthesizing freeform objectives into an explicit, deterministic JSON DAG with dependency trees and state transitions is technically elite.
+    - **Enforced RBAC at the Human-Approval Gate**: Showing an `employee` account get denied when attempting to sign off on maintenance, requiring an `admin` login, is an authentic enterprise compliance demonstration.
+    - **Live PowerShell `ollama ps` Verification**: Executing `ollama ps` side-by-side with the web dashboard provides undeniable proof of local GPU model execution.
+
+12. **3 weakest points / exploitable gaps**
+    - **Zero Formatted File Deliverables**: Produces raw JSON output on screen; does NOT compile native Word reports (`.docx`) or calculation sheets (`.xlsx`), violating a core PS deliverable requirement.
+    - **No Code Sandbox**: Lacks an isolated Python REPL sandbox for engineering formula calculation or script execution.
+    - **Single Task Compiler vs Reusable Role Foundry**: Compiles a one-off execution DAG for a single prompt, but does not compile an organization-owned, reusable, versioned **AI Role** from an entire SOP document.
+
+13. **Anything novel we should steal/adopt**
+    - **Pre-Execution "Validate Graph" & "Simulate Pre-Run" Buttons (Top Steal)**: Adding pre-flight validation buttons on our workflow that check acyclic dependencies and simulate execution before calling models.
+    - **RBAC Rejection on Approval Gates**: Demonstrating an unauthorized user attempting to approve an agent action and getting blocked (*"Resume Error: Administrator access required"*) before switching to the supervisor account.
+    - **Technical Workflow IR (JSON DSL) Drawer**: Providing a collapsible code viewer displaying the compiled workflow schema (`workflow_id`, `steps`, `dependencies`, `state_machine_transitions`).
+
+14. **Questions judges asked them**
+    - *Not shown* (Screen walkthrough; no live Q&A).
+
+15. **Threat level: CRITICAL (HIGH)**
+    - *One-line justification*: Technically one of the most sophisticated architectures evaluated (IR/DSL compiler, state machine runtime, live Ollama proof, and enforced RBAC gating), but critically vulnerable due to having zero `.docx`/`.xlsx` file deliverables and no coding sandbox.
+
+---
+
+### COMPREHENSIVE FINAL SYNTHESIS ACROSS ALL 11 EVALUATED TEAMS
+
+```
+=================================================================================================================================================================================================================
+MASTER COMPETITIVE BENCHMARK MATRIX — PS 26117 (Sovereign On-Premise Agentic AI Workbench for MRPL)
+=================================================================================================================================================================================================================
+```
+
+#### A. Master Feature-Comparison Matrix
+
+| Evaluation Criteria | #1 TechByte | #2 CoreOne | #3 Refine | #4 Dravix | #5 SAGE | #6 AIDUO | #7 AIRGAP | #8 KRYPTO | #9 Sovara | #10 Raptor | **#11 INFINOVA** | **OUR WORKBENCH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Local Deployment** | ✅ (127.0.0.1) | ✅ (localhost)| ✅ (Podman)| ✅ (Local GPU)| ❌ (Vaporware)| 🟡 (Slide)| ✅ (Localhost)| ✅ (localhost)| 🟡 (Slide)| ✅ (localhost)| **✅ (localhost:3000)**| **✅ (Single GPU Server)** |
+| **(b) Auto Model Selection** | 🟡 (Static tabs)| ❌ (Single 8B)| 🟡 (Rule engine)| ✅ (Coder+Vision)| ❌ (Vaporware)| 🟡 (Flowchart)| 🟡 (Dual engine)| ✅ (Router panel)| 🟡 (Slide)| 🟡 (Slide claim)| **✅ (Compiler DSL Router)**| **✅ (Explainable 5-Lane Router)**|
+| **(c) Scan → Deliverable** | ❌ (Chat text)| 🟡 (`.md` text)| 🟡 (SQL/DB)| ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide)| ❌ (Dashboard)| ✅ (`.docx`/`.xlsx`)| 🟡 (Slide)| 🟡 (Manual export)| **🟡 (JSON state only)**| **✅ (Scan → Findings → `.docx`/`.pptx`)**|
+| **(d) Coding Sandbox** | ❌ (Absent) | ❌ (Fake badge)| ❌ (Absent)| ✅ (Python REPL)| ❌ (Vaporware)| 🟡 (Slide)| ❌ (Absent)| 🟡 (In registry)| 🟡 (Slide)| ❌ (Absent)| **❌ (Absent)** | **✅ (Verified Python REPL Sandbox)**|
+| **(e) Multimodal OCR/Scan**| 🟡 (Tab only) | ❌ (Text only)| ✅ (Receipts+OCR)| 🟡 (Claimed)| ❌ (Vaporware)| 🟡 (Slide)| 🟡 (Claimed)| ✅ (OCR+VLM 96.8%)| 🟡 (Slide)| ❌ (Text only)| **✅ (Qwen3-VL on scans)**| **✅ (OCR-Specialist + VLM Cascade)**|
+| **(f) Proof of Zero Egress** | 🟡 (Wi-Fi on)| 🟡 (Static chips)| ✅ (Wi-Fi off)| ✅ (Socket Mon)| ❌ (Vaporware)| 🟡 (Slide)| 🟡 (Static badge)| 🟡 (UI label: 0)| 🟡 (Slide)| 🟡 (UI counter: 0)| **🟡 (UI gateway label)**| **✅ (Live Socket Monitor + Block Logs)**|
+| **Real File Deliverables** | ❌ (Chat stream)| ❌ (Raw markdown)| 🟡 (SQL scripts)| ✅ (`.docx`/`.xlsx`)| ❌ (Vaporware)| 🟡 (Slide)| ❌ (No files)| ✅ (Word opened)| 🟡 (Slide)| ✅ (`.docx` downloaded)| **❌ (JSON state only)**| **✅ (Verified `.docx` / `.xlsx` / `.pptx`)**|
+| **Tamper-Evident Hash Audit**| 🟡 (MySQL table)| ❌ (Empty screen)| 🟡 (Console logs)| 🟡 (Event log)| ❌ (Vaporware)| 🟡 (Slide)| ✅ (SHA-256 Tamper)| 🟡 (Hash chain log)| 🟡 (Slide)| ❌ (Absent)| **🟡 (Immutable ledger)**| **✅ (Hash-Chained Merkle Audit Ledger)**|
+| **Org-Owned Role Foundry** | ❌ (Static roles)| ❌ (Static prompts)| ❌ (JSON config)| ❌ (Hardcoded)| ❌ (Vaporware)| ❌ (Absent)| ❌ (Hardcoded)| ❌ (Hardcoded)| ❌ (Absent)| ❌ (Absent)| **🟡 (One-off DAG Compiler)**| **✅ (No-Code SOP-to-Role Compiler)** |
+| **Honesty Engineering** | ✅ (Refusal) | 🟡 (Citations)| ✅ (Manual pause)| 🟡 (Verification)| ❌ (Vaporware)| 🟡 (Slide)| ✅ (Calibrated Refusal)| ✅ (Grounded Refusal)| 🟡 (Slide)| ❌ (Absent)| **✅ (Pre-run simulation)**| **✅ (Honesty Engine: ILLEGIBLE > guess)**|
+| **Working Software Status** | LIVE CODE | PARTIAL | LIVE CLI | LIVE PROTOTYPE| MOCKUP ONLY | SLIDES ONLY | LIVE CODE | LIVE CODE | SLIDES ONLY| LIVE CODE | **LIVE CODE** | **FULL PRODUCTION SYSTEM** |
+| **UI Quality (out of 10)** | 8.0 | 5.5 | 3.0 (CLI) | **9.8** | 1.0 | 0.0 (PPT) | 9.0 | **9.6** | 0.0 (PPT) | 7.0 | **9.5 (Cyber-Industrial)**| **9.5 (Industrial Ergonomics)** |
+| **COMPETITIVE THREAT LEVEL** | **MEDIUM** | **LOW** | **HIGH** | **CRITICAL (HIGH)**| **NEGLIGIBLE**| **NEGLIGIBLE**| **HIGH** | **CRITICAL (HIGH)**| **NEGLIGIBLE**| **LOW-TO-MEDIUM**| **CRITICAL (HIGH)** | **BENCHMARK SOLUTION** |
+
+---
+
+#### B. The Meta-Pattern
+
+1. **The Top-Tier Rivals (The Finalists):**
+   - Out of 11 teams evaluated, exactly **THREE** teams represent critical, tier-1 competition:
+     - **Dravix.AI (#4)**: The benchmark for polish (9.8), LangGraph FSM, and sandboxed Python calculations with `.docx`/`.xlsx` deliverables.
+     - **KRYPTO (#8)**: The benchmark for multimodal rigor (9.6), explainable model router, dual OCR+VLM agreement scoring (96.8%), and real `.docx` verification.
+     - **INFINOVA (#11)**: The benchmark for agentic compilation (9.5), natural language to JSON DAG compiler, pre-run simulation, and enforced RBAC human gating.
+
+2. **Our Undefended White Space (How We Sweep the Jury):**
+   - **WHITE SPACE #1: The "Role Foundry" (SOP Manual → Org-Owned Versioned Role)**:
+     - Dravix and Krypto hardcode their roles into static dropdowns.
+     - INFINOVA has a natural language objective compiler, but it compiles a *single transient workflow DAG* for one prompt.
+     - **Our Decisive Differentiator**: We demonstrate taking a full 20-page MRPL Standard Operating Procedure manual, compiling it into an organization-owned, versioned **AI Role** (with custom tools, system directives, and deliverable schemas) that persists in the organization's library forever with zero code.
+   - **WHITE SPACE #2: The Complete End-to-End Loop (DAG + Sandbox + Real Files)**:
+     - INFINOVA compiles a magnificent DAG and state machine, but **fails to output real files** (only JSON state).
+     - KRYPTO outputs files, but **fails to show a sandboxed Python execution environment**.
+     - Dravix has a sandbox and files, but **lacks dynamic role compilation and cryptographic tamper evidence**.
+     - **We are the only platform that executes all three**: Natural Language Objective → Sandboxed Code Execution → Certified `.docx` / `.xlsx` File Downloads.
+   - **WHITE SPACE #3: Honesty Engineering on Damaged Scans (`ILLEGIBLE` Tokenization)**:
+     - Krypto scores OCR agreement; INFINOVA inspects clean digital scans.
+     - When faced with real refinery scans with ink blots or oil stains, competitor models hallucinate. Our cascade explicitly emits `[ILLEGIBLE - CONFIDENCE < 85%]` to guarantee refinery safety.
+
+---
+
+#### C. Where We Could Lose: Top 5 Brutal Scenarios
+
+1. **INFINOVA’s RBAC Gate Demonstration Steals the Governance Trophy**: When INFINOVA shows an `employee` clicking "Approve" and getting rejected with *"Resume Error: Administrator access required"*, and then logs in as `admin` to sign off, governance judges will be enthralled. If our human approval gate is a simple unauthenticated button, INFINOVA wins on enterprise compliance.
+2. **Dravix or Krypto Wins on File Download Proof**: Both Dravix and Krypto smoothly clicked "Download Report (.docx)" and opened real Word files live. If we get distracted showing backend terminal traces and fail to download and open our generated Word document, judges will dock us on business utility.
+3. **Krypto’s Dual OCR+VLM Agreement Score (96.8%)**: Technical evaluators love mathematical agreement metrics. If our multimodal explanation is qualitative while Krypto shows an exact 96.8% agreement score between Tesseract and Qwen-VL, Krypto wins the multimodal category.
+4. **AIRGAP’s "Simulate Tamper" Demo**: If AIRGAP clicks their live button and turns a hash chain red while our audit log is static, evaluators will award AIRGAP the security crown.
+5. **UI Information Overload**: INFINOVA, Dravix, and Krypto all have clean, balanced typography. If our dashboard is cluttered or over-packed with debug data, judges will penalize our ergonomics.
+
+---
+
+#### D. Counter-Positioning Lines (Exposing Competitor Gaps Without Naming)
+
+- **Against INFINOVA (Exposing Missing File Deliverables & Missing Sandbox):**
+  > *"Refinery maintenance managers don’t consume JSON state dictionaries or terminal logs. Ask any team here if their agent can execute engineering calculations in an isolated Python sandbox and output a fully styled, certified Microsoft Word report and Excel asset register ready for the executive board."*
+
+- **Against INFINOVA, Krypto, & Dravix (Transient Prompts vs Org-Owned Role Foundry):**
+  > *"Compiling a single task prompt into a workflow is a great feature, but it doesn't solve enterprise knowledge management. What happens when MRPL has 50 different operating procedures across crude distillation, amine treating, and steam generation? Our Role Foundry compiles entire SOP manuals into versioned, org-owned AI roles that any operator can invoke on day one without writing code."*
+
+- **Against Tech Byte & Raptor (Linear Chatbots vs Agentic State Machines):**
+  > *"Pasting text into a chat box with a 1.7B model and clicking an export button is not an agentic workbench—it's a chat wrapper. A true agent compiles an executable state machine, verifies evidence, respects organizational RBAC clearance, and executes tools autonomously."*
+
+- **Against All Teams (Static Egress Badges vs Physical Kernel Verification):**
+  > *"A green UI badge saying 'Network Isolated' or '0 Connections' is just front-end styling. We don't ask you to trust our interface: we run a live kernel-level socket inspector, and we can physically disconnect all network interfaces right now while our agent continues compiling certified deliverables."*
+
+---
+
+#### E. 5 Killer Demo Moments to Adopt Immediately
+
+1. **The Role-Enforced Human Approval Rejection (Directly Stolen from INFINOVA)**:
+   During our live demo, attempt to approve a safety report using an `operator` login and show the system throw: `[AUTHORIZATION ERROR: Engineering Supervisor Clearance Required]`. Then switch to the supervisor account and sign off. This proves enterprise RBAC dynamically.
+2. **The Pre-Flight "Validate Graph & Simulate Pre-Run" Buttons (Stolen from INFINOVA)**:
+   Add two pre-execution verification buttons: `[VALIDATE GRAPH]` (verifies DAG integrity) and `[SIMULATE RUN]` (predicts critical path latencies and resource usage) before launching live execution.
+3. **The Dual OCR + Vision Agreement Score (Stolen from Krypto)**:
+   In our multimodal scan demo, display a split-view badge: `Cross-Model Agreement Score: 97.4% (Tesseract OCR vs. Vision Model)`.
+4. **The "Simulate Tamper Event" Button on our Merkle Log (Stolen from AIRGAP)**:
+   Add a button to our audit ledger: `[SIMULATE TAMPER EVENT]` that flips a database byte, turns the log row red, alerts the interface, and restores it back to green upon cryptographic verification.
+5. **The Live Terminal `ollama ps` Split-Screen Proof (Stolen from Refine & INFINOVA)**:
+   Keep a compact terminal tile open running `ollama ps` showing active VRAM allocation, local model IDs, and zero external network traffic during live inference.
+
+---
+
+#### F. Ultimate Judge-Q&A Prep List
+
+- **Q: "Competitors like INFINOVA compile workflows and Dravix/Krypto generate `.docx` files. Why is your workbench the definitive winner?"**
+  - **Our Answer:** *"Each competitor solves only a fragment of the industrial requirement: INFINOVA compiles DAGs but cannot generate Word/Excel deliverables or run a coding sandbox; Dravix generates files but hardcodes its refinery roles and uses mutable logs; Krypto routes models but lacks a code sandbox and has rigid static roles. Our workbench unites the complete solution: an explainable 5-lane model router, natural language SOP-to-Role compilation via the Role Foundry, sandboxed Python calculations, certified `.docx`/`.xlsx` deliverables, and an SHA-256 Merkle audit ledger with role-enforced human gating."*
+
+- **Q: "How does your Role Foundry differ from INFINOVA’s workflow compiler?"**
+  - **Our Answer:** *"INFINOVA compiles a transient 4-step DAG for a single immediate prompt. Our Role Foundry is an enterprise institutional knowledge system: an MRPL plant engineer uploads an entire 20-page Standard Operating Procedure manual, and our system compiles a permanent, versioned, org-owned AI Role. This compiled role inherits tool bindings, safety thresholds, and deliverable schemas, allowing any junior technician to invoke certified refinery expertise repeatedly without engineering prompts."*
+
+- **Q: "How do you handle damaged, oily, or smudged maintenance sheets common in Indian refineries?"**
+  - **Our Answer:** *"We use an OCR-specialist + VLM cascade. We run specialized OCR (Tesseract) in parallel with an open-weight vision-language model (Qwen-VL) and compute a cross-modal agreement score. If the text is damaged or confidence drops below 85%, our Honesty Engine strictly forbids guessing and emits `[ILLEGIBLE - MANUAL CHECK REQUIRED]`. In a high-pressure refinery, admitting illegibility preserves plant safety; guessing causes disasters."*
+
+- **Q: "Why do you use a 5-lane dynamic model router instead of running a single large 14B or 32B model?"**
+  - **Our Answer:** *"Workstation GPUs have strict VRAM boundaries. Running a heavy reasoning model for simple text extraction or OCR layout bounding wastes VRAM, creates thermal throttling, and throttles concurrency. Our router inspects prompt intent and routes dynamically: OCR and layout to specialized vision extractors, quick math to our fast lane, and complex multi-step reasoning to our heavy lane. This provides 4x higher system throughput on a single workstation."*
+
+- **Q: "Can you prove right now that your workbench has zero internet egress?"**
+  - **Our Answer:** *"Yes, and we won't ask you to trust our word or a green UI badge. We will physically disconnect all Wi-Fi and ethernet cables right now. We will run our live egress socket monitor, execute the full document ingestion and `.docx` generation pipeline, and inspect the kernel packet log showing zero bytes exited the host interface."*

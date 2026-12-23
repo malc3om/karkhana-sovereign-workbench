@@ -1,0 +1,10 @@
+# WARNING: mounting the Docker socket gives the orchestrator control over the
+# host daemon. Use this override only on a dedicated/disposable workstation,
+# after reviewing Docker access controls. The command policy is defense in
+# depth, not a substitute for an isolated runner or rootless dedicated daemon.
+services:
+  orchestrator:
+    environment:
+      - SANDBOX_MODE=docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

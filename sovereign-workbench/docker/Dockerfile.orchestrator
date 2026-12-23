@@ -1,0 +1,37 @@
+# Orchestrator image. docker-cli supports the explicit sandbox override; the
+# default Compose profile does not mount the host Docker socket.
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends docker-cli \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+# Base requirements only, and that is a decision, not an oversight. The
+# optional semantic-routing lane lives in orchestrator/requirements-routing.txt
+# and is deliberately NOT installed here: `laya` drags in torch, and a CPU-only
+# plant must not carry a multi-gigabyte ML stack it cannot run just to do
+# document and role work. The LAYA_ENABLED=0 baked below is the honest pairing
+# with that: absent the package, the cascade uses the keyword classifier and
+# /api/registry reports laya="not-installed" rather than pretending. The
+# deployed compose file overrides it to auto (or 1) so an operator who staged
+# the routing lane gets the semantic path without a rebuild.
+COPY orchestrator/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY orchestrator/ ./orchestrator/
+COPY ui/ ./ui/
+COPY models/ ./models/
+COPY kb/ ./kb/
+COPY roles/ ./roles/
+
+ENV PYTHONUNBUFFERED=1 \
+    ARGON2_MEMORY_KIB=65536 \
+    COOKIE_SECURE=0 \
+    SANDBOX_MODE=disabled \
+    LAYA_ENABLED=0 \
+    NEEDLE_ENABLED=0 \
+    NEEDLE_TELEMETRY=0 \
+    DO_NOT_TRACK=1
+EXPOSE 8000
+CMD ["uvicorn", "orchestrator.main:app", "--host", "0.0.0.0", "--port", "8000"]
+

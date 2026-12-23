@@ -1,0 +1,23 @@
+flowchart TD
+  U["User: drop file / type task"] --> R0["L0 rules: attachment/verb signal"]
+  R0 --> R1["L1 classifier: keyword/embedding score -> task class + confidence"]
+  R1 -->|ambiguous| R2["L2 judge: tiny model decides class (calibrated confidence)"]
+  R1 -->|clear| R3
+  R2 --> R3["L3 placement: does a model fit free VRAM/queue/node -> node,model,quant,ctx,lane"]
+  R3 --> R4["L4 policy: is this role allowed this model/tool? interactive or async?"]
+  R4 -->|downgrade| R3
+  R4 -->|allow| PLAN["Emit PLAN card: steps, tools, model, KB sources, expected artifact"]
+  PLAN --> GATE{"Human approves plan? (L1)"}
+  GATE -->|deny| STOP["Stop; task -> queued; reason audited"]
+  GATE -->|edit| EDIT["Edit steps (audited)"]
+  GATE -->|approve| LOOP["Agent loop executes"]
+  EDIT --> LOOP
+  LOOP --> GT{"Guard-before-tool gate: policy_check(role, tool, args)"}
+  GT -->|deny| BLK["blocked event -> observation (loop routes around; never crashes)"]
+  GT -->|allow| TOOL["Tool runs"]
+  TOOL --> OBS["Observation -> next step (budgets enforced)"]
+  OBS --> DONE{"Stop condition met?"}
+  DONE -->|no| LOOP
+  DONE -->|verify pass| ART["Artifact generated + provenance sidecar + audit record"]
+  DONE -->|fail| STOP2["Stop with reason (no-progress/tool-thrash/budget)"]
+  BLK --> LOOP

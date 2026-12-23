@@ -1,0 +1,42 @@
+# Workstation half of the role bundle — PRESENTATION ONLY.
+# This file can never widen permissions: if it asks for a tool that role.yaml
+# denies, the guard-before-tool gate still blocks it. Layout cannot escalate.
+role: maintenance-approval-drafter
+title: Approval Notes
+subtitle: Scanned findings in — a signable Word note out, SOP-cited
+persona: Technical Executive / Section Officer · Mechanical Maintenance (Rotating)
+icon: "✎"
+accent: "#58a6ff"
+
+quick_tasks:
+  - label: Draft P-101 approval note
+    prompt: >
+      Draft the approval note for the P-101 findings. Cite the vibration alarm
+      clause. Keep the standard note format.
+  - label: Summarise a scanned report
+    prompt: Summarise this scanned inspection report with per-page citations.
+  - label: Pull the SOP clause
+    prompt: >
+      Find the SOP clause about vibration alarm limits for rotating equipment,
+      with source and page.
+
+uploads:
+  hint: Scanned reports (PDF or photo), handwritten notes, spreadsheets
+  accept: [".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".csv", ".xlsx", ".docx"]
+
+panels:            # order matters; these are the aside cards this role lives in
+  - router_decision
+  - sovereignty_witness
+  - my_tasks
+  - recent_artifacts
+
+artifacts: [docx, xlsx]
+todo:
+  default_view: my_tasks      # my_tasks | team_board (team_board only if entitled)
+  can_assign: false
+  statuses_used: [queued, in_progress, waiting_on_you, done]
+
+plan_gate:
+  # the "helpful assistant" plan-approval behaviour for this role
+  require_plan_approval: always     # always | writes_only | never  (L1 -> always)
+  allow_step_editing: true

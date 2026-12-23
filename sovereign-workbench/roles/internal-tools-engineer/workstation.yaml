@@ -1,0 +1,41 @@
+# Workstation half of the role bundle — PRESENTATION ONLY (cannot widen permissions).
+role: internal-tools-engineer
+title: Internal Tools & Data
+subtitle: Code that runs, tests that pass, numbers with steps
+persona: Engineer · IT / Automation
+icon: "⚙"
+accent: "#3fb950"
+
+quick_tasks:
+  - label: Pump-head script + test
+    prompt: >
+      Write a python script that computes pump head from the uploaded pump log,
+      then write a test for it and run both in the sandbox until the test passes.
+  - label: Data analysis on logs
+    prompt: >
+      Analyse the uploaded pump log CSV: trend, outliers and a summary table
+      as an Excel file with live formulas.
+  - label: Calculation with steps
+    prompt: >
+      Compute the pressure drop for the given line data. Show every intermediate
+      step and state your assumptions. Verify the arithmetic in the sandbox.
+
+uploads:
+  hint: CSV / Excel logs, standards (PDF), existing scripts
+  accept: [".csv", ".xlsx", ".xls", ".pdf", ".py", ".txt", ".json"]
+
+panels:
+  - router_decision
+  - sovereignty_witness
+  - my_tasks
+  - sandbox_runs            # run log: exit codes + pytest output (planned panel)
+
+artifacts: [py, xlsx, pptx]
+todo:
+  default_view: my_tasks
+  can_assign: false
+  statuses_used: [queued, in_progress, waiting_on_you, done]
+
+plan_gate:
+  require_plan_approval: always        # L1; becomes writes_only at L2
+  allow_step_editing: true

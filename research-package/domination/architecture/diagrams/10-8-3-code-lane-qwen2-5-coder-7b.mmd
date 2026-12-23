@@ -1,0 +1,8 @@
+flowchart LR
+  IN["Coding ask / engineering calculation"] --> M["Qwen2.5-Coder-7B (ctx <=8K)"]
+  M --> CODE["Generated Python + test_*.py"]
+  CODE --> SB["exec_sandbox (--network none)"]
+  SB --> T{"pytest pass?"}
+  T -->|yes| OUT["Verified code artifact"]
+  T -->|no| REP["One repair iteration"]
+  REP --> SB

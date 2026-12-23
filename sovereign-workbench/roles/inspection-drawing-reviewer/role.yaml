@@ -1,0 +1,37 @@
+# PS 26117 · role bundle — DATA, NOT CODE.
+role: inspection-drawing-reviewer
+version: 1.0.0
+status: seed
+owner: Section Officer, Inspection   # replace with the real owner at install
+description: >
+  Review scanned inspection reports, P&IDs, drawings, handwritten notes and site
+  photographs against the safety/quality SOPs; surface disagreements between
+  stated findings and measured values; never guess an unreadable field. Use when
+  a document must be CHECKED (not drafted from).
+ps_criteria_proven:
+  - multimodal task: image / scanned-document understanding
+  - on-device OCR + vision models, nothing external
+  - honesty engineering: ILLEGIBLE instead of guessed values
+  - grounded in the organisation's own SOPs, with citations
+
+reads:   [SOP/SAFE/**, SOP/MECH/**, drawings/**, inspection/archive/**, templates/**, uploads/**, workspace/**]
+denied:  [corr/**, finance/**]
+
+tools_allowed: [read_file, list_files, kb_search, ocr_vision, extract_findings, gen_excel]
+tools_denied:  [exec_sandbox, run_tests, write_file, gen_approval_note, web_*, any_outbound]
+
+models:
+  prefer:   [vision]
+  fallback: [reasoning, general]
+  forbid:   [tiny]
+
+citations:        required
+refusal_policy:   strict        # drawing/SOP silent -> say so
+honesty:          mark_illegible, never_guess, flag_low_confidence
+output_template:  templates/discrepancy_register.xlsx     # review-note docx template: planned
+escalation:       human_sign_required_before_send
+autonomy:         L1
+
+loop_budget:      {steps: 14, tool_calls: 18, wall_clock_s: 540}
+verifier:         [citation_coverage, illegible_markers_present, no_unsupported_claims]
+evals:            evals/inspection-drawing-reviewer.jsonl

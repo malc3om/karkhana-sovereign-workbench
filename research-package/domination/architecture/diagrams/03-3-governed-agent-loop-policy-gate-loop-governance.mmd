@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> Plan
+  Plan --> AwaitApproval: plan_proposed
+  AwaitApproval --> Act: plan_approved
+  AwaitApproval --> [*]: plan_denied
+  Act --> PolicyGate
+  PolicyGate --> Act: allowed (tool ran)
+  PolicyGate --> Act: blocked -> observation
+  Act --> Verify
+  Verify --> Final: pass
+  Verify --> Act: fail (one repair iteration)
+  Act --> Stopped: budget/step limit
+  Final --> [*]
+  Stopped --> [*]

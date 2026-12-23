@@ -1,0 +1,5 @@
+flowchart LR
+  JOB["Overnight batch: board decks, bulk scans"] --> Q["Job queue (resumable, progress UI)"]
+  Q --> ST["colibri/Edge0 streaming MoE from NAS (744B-2.8T) OR Sarvam-30B/105B"]
+  ST --> OUT["Bulk deliverables next morning"]
+  OUT --> NOTE["Labelled ASYNC - not claimed as interactive"]

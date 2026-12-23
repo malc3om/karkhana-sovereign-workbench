@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+workspace/uploads/
+workspace/outputs/
+logs/
+kb/store.jsonl
+bundle/
+.venv/
+*.gguf
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+workspace/state/
+workspace/artifacts/
+*.log
+
+# The smoke runner's throwaway Chrome profile. It is a browser profile: it
+# carries its own caches and can carry cookies. The evidence-bearing artefacts
+# live in workspace/artifacts/ (already ignored) and the audit trail in logs/
+# (also ignored). A profile is neither, so it is not committed.
+workspace/.chrome-smoke/
+.chrome-smoke/
+
+# Generated build leftovers and stray bytecode. A .bak in ui/ was committed
+# alongside the real index.html, which means the served file and the reviewed
+# file can silently diverge. Build output belongs to scripts/build.ts alone.
+*.bak
+

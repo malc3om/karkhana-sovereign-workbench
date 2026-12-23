@@ -1,0 +1,7 @@
+flowchart LR
+  IN["Scanned page / P&ID / handwriting / photo"] --> RAST["PyMuPDF page raster + deskew/enhance"]
+  RAST --> M["Qwen3-VL-4B-Instruct (256K ctx)"]
+  M --> FIND["Structured findings (per-field confidence, severity, page)"]
+  FIND --> LOW{"confidence < 0.6?"}
+  LOW -->|yes| IL["[ILLEGIBLE] token (never guess)"]
+  LOW -->|no| OUT["Findings with [source p#]"]

@@ -1,0 +1,13 @@
+flowchart TD
+  S["Start"] --> WHO["Who is this for? (designation)"]
+  WHO --> READ["What may it read? (corpus scoping)"]
+  READ --> INT["Interview: who signs? what is acceptable? what must never be guessed?"]
+  INT --> CMP["Compiler drafts role bundle (role.yaml + workstation.yaml)"]
+  CMP --> EV["Auto-generate test prompts; run the role; capture outputs"]
+  EV --> REV["Human review page: accept/reject + reason"]
+  REV --> GRD["Grader subagent scores assertions; comparator A/B versions"]
+  GRD --> AP{"Approve & register?"}
+  AP -->|revise| CMP
+  AP -->|approve| REG["Versioned, signed role bundle registered (models AND roles)"]
+  REG --> USE["Use it: any operator invokes certified role"]
+  USE --> LADDER["Earn autonomy L1->L2->L3 (verifier-gated)"]

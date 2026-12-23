@@ -1,0 +1,8 @@
+flowchart TD
+  A["Agent writes tool code + test_*.py"] --> B["exec_sandbox: fresh container"]
+  B --> C["--network none · mem/CPU/PID caps · only workspace/ mounted"]
+  C --> D["run_tests (pytest)"]
+  D -->|PASS| E["Return verified result (artifact)"]
+  D -->|FAIL| F["One repair iteration"]
+  F --> B
+  B -.Docker absent.-> G["SANDBOX_MODE=local + LOUD dev-mode banner + audit record (never silent)"]

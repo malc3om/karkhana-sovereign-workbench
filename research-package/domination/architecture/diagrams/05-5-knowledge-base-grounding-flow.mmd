@@ -1,0 +1,9 @@
+flowchart LR
+  Q["Agent needs evidence"] --> K["kb_search(role-scoped corpus)"]
+  K --> S["BM25 + dense + rerank -> chunks"]
+  S --> C{"max score >= threshold?"}
+  C -->|yes| ANS["Answer with [source, page] citations"]
+  C -->|no| REF["CalibratedRefusal + amber NOT-GROUNDED banner"]
+  ANS --> V{"Verifier: citation coverage ok?"}
+  V -->|no| REF
+  V -->|yes| OK["Grounded answer"]

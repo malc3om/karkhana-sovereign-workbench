@@ -1,0 +1,33 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+pyyaml>=6.0
+python-docx>=1.1
+openpyxl>=3.1
+python-pptx>=0.6
+python-multipart>=0.0.9
+argon2-cffi>=23.1
+# Pillow is the page rasteriser for the OCR vision lane (tools/ocr_vision.py).
+# It is declared here rather than left implicit: without it the module still
+# imports and still serves a whole-page image through chat_vision, but it
+# silently loses section tiling, which is what makes a multi-page scanned
+# inspection report legible. A declared dependency turns "the scan worked, it
+# just looked worse" into an install-time fact instead of a demo-time surprise.
+
+
+# Laya (github.com/NandhaKishorM/laya, Apache-2.0) answers typed choice
+# questions in a single forward pass, which is the right shape for the L1
+# classification slot. It is NOT listed here on purpose: it drags in torch,
+# and a CPU-only plant must not be forced to take a multi-gigabyte ML stack
+# just to run document and role work.
+#
+# Install it explicitly when you want the semantic lane:
+#     pip install -r orchestrator/requirements-routing.txt
+#
+# LAYA_ENABLED=auto (the shipped default) then activates it. With the package
+# absent the workbench stays fully functional on the deterministic keyword
+# classifier, and /api/registry reports laya="not-installed" rather than
+# pretending. Put this line in requirements-routing.txt, not here:
+#
+#     laya>=0.1
+Pillow>=10.0

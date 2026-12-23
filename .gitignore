@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / Bun / TypeScript
+node_modules/
+*.tsbuildinfo
+sovereign-workbench/frontend/dist/
+
+# Secrets, keys, databases, and runtime state
+.env
+.env.*
+*.key
+*.pem
+*.sqlite3
+*.sqlite3-*
+*.db
+id_ed25519
+id_rsa
+settings.local.json
+*.pid
+*.log
+*.bak
+
+# Workbench runtime & generated artifacts
+sovereign-workbench/logs/
+sovereign-workbench/workspace/state/
+sovereign-workbench/workspace/uploads/
+sovereign-workbench/workspace/outputs/
+sovereign-workbench/workspace/artifacts/
+sovereign-workbench/workspace/.chrome-smoke/
+sovereign-workbench/.chrome-smoke/
+sovereign-workbench/kb/store.jsonl
+sovereign-workbench/bundle/
+*.gguf
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Optional: uncomment before pushing to a PUBLIC repository if you do not
+# want rival-team teardowns or raw SIH reference PDFs/DOCXs published.
+# research-package/
+# reference/

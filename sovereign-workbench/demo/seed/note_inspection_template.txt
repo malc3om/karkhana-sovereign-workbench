@@ -1,0 +1,11 @@
+
+PAST NOTE REFERENCE - approval note structure used by MRPL units:
+
+Subject line: Approval for corrective maintenance of equipment <tag>.
+Sections: 1. Background (unit, equipment, reference SOP/inspection report)
+2. Findings (numbered, each traceable to a measurement or report page)
+3. Recommendation (specific action, timeframe, estimated cost if known)
+4. Action requested (approval authority, signature block)
+
+Convention: notes cite evidence as [source, page]. Drafts prepared by the
+AI workbench must be reviewed and signed by the responsible officer.

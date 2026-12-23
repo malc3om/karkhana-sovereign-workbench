@@ -1,0 +1,93 @@
+# Sovereign-first topology: EVERY service lives on `airlock`, a Docker
+# network with internal:true — no route to the outside world exists at the
+# network layer. The only published component is the edge proxy, which sits
+# on BOTH `edge` (host-published) and `airlock`. Nothing else can egress.
+#
+# Layer 2 (host firewall) and Layer 3 (Zeek witness): see monitor/README.md
+#
+# Usage:  docker compose -f docker/docker-compose.yml up -d build
+# GPU:    uncomment the deploy block on the ollama service
+
+name: sovereign-workbench
+
+networks:
+  airlock:
+    internal: true      # <- the sovereignty guarantee, layer 1
+  edge: {}
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    networks: [airlock]
+    volumes:
+      - ollama_models:/root/.ollama
+    # GPU (uncomment on the refinery server):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    environment:
+      - HF_HUB_OFFLINE=1
+      - OLLAMA_KEEP_ALIVE=10m
+    restart: unless-stopped
+
+  orchestrator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.orchestrator
+    networks: [airlock]
+    volumes:
+      - ../workspace:/app/workspace          # uploads/outputs across restarts
+      - ../models/registry.yaml:/app/models/registry.yaml:ro
+      - ../kb:/app/kb
+      - ../logs:/app/logs
+    environment:
+      - OLLAMA_BASE=http://ollama:11434
+      - VRAM_BUDGET=${VRAM_BUDGET:-16}
+      - SANDBOX_MODE=disabled
+      - SANDBOX_IMAGE=swb-sandbox:latest
+      # The image bakes COOKIE_SECURE=0 and config.py defaults it to 0, which
+      # is right for the localhost dev server and wrong for a deployed host:
+      # it lets the session cookie travel in clear. The edge proxy publishes on
+      # 127.0.0.1 only, so the plaintext hop is a loopback one today and
+      # nothing on the wire changes — this becomes binding the moment the
+      # operator terminates TLS in front of `edge`, or reaches the box off
+      # loopback, which is exactly when an unmarked cookie is worth stealing.
+      # Deliberate plaintext off loopback then fails closed (no login) rather
+      # than quietly serving a sniffable session.
+      - COOKIE_SECURE=1
+      # Tri-state, passed through so the lane stays an operator's choice and
+      # not an edit to this file. `auto` (also the config.py default) uses Laya
+      # when the package imports and stands down to the keyword classifier when
+      # it does not, with /api/registry reporting "not-installed" rather than
+      # claiming a lane that never ran. The base image ships no laya — that is
+      # deliberate, see Dockerfile.orchestrator — so `auto` is the honest
+      # default here, and an operator who staged the optional
+      # requirements-routing.txt lane can set LAYA_ENABLED=1 with no rebuild.
+      - LAYA_ENABLED=${LAYA_ENABLED:-auto}
+    depends_on: [ollama]
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    networks: [airlock]
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  edge:
+    image: nginx:alpine
+    networks: [edge, airlock]              # the ONLY bridge to the host
+    ports:
+      - "127.0.0.1:8080:80"                # publish on loopback; LAN access = host choice
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [orchestrator]
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  qdrant_data:

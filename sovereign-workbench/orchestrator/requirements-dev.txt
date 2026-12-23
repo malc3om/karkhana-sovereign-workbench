@@ -1,0 +1,8 @@
+pytest>=8.0
+# Note on the test entry point. `python -m pytest tests -q` is the single
+# documented command and it collects everything. `python -m unittest discover`
+# does NOT: two of the four suites (test_router.py, test_agent_loop.py) are
+# written as bare module-level functions rather than unittest.TestCase classes,
+# so the discoverer silently runs a subset of them and still reports OK. That
+# is a trap - a green unittest run is not evidence that the router and agent
+# lanes pass. Use pytest.

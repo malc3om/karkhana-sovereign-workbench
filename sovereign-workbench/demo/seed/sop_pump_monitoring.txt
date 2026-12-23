@@ -1,0 +1,25 @@
+
+STANDARD OPERATING PROCEDURE - SOP/MECH/042 - Rev 3
+Pump Health Monitoring, Crude Unit II
+
+1. SCOPE: This SOP covers daily monitoring of centrifugal pumps in CRUDE-II,
+including P-101A/B.
+
+2. VIBRATION LIMITS: Alarm 4.5 mm/s, Trip 7.1 mm/s (ISO 10816 Zone C
+boundary). Two consecutive daily readings above alarm require a work order
+and vibration spectrum analysis within 48 hours.
+
+3. DIFFERENTIAL PRESSURE: Expected differential for P-101A/B at normal
+throughput is 15.8 to 16.5 kg/cm2. A drop of more than 8 percent from the
+expected value indicates internal wear or fouling and shall be reported in
+the daily log.
+
+4. TEMPERATURE: Bearing temperature alarm is 75 C. Sustained operation above
+70 C requires increased monitoring frequency to once per shift.
+
+5. ESCALATION: Findings above alarm limits must be recorded in the
+inspection report and an approval note shall be drafted for the Unit Head
+recommending corrective action, referencing this SOP clause.
+
+6. RECORDS: All monitoring records are retained for 5 years and remain
+confidential to the refinery.

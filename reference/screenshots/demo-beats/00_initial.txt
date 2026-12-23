@@ -1,0 +1,105 @@
+Skip to workbench
+K
+KARKHANA
+Work
+History
+Files
+Tasks
+Roles
+Models
+Onboard
+Govern
+Audit
+API
+LOCAL
+DU
+Demo User
+Inspection & Drawings
+CONTEXT
+HISTORY
+7
+WORKSTATION PERSONA
+Inspection & Drawings
+Internal Tools & Data
+Approval Notes
+
+P&IDs, handwriting and photos — checked, flagged, never guessed
+
+GPU ONLY
+
+RUN DETAIL
+ROUTE
+TOOLS
+STEPS
+
+NEW TASK · ACTIVE WORKSTATION
+
+Inspection & Drawings
+
+Inspector / Section Officer · Inspection
+
+K
+
+READY ON THIS HOST
+
+What should inspection & drawings do?
+
+Review scanned inspection reports, P&IDs, drawings, handwritten notes and site photographs against the safety/quality SOPs; surface disagreements between stated findings and measured values; never guess an unreadable field. Use when a document must be CHECKED (not drafted from).
+
+Review scan vs SOP/SAFE/011
+Read this P&ID
+Handwritten notes
+STEPS 12
+TOOL CALLS 18
+WALL CLOCK 540S
+PLAN GATE ALWAYS
+AUTONOMY L1
+INSPECTION & DRAWINGS
+AUTOMATIC MODEL
+0 ATTACHMENTS
+Task for the local agent
+ATTACH FILE
+Save deliverables to
+workspace/outputs
++
+STEPS
+role recommends 12
+The model receives only role-allowed tools and scoped files.
+Run locally
+Ctrl ↵
+RUN INSPECTOR
+MODEL
+AUTOMATIC
+MODEL FOR THIS RUN
+Auto · router decides and explains
+qwen3:4b-instruct
+qwen3:4b · retired
+qwen3:8b
+qwen3:14b
+qwen2.5-coder:7b
+qwen3-vl:4b-instruct
+qwen3-vl:8b
+paddleocr-vl:0.9b · pending
+qwen3-embedding:0.6b
+phi4-mini-instruct:3.8b · pending
+
+GPU ONLY
+
+EVIDENCE
+NOT ASSESSED
+POLICY
+L1
+Tools
+6 allowed · 6 denied
+BUDGET
+IDLE
+This run
+12 steps · 18 tools · 540s
+HOST CONTROLS
+CHECK
+Sandbox
+FAILED
+Egress
+UNVERIFIED HERE
+Review on Govern
+Signed in locally.

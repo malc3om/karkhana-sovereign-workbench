@@ -1,0 +1,214 @@
+# Model Registry — the single place a new open-weight model gets added.
+# To add a model later: drop the GGUF into Ollama (`ollama pull <id>` or
+# `ollama create` from a local file), then append an entry here. The router
+# picks it up on the next request. No code changes.
+#
+# capabilities map to task classes:
+#   fast        -> conversation, doc_summary (small, low latency)
+#   general     -> rag_qa, doc_summary
+#   code        -> code, data_analysis
+#   reasoning   -> calculation, draft_deliverable
+#   vision      -> vision_doc (must accept image input; spatial Q&A, photos, P&ID tiles)
+#   ocr         -> ocr_transcribe (pure scan->text transcription; paddleocr-vl lane)
+#   embedding   -> kb_search vector embeddings (CPU-resident, never swaps)
+# rank: lower = preferred for that capability (fallback order)
+#
+# devices: where this checkpoint is allowed to run. This is what lets one
+#   codebase cover a CPU-only laptop, a single 6 GB card, and a pooled server
+#   without a code fork. [gpu] | [cpu] | [gpu, cpu]
+#     cpu  -> the T0 profile: no GPU present, models must run on CPU
+#     gpu  -> requires a CUDA-class device (Ollama will refuse or crawl on CPU)
+#   "gpu, cpu" means the checkpoint is small enough that CPU inference is a
+#   usable degraded mode, not that it is fast.
+#
+# status: approved | pending | retired.
+#   Only `approved` entries are eligible for a run. `pending` means staged but
+#   not yet evaluated on the target tier — the router will not put an
+#   unvalidated checkpoint in front of a user, and says so in its reason.
+#
+# license: recorded because a PSU story lives or dies on this. Every entry
+#   below is Apache-2.0 or MIT, the cleanest position we can take.
+#   Re-verify on the HF card before the deck.
+#
+# Model picks re-verified against HF/Ollama/community 2026-09-21
+# (see ARCHITECTURE.md §4.3.1 + re-verification note).
+
+registry:
+  - id: qwen3:4b-instruct
+    provider: ollama
+    family: Qwen3
+    capabilities: [fast]
+    rank: 1
+    vram_gb: 3
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu, cpu]
+    notes: >-
+      fast lane and the L2 router judge (instruct refresh gives stricter JSON
+      and tool calls). Also the T0 CPU-only lane: a 3 GB Q4 checkpoint is the
+      largest one that stays usable without a GPU.
+
+  - id: qwen3:4b
+    provider: ollama
+    family: Qwen3
+    capabilities: [fast]
+    rank: 2
+    vram_gb: 3
+    quant: Q4_K_M
+    enabled: false
+    status: retired
+    license: Apache-2.0
+    devices: [gpu, cpu]
+    notes: >-
+      NOT staged on the venue SSD - duplicate of 4b-instruct for bundle size.
+      Enable only if the -instruct tag fails to pull.
+
+  - id: qwen3:8b
+    provider: ollama
+    family: Qwen3
+    capabilities: [general, reasoning]
+    rank: 2
+    vram_gb: 6
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      general workhorse for the 8g and 16g profiles.
+
+  - id: qwen3:14b
+    provider: ollama
+    family: Qwen3
+    capabilities: [reasoning, general]
+    rank: 1
+    vram_gb: 10
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      heavy lane for the 16g and 24g profiles.
+
+  - id: qwen2.5-coder:7b
+    provider: ollama
+    family: Qwen2.5-Coder
+    capabilities: [code]
+    rank: 1
+    vram_gb: 6
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      coding lane.
+
+  - id: qwen3-vl:4b-instruct
+    provider: ollama
+    family: Qwen3-VL
+    capabilities: [vision]
+    rank: 1
+    vram_gb: 4
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      vision lane for scanned pages, P&IDs and handwriting (3.3 GB on disk).
+      Also the fallback for the OCR lane while the OCR specialist is pending.
+
+  - id: qwen3-vl:8b
+    provider: ollama
+    family: Qwen3-VL
+    capabilities: [vision]
+    rank: 2
+    vram_gb: 7
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      vision lane for 8 GB and larger profiles (6.1 GB on disk).
+
+  - id: paddleocr-vl:0.9b
+    provider: ollama
+    family: PaddleOCR-VL
+    capabilities: [ocr]
+    rank: 1
+    vram_gb: 1
+    quant: Q4_K_M
+    enabled: true
+    status: pending
+    license: Apache-2.0
+    devices: [gpu]
+    notes: >-
+      PaddleOCR-VL-1.6 (0.9B) is the OCR transcription specialist: scans,
+      tables, formulas, handwriting, 109 languages, SOTA on OmniDocBench at
+      0.9B, about 0.94 GB on disk. PENDING, NOT APPROVED: the official serving
+      stack is vLLM plus CUDA 12.6 and there is no official Ollama tag, so the
+      GGUF path is UNVERIFIED on the demo tier. It cannot be selected until
+      that validation is recorded (IMPLEMENTATION_PLAN 1.1). Until then the
+      router degrades ocr_transcribe to the vision lane and names the
+      degradation in its reason. Stage with `ollama create paddleocr-vl:0.9b`
+      from the official GGUF (PaddlePaddle/PaddleOCR-VL-1.6-GGUF).
+
+  - id: qwen3-embedding:0.6b
+    provider: ollama
+    family: Qwen3-Embedding
+    capabilities: [embedding]
+    rank: 1
+    vram_gb: 0
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Apache-2.0
+    devices: [cpu]
+    notes: >-
+      CPU-resident embedder for kb_search (RAG over SOPs). 32K context,
+      Apache-2.0, multilingual including Indic (MRPL docs mix Hindi and
+      Kannada). Replaces bge-m3 (ARCHITECTURE.md §4.3). vram_gb 0 means it
+      runs on CPU and never competes for the GPU budget. Consumed by
+      kb/ingest.py, not by the router's task-class selection.
+
+  # --- T0 CPU-only lane: designated, not yet staged ------------------------
+  - id: phi4-mini-instruct:3.8b
+    provider: ollama
+    family: Phi-4
+    capabilities: [fast, general, reasoning]
+    rank: 3
+    vram_gb: 0
+    quant: Q4_K_M
+    enabled: true
+    status: pending
+    license: MIT
+    devices: [cpu]
+    notes: >-
+      Designated T0 CPU-only workhorse (3.8B, MIT, the cleanest licence
+      position for a PSU story). PENDING: not staged on the venue SSD yet.
+      Flip status to approved once a tokens-per-second measurement on the CPU
+      profile is recorded.
+
+# 16 GB profile budget (GB). Change via env VRAM_BUDGET=8|16|24.
+# Staged SSD total (16 GB profile, 2026-09-21): about 38 GB of weights
+# (4b-instruct 3 + 8b 6 + 14b 10 + coder-7b 6 + vl-4b 4 + vl-8b 7
+#  + paddleocr-vl 0.94 + embedding-0.6b 1.2).
+
+  - id: llama3:8b
+    provider: ollama
+    family: Llama3
+    capabilities: [general]
+    rank: 3
+    vram_gb: 5
+    quant: Q4_K_M
+    enabled: true
+    status: approved
+    license: Llama-3
+    devices: [gpu, cpu]
+    notes: >-
+      Demo appended model.

@@ -1,0 +1,38 @@
+# PS 26117 · role bundle — DATA, NOT CODE.
+# Governance half: consumed by the guard-before-tool gate (Phase 1.5.2), the
+# router (model preference) and the verifier. Layout half: workstation.yaml.
+role: maintenance-approval-drafter
+version: 1.0.0
+status: seed
+owner: Section Officer, Mechanical Maintenance (Rotating)   # replace with the real owner at install
+description: >
+  Draft SOP-cited approval notes from inspection findings for rotating equipment.
+  Use when a scanned inspection report or a findings list must become a signable
+  Word note. Do NOT use for procurement or vendor correspondence.
+ps_criteria_proven:
+  - agentic task end-to-end (scan -> findings -> note)
+  - multimodal understanding (scanned report)
+  - real deliverable (docx), not chat
+  - grounded in the organisation's own SOPs, with citations
+
+reads:   [SOP/MECH/**, SOP/SAFE/**, notes/archive/**, templates/**, uploads/**, workspace/**]
+denied:  [corr/**, finance/**]
+
+tools_allowed: [read_file, list_files, kb_search, ocr_vision, extract_findings, gen_approval_note]
+tools_denied:  [exec_sandbox, run_tests, write_file, web_*, any_outbound]
+
+models:
+  prefer:   [vision]            # reading scans is stage one
+  fallback: [reasoning, fast]
+  forbid:   [tiny]              # tiny models may not plan or verify
+
+citations:        required
+refusal_policy:   strict        # SOP silent -> say so; never invent a clause
+honesty:          mark_illegible, never_guess
+output_template:  templates/approval_note.docx
+escalation:       human_sign_required_before_send
+autonomy:         L1            # report-only: drafts, writes only to outputs/, cannot send
+
+loop_budget:      {steps: 16, tool_calls: 20, wall_clock_s: 600}
+verifier:         [citation_coverage, template_sections, no_unsupported_claims]
+evals:            evals/maintenance-approval-drafter.jsonl

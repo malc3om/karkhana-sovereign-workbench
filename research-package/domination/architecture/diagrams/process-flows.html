@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KARKHANA - PS 26117 - Architecture &amp; Process Flows</title>
+<style>
+:root{--navy:#12233f;--ink:#1c2530;--grey:#5b6675;--line:#d8dee7;--accent:#1f6feb;--bg:#f7f8fa;--card:#fff;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 40px}
+header h1{margin:0 0 6px;font-size:22px;letter-spacing:.2px}
+header p{margin:0;color:#c7d2e4;font-size:13px;max-width:900px}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 24px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:22px 0;padding:18px 20px;box-shadow:0 1px 2px rgba(18,35,63,.05)}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--navy);border-left:3px solid var(--accent);padding-left:10px}
+.mermaid{background:#fff;overflow:auto}
+pre.src{display:none;background:#0f172a;color:#d7e0ee;padding:14px;border-radius:6px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace}
+.note{font-size:12px;color:var(--grey);margin-top:10px}
+footer{max-width:1160px;margin:0 auto;padding:0 24px 48px;color:var(--grey);font-size:12px}
+.badge{display:inline-block;background:#e8f0fe;color:#1f6feb;border:1px solid #c9ddfb;border-radius:999px;padding:2px 10px;font-size:11px;margin-right:6px}
+</style></head><body>
+<header>
+<h1>KARKHANA &mdash; Architecture &amp; Process Flows</h1>
+<p>SIH 2026 &middot; PS 26117 &middot; Sovereign On-Premise Agentic AI Workbench (MRPL). Editable Mermaid source for every system flow and every model lane. If diagrams do not render (no internet), the editable source is shown beneath each block.</p>
+</header>
+<div class="wrap">
+<p><span class="badge">Fathom Information Design</span><span class="badge">editable source: diagrams/*.mmd</span></p>
+
+<div class="card">
+<h2>01 &middot; 1. The four tiers, one codebase (master architecture)</h2>
+<pre class="mermaid">flowchart TB
+  subgraph T1[&quot;T1 - Single workstation GPU 6-8GB (THE DEMO TIER)&quot;]
+    CP[&quot;Control plane: Router . Agent loop . Tool registry . Role compiler&lt;br/&gt;Sandbox . Memory . Audit chain . Egress witness&quot;]
+    FL[&quot;Fast lane: qwen3:4b-instruct (resident)&quot;]
+    CD[&quot;Code lane: qwen2.5-coder:7b (swap)&quot;]
+    VL[&quot;Vision lane: qwen3-vl-4b-instruct (swap)&quot;]
+    OCR[&quot;OCR lane: PaddleOCR-VL-1.6 (CPU)&quot;]
+    EMB[&quot;Embeddings: qwen3-embedding:0.6b (CPU)&quot;]
+  end
+  subgraph T0[&quot;T0 - CPU-only fallback&quot;]
+    F0[&quot;phi-4-mini / qwen3:1.7b  (degraded-mode banner)&quot;]
+  end
+  subgraph T2[&quot;T2 - single on-prem server 24GB (shipped config)&quot;]
+    R2[&quot;mid reasoner resident + vision + embeddings + async heavy lane&quot;]
+  end
+  subgraph T3[&quot;T3 - MRPL production pool (roadmap)&quot;]
+    R3[&quot;GPU pool + NAS + streamed frontier MoE&quot;]
+  end
+  CP --&gt; FL &amp; CD &amp; VL &amp; OCR &amp; EMB
+  T1 -.same codebase.- T0
+  T1 -.config only.- T2
+  T2 -.config only.- T3</pre>
+<pre class="src" id="src1">flowchart TB
+  subgraph T1[&quot;T1 - Single workstation GPU 6-8GB (THE DEMO TIER)&quot;]
+    CP[&quot;Control plane: Router . Agent loop . Tool registry . Role compiler&lt;br/&gt;Sandbox . Memory . Audit chain . Egress witness&quot;]
+    FL[&quot;Fast lane: qwen3:4b-instruct (resident)&quot;]
+    CD[&quot;Code lane: qwen2.5-coder:7b (swap)&quot;]
+    VL[&quot;Vision lane: qwen3-vl-4b-instruct (swap)&quot;]
+    OCR[&quot;OCR lane: PaddleOCR-VL-1.6 (CPU)&quot;]
+    EMB[&quot;Embeddings: qwen3-embedding:0.6b (CPU)&quot;]
+  end
+  subgraph T0[&quot;T0 - CPU-only fallback&quot;]
+    F0[&quot;phi-4-mini / qwen3:1.7b  (degraded-mode banner)&quot;]
+  end
+  subgraph T2[&quot;T2 - single on-prem server 24GB (shipped config)&quot;]
+    R2[&quot;mid reasoner resident + vision + embeddings + async heavy lane&quot;]
+  end
+  subgraph T3[&quot;T3 - MRPL production pool (roadmap)&quot;]
+    R3[&quot;GPU pool + NAS + streamed frontier MoE&quot;]
+  end
+  CP --&gt; FL &amp; CD &amp; VL &amp; OCR &amp; EMB
+  T1 -.same codebase.- T0
+  T1 -.config only.- T2
+  T2 -.config only.- T3</pre>
+<div class="note">source file: <code>diagrams/01-1-the-four-tiers-one-codebase-master-architecture.mmd</code></div>
+</div>
+<div class="card">
+<h2>02 &middot; 2. End-to-end request &amp; router flow (with the guard-before-tool gate)</h2>
+<pre class="mermaid">flowchart TD
+  U[&quot;User: drop file / type task&quot;] --&gt; R0[&quot;L0 rules: attachment/verb signal&quot;]
+  R0 --&gt; R1[&quot;L1 classifier: keyword/embedding score -&gt; task class + confidence&quot;]
+  R1 --&gt;|ambiguous| R2[&quot;L2 judge: tiny model decides class (calibrated confidence)&quot;]
+  R1 --&gt;|clear| R3
+  R2 --&gt; R3[&quot;L3 placement: does a model fit free VRAM/queue/node -&gt; node,model,quant,ctx,lane&quot;]
+  R3 --&gt; R4[&quot;L4 policy: is this role allowed this model/tool? interactive or async?&quot;]
+  R4 --&gt;|downgrade| R3
+  R4 --&gt;|allow| PLAN[&quot;Emit PLAN card: steps, tools, model, KB sources, expected artifact&quot;]
+  PLAN --&gt; GATE{&quot;Human approves plan? (L1)&quot;}
+  GATE --&gt;|deny| STOP[&quot;Stop; task -&gt; queued; reason audited&quot;]
+  GATE --&gt;|edit| EDIT[&quot;Edit steps (audited)&quot;]
+  GATE --&gt;|approve| LOOP[&quot;Agent loop executes&quot;]
+  EDIT --&gt; LOOP
+  LOOP --&gt; GT{&quot;Guard-before-tool gate: policy_check(role, tool, args)&quot;}
+  GT --&gt;|deny| BLK[&quot;blocked event -&gt; observation (loop routes around; never crashes)&quot;]
+  GT --&gt;|allow| TOOL[&quot;Tool runs&quot;]
+  TOOL --&gt; OBS[&quot;Observation -&gt; next step (budgets enforced)&quot;]
+  OBS --&gt; DONE{&quot;Stop condition met?&quot;}
+  DONE --&gt;|no| LOOP
+  DONE --&gt;|verify pass| ART[&quot;Artifact generated + provenance sidecar + audit record&quot;]
+  DONE --&gt;|fail| STOP2[&quot;Stop with reason (no-progress/tool-thrash/budget)&quot;]
+  BLK --&gt; LOOP</pre>
+<pre class="src" id="src2">flowchart TD
+  U[&quot;User: drop file / type task&quot;] --&gt; R0[&quot;L0 rules: attachment/verb signal&quot;]
+  R0 --&gt; R1[&quot;L1 classifier: keyword/embedding score -&gt; task class + confidence&quot;]
+  R1 --&gt;|ambiguous| R2[&quot;L2 judge: tiny model decides class (calibrated confidence)&quot;]
+  R1 --&gt;|clear| R3
+  R2 --&gt; R3[&quot;L3 placement: does a model fit free VRAM/queue/node -&gt; node,model,quant,ctx,lane&quot;]
+  R3 --&gt; R4[&quot;L4 policy: is this role allowed this model/tool? interactive or async?&quot;]
+  R4 --&gt;|downgrade| R3
+  R4 --&gt;|allow| PLAN[&quot;Emit PLAN card: steps, tools, model, KB sources, expected artifact&quot;]
+  PLAN --&gt; GATE{&quot;Human approves plan? (L1)&quot;}
+  GATE --&gt;|deny| STOP[&quot;Stop; task -&gt; queued; reason audited&quot;]
+  GATE --&gt;|edit| EDIT[&quot;Edit steps (audited)&quot;]
+  GATE --&gt;|approve| LOOP[&quot;Agent loop executes&quot;]
+  EDIT --&gt; LOOP
+  LOOP --&gt; GT{&quot;Guard-before-tool gate: policy_check(role, tool, args)&quot;}
+  GT --&gt;|deny| BLK[&quot;blocked event -&gt; observation (loop routes around; never crashes)&quot;]
+  GT --&gt;|allow| TOOL[&quot;Tool runs&quot;]
+  TOOL --&gt; OBS[&quot;Observation -&gt; next step (budgets enforced)&quot;]
+  OBS --&gt; DONE{&quot;Stop condition met?&quot;}
+  DONE --&gt;|no| LOOP
+  DONE --&gt;|verify pass| ART[&quot;Artifact generated + provenance sidecar + audit record&quot;]
+  DONE --&gt;|fail| STOP2[&quot;Stop with reason (no-progress/tool-thrash/budget)&quot;]
+  BLK --&gt; LOOP</pre>
+<div class="note">source file: <code>diagrams/02-2-end-to-end-request-router-flow-with-the-guard-before-tool-.mmd</code></div>
+</div>
+<div class="card">
+<h2>03 &middot; 3. Governed agent loop &amp; policy gate (loop governance)</h2>
+<pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Plan
+  Plan --&gt; AwaitApproval: plan_proposed
+  AwaitApproval --&gt; Act: plan_approved
+  AwaitApproval --&gt; [*]: plan_denied
+  Act --&gt; PolicyGate
+  PolicyGate --&gt; Act: allowed (tool ran)
+  PolicyGate --&gt; Act: blocked -&gt; observation
+  Act --&gt; Verify
+  Verify --&gt; Final: pass
+  Verify --&gt; Act: fail (one repair iteration)
+  Act --&gt; Stopped: budget/step limit
+  Final --&gt; [*]
+  Stopped --&gt; [*]</pre>
+<pre class="src" id="src3">stateDiagram-v2
+  [*] --&gt; Plan
+  Plan --&gt; AwaitApproval: plan_proposed
+  AwaitApproval --&gt; Act: plan_approved
+  AwaitApproval --&gt; [*]: plan_denied
+  Act --&gt; PolicyGate
+  PolicyGate --&gt; Act: allowed (tool ran)
+  PolicyGate --&gt; Act: blocked -&gt; observation
+  Act --&gt; Verify
+  Verify --&gt; Final: pass
+  Verify --&gt; Act: fail (one repair iteration)
+  Act --&gt; Stopped: budget/step limit
+  Final --&gt; [*]
+  Stopped --&gt; [*]</pre>
+<div class="note">source file: <code>diagrams/03-3-governed-agent-loop-policy-gate-loop-governance.mmd</code></div>
+</div>
+<div class="card">
+<h2>04 &middot; 4. Sandbox execution flow (code lane)</h2>
+<pre class="mermaid">flowchart TD
+  A[&quot;Agent writes tool code + test_*.py&quot;] --&gt; B[&quot;exec_sandbox: fresh container&quot;]
+  B --&gt; C[&quot;--network none · mem/CPU/PID caps · only workspace/ mounted&quot;]
+  C --&gt; D[&quot;run_tests (pytest)&quot;]
+  D --&gt;|PASS| E[&quot;Return verified result (artifact)&quot;]
+  D --&gt;|FAIL| F[&quot;One repair iteration&quot;]
+  F --&gt; B
+  B -.Docker absent.-&gt; G[&quot;SANDBOX_MODE=local + LOUD dev-mode banner + audit record (never silent)&quot;]</pre>
+<pre class="src" id="src4">flowchart TD
+  A[&quot;Agent writes tool code + test_*.py&quot;] --&gt; B[&quot;exec_sandbox: fresh container&quot;]
+  B --&gt; C[&quot;--network none · mem/CPU/PID caps · only workspace/ mounted&quot;]
+  C --&gt; D[&quot;run_tests (pytest)&quot;]
+  D --&gt;|PASS| E[&quot;Return verified result (artifact)&quot;]
+  D --&gt;|FAIL| F[&quot;One repair iteration&quot;]
+  F --&gt; B
+  B -.Docker absent.-&gt; G[&quot;SANDBOX_MODE=local + LOUD dev-mode banner + audit record (never silent)&quot;]</pre>
+<div class="note">source file: <code>diagrams/04-4-sandbox-execution-flow-code-lane.mmd</code></div>
+</div>
+<div class="card">
+<h2>05 &middot; 5. Knowledge-base grounding flow</h2>
+<pre class="mermaid">flowchart LR
+  Q[&quot;Agent needs evidence&quot;] --&gt; K[&quot;kb_search(role-scoped corpus)&quot;]
+  K --&gt; S[&quot;BM25 + dense + rerank -&gt; chunks&quot;]
+  S --&gt; C{&quot;max score &gt;= threshold?&quot;}
+  C --&gt;|yes| ANS[&quot;Answer with [source, page] citations&quot;]
+  C --&gt;|no| REF[&quot;CalibratedRefusal + amber NOT-GROUNDED banner&quot;]
+  ANS --&gt; V{&quot;Verifier: citation coverage ok?&quot;}
+  V --&gt;|no| REF
+  V --&gt;|yes| OK[&quot;Grounded answer&quot;]</pre>
+<pre class="src" id="src5">flowchart LR
+  Q[&quot;Agent needs evidence&quot;] --&gt; K[&quot;kb_search(role-scoped corpus)&quot;]
+  K --&gt; S[&quot;BM25 + dense + rerank -&gt; chunks&quot;]
+  S --&gt; C{&quot;max score &gt;= threshold?&quot;}
+  C --&gt;|yes| ANS[&quot;Answer with [source, page] citations&quot;]
+  C --&gt;|no| REF[&quot;CalibratedRefusal + amber NOT-GROUNDED banner&quot;]
+  ANS --&gt; V{&quot;Verifier: citation coverage ok?&quot;}
+  V --&gt;|no| REF
+  V --&gt;|yes| OK[&quot;Grounded answer&quot;]</pre>
+<div class="note">source file: <code>diagrams/05-5-knowledge-base-grounding-flow.mmd</code></div>
+</div>
+<div class="card">
+<h2>06 &middot; 6. Role Foundry (onboarding → compile → eval → approve)</h2>
+<pre class="mermaid">flowchart TD
+  S[&quot;Start&quot;] --&gt; WHO[&quot;Who is this for? (designation)&quot;]
+  WHO --&gt; READ[&quot;What may it read? (corpus scoping)&quot;]
+  READ --&gt; INT[&quot;Interview: who signs? what is acceptable? what must never be guessed?&quot;]
+  INT --&gt; CMP[&quot;Compiler drafts role bundle (role.yaml + workstation.yaml)&quot;]
+  CMP --&gt; EV[&quot;Auto-generate test prompts; run the role; capture outputs&quot;]
+  EV --&gt; REV[&quot;Human review page: accept/reject + reason&quot;]
+  REV --&gt; GRD[&quot;Grader subagent scores assertions; comparator A/B versions&quot;]
+  GRD --&gt; AP{&quot;Approve &amp; register?&quot;}
+  AP --&gt;|revise| CMP
+  AP --&gt;|approve| REG[&quot;Versioned, signed role bundle registered (models AND roles)&quot;]
+  REG --&gt; USE[&quot;Use it: any operator invokes certified role&quot;]
+  USE --&gt; LADDER[&quot;Earn autonomy L1-&gt;L2-&gt;L3 (verifier-gated)&quot;]</pre>
+<pre class="src" id="src6">flowchart TD
+  S[&quot;Start&quot;] --&gt; WHO[&quot;Who is this for? (designation)&quot;]
+  WHO --&gt; READ[&quot;What may it read? (corpus scoping)&quot;]
+  READ --&gt; INT[&quot;Interview: who signs? what is acceptable? what must never be guessed?&quot;]
+  INT --&gt; CMP[&quot;Compiler drafts role bundle (role.yaml + workstation.yaml)&quot;]
+  CMP --&gt; EV[&quot;Auto-generate test prompts; run the role; capture outputs&quot;]
+  EV --&gt; REV[&quot;Human review page: accept/reject + reason&quot;]
+  REV --&gt; GRD[&quot;Grader subagent scores assertions; comparator A/B versions&quot;]
+  GRD --&gt; AP{&quot;Approve &amp; register?&quot;}
+  AP --&gt;|revise| CMP
+  AP --&gt;|approve| REG[&quot;Versioned, signed role bundle registered (models AND roles)&quot;]
+  REG --&gt; USE[&quot;Use it: any operator invokes certified role&quot;]
+  USE --&gt; LADDER[&quot;Earn autonomy L1-&gt;L2-&gt;L3 (verifier-gated)&quot;]</pre>
+<div class="note">source file: <code>diagrams/06-6-role-foundry-onboarding-compile-eval-approve.mmd</code></div>
+</div>
+<div class="card">
+<h2>07 &middot; 7. Sovereignty &amp; audit flow (the evidentiary core)</h2>
+<pre class="mermaid">flowchart TD
+  subgraph Layers[&quot;Defence in depth&quot;]
+    L1[&quot;Topology: Docker internal:true; only loopback edge proxy published&quot;]
+    L2[&quot;Firewall: default-deny + LOG (greppable marker) + dmesg witness&quot;]
+    L3[&quot;Per-process witness: Falco eBPF (or Zeek conn.log) -&gt; /ws/radar&quot;]
+    L4[&quot;Hash-chained audit: prev_hash + hash (SHA-256 canonical)&quot;]
+  end
+  D[&quot;Deliberate egress attempt (button)&quot;] --&gt; L2 --&gt; L3 --&gt; RED[&quot;RED per-process event on radar + audit record&quot;]
+  T[&quot;One audit line edited&quot;] --&gt; V[&quot;GET /api/audit/verify re-walks chain&quot;]
+  V --&gt;|mismatch| R[&quot;Verify = RED&quot;]
+  V --&gt;|restore| G[&quot;Verify = GREEN&quot;]
+  G --&gt; CERT[&quot;Export integrity certificate&quot;]
+  DEV[&quot;Dev host (no enforcement)&quot;] --&gt; HON[&quot;Badge: DEV - enforcement off (never fake green)&quot;]</pre>
+<pre class="src" id="src7">flowchart TD
+  subgraph Layers[&quot;Defence in depth&quot;]
+    L1[&quot;Topology: Docker internal:true; only loopback edge proxy published&quot;]
+    L2[&quot;Firewall: default-deny + LOG (greppable marker) + dmesg witness&quot;]
+    L3[&quot;Per-process witness: Falco eBPF (or Zeek conn.log) -&gt; /ws/radar&quot;]
+    L4[&quot;Hash-chained audit: prev_hash + hash (SHA-256 canonical)&quot;]
+  end
+  D[&quot;Deliberate egress attempt (button)&quot;] --&gt; L2 --&gt; L3 --&gt; RED[&quot;RED per-process event on radar + audit record&quot;]
+  T[&quot;One audit line edited&quot;] --&gt; V[&quot;GET /api/audit/verify re-walks chain&quot;]
+  V --&gt;|mismatch| R[&quot;Verify = RED&quot;]
+  V --&gt;|restore| G[&quot;Verify = GREEN&quot;]
+  G --&gt; CERT[&quot;Export integrity certificate&quot;]
+  DEV[&quot;Dev host (no enforcement)&quot;] --&gt; HON[&quot;Badge: DEV - enforcement off (never fake green)&quot;]</pre>
+<div class="note">source file: <code>diagrams/07-7-sovereignty-audit-flow-the-evidentiary-core.mmd</code></div>
+</div>
+<div class="card">
+<h2>08 &middot; 8.1 Fast lane — `qwen3:4b-instruct` (router judge, classification, short extraction)</h2>
+<pre class="mermaid">flowchart LR
+  IN[&quot;Ambiguous task / short text&quot;] --&gt; BUD{&quot;Fits &lt;=3GB? (resident)&quot;}
+  BUD --&gt;|yes| M[&quot;Qwen3-4B-Instruct-2507 (non-thinking, strict JSON)&quot;]
+  BUD --&gt;|no| SWAP[&quot;Free VRAM / CPU fallback&quot;]
+  M --&gt; OUT[&quot;task class + confidence | short summary | strict-JSON fields&quot;]
+  OUT --&gt; ERR{&quot;JSON parse ok?&quot;}
+  ERR --&gt;|no| MD[&quot;Markdown fallback (never error)&quot;]
+  ERR --&gt;|yes| AUD[&quot;Audit: model, registry_version, latency&quot;]</pre>
+<pre class="src" id="src8">flowchart LR
+  IN[&quot;Ambiguous task / short text&quot;] --&gt; BUD{&quot;Fits &lt;=3GB? (resident)&quot;}
+  BUD --&gt;|yes| M[&quot;Qwen3-4B-Instruct-2507 (non-thinking, strict JSON)&quot;]
+  BUD --&gt;|no| SWAP[&quot;Free VRAM / CPU fallback&quot;]
+  M --&gt; OUT[&quot;task class + confidence | short summary | strict-JSON fields&quot;]
+  OUT --&gt; ERR{&quot;JSON parse ok?&quot;}
+  ERR --&gt;|no| MD[&quot;Markdown fallback (never error)&quot;]
+  ERR --&gt;|yes| AUD[&quot;Audit: model, registry_version, latency&quot;]</pre>
+<div class="note">source file: <code>diagrams/08-8-1-fast-lane-qwen3-4b-instruct-router-judge-classification-.mmd</code></div>
+</div>
+<div class="card">
+<h2>09 &middot; 8.2 Reasoning/planning lane — mid reasoner (T1 swapped / T2 resident)</h2>
+<pre class="mermaid">flowchart LR
+  IN[&quot;Multi-step objective needing planning/verification&quot;] --&gt; POL{&quot;Role allowed a reasoning model?&quot;}
+  POL --&gt;|no| DOWN[&quot;Downgrade to fast lane (visible)&quot;]
+  POL --&gt;|yes| M[&quot;R1-Distill-14B / Gemma-4-26B-A4B (T2) / Qwen3.8-27B&quot;]
+  M --&gt; PLAN[&quot;Plan + verification reasoning&quot;]
+  PLAN --&gt; VER[&quot;Verifier gate&quot;]
+  VER --&gt;|fail| M
+  VER --&gt;|pass| OUT[&quot;Grounded answer / artifact input&quot;]</pre>
+<pre class="src" id="src9">flowchart LR
+  IN[&quot;Multi-step objective needing planning/verification&quot;] --&gt; POL{&quot;Role allowed a reasoning model?&quot;}
+  POL --&gt;|no| DOWN[&quot;Downgrade to fast lane (visible)&quot;]
+  POL --&gt;|yes| M[&quot;R1-Distill-14B / Gemma-4-26B-A4B (T2) / Qwen3.8-27B&quot;]
+  M --&gt; PLAN[&quot;Plan + verification reasoning&quot;]
+  PLAN --&gt; VER[&quot;Verifier gate&quot;]
+  VER --&gt;|fail| M
+  VER --&gt;|pass| OUT[&quot;Grounded answer / artifact input&quot;]</pre>
+<div class="note">source file: <code>diagrams/09-8-2-reasoning-planning-lane-mid-reasoner-t1-swapped-t2-resid.mmd</code></div>
+</div>
+<div class="card">
+<h2>10 &middot; 8.3 Code lane — `qwen2.5-coder:7b`</h2>
+<pre class="mermaid">flowchart LR
+  IN[&quot;Coding ask / engineering calculation&quot;] --&gt; M[&quot;Qwen2.5-Coder-7B (ctx &lt;=8K)&quot;]
+  M --&gt; CODE[&quot;Generated Python + test_*.py&quot;]
+  CODE --&gt; SB[&quot;exec_sandbox (--network none)&quot;]
+  SB --&gt; T{&quot;pytest pass?&quot;}
+  T --&gt;|yes| OUT[&quot;Verified code artifact&quot;]
+  T --&gt;|no| REP[&quot;One repair iteration&quot;]
+  REP --&gt; SB</pre>
+<pre class="src" id="src10">flowchart LR
+  IN[&quot;Coding ask / engineering calculation&quot;] --&gt; M[&quot;Qwen2.5-Coder-7B (ctx &lt;=8K)&quot;]
+  M --&gt; CODE[&quot;Generated Python + test_*.py&quot;]
+  CODE --&gt; SB[&quot;exec_sandbox (--network none)&quot;]
+  SB --&gt; T{&quot;pytest pass?&quot;}
+  T --&gt;|yes| OUT[&quot;Verified code artifact&quot;]
+  T --&gt;|no| REP[&quot;One repair iteration&quot;]
+  REP --&gt; SB</pre>
+<div class="note">source file: <code>diagrams/10-8-3-code-lane-qwen2-5-coder-7b.mmd</code></div>
+</div>
+<div class="card">
+<h2>11 &middot; 8.4 Vision lane — `qwen3-vl-4b-instruct`</h2>
+<pre class="mermaid">flowchart LR
+  IN[&quot;Scanned page / P&amp;ID / handwriting / photo&quot;] --&gt; RAST[&quot;PyMuPDF page raster + deskew/enhance&quot;]
+  RAST --&gt; M[&quot;Qwen3-VL-4B-Instruct (256K ctx)&quot;]
+  M --&gt; FIND[&quot;Structured findings (per-field confidence, severity, page)&quot;]
+  FIND --&gt; LOW{&quot;confidence &lt; 0.6?&quot;}
+  LOW --&gt;|yes| IL[&quot;[ILLEGIBLE] token (never guess)&quot;]
+  LOW --&gt;|no| OUT[&quot;Findings with [source p#]&quot;]</pre>
+<pre class="src" id="src11">flowchart LR
+  IN[&quot;Scanned page / P&amp;ID / handwriting / photo&quot;] --&gt; RAST[&quot;PyMuPDF page raster + deskew/enhance&quot;]
+  RAST --&gt; M[&quot;Qwen3-VL-4B-Instruct (256K ctx)&quot;]
+  M --&gt; FIND[&quot;Structured findings (per-field confidence, severity, page)&quot;]
+  FIND --&gt; LOW{&quot;confidence &lt; 0.6?&quot;}
+  LOW --&gt;|yes| IL[&quot;[ILLEGIBLE] token (never guess)&quot;]
+  LOW --&gt;|no| OUT[&quot;Findings with [source p#]&quot;]</pre>
+<div class="note">source file: <code>diagrams/11-8-4-vision-lane-qwen3-vl-4b-instruct.mmd</code></div>
+</div>
+<div class="card">
+<h2>12 &middot; 8.5 OCR-specialist lane — `PaddleOCR-VL-1.6` (0.9B)</h2>
+<pre class="mermaid">flowchart LR
+  IN[&quot;Scanned PDF (printed+handwriting+tables+formulas)&quot;] --&gt; M[&quot;PaddleOCR-VL-1.6 (CPU or small GPU)&quot;]
+  M --&gt; TXT[&quot;Text + layout + tables&quot;]
+  TXT --&gt; X{&quot;Confidence/layout ok?&quot;}
+  X --&gt;|no| FB[&quot;Fallback: Qwen3-VL-4B as sole OCR&quot;]
+  X --&gt;|yes| OUT[&quot;Merged structured findings with page numbers&quot;]
+  M -.risk.-&gt; RISK[&quot;CPU/llama.cpp speed UNVALIDATED - validate before T0 depends on it&quot;]</pre>
+<pre class="src" id="src12">flowchart LR
+  IN[&quot;Scanned PDF (printed+handwriting+tables+formulas)&quot;] --&gt; M[&quot;PaddleOCR-VL-1.6 (CPU or small GPU)&quot;]
+  M --&gt; TXT[&quot;Text + layout + tables&quot;]
+  TXT --&gt; X{&quot;Confidence/layout ok?&quot;}
+  X --&gt;|no| FB[&quot;Fallback: Qwen3-VL-4B as sole OCR&quot;]
+  X --&gt;|yes| OUT[&quot;Merged structured findings with page numbers&quot;]
+  M -.risk.-&gt; RISK[&quot;CPU/llama.cpp speed UNVALIDATED - validate before T0 depends on it&quot;]</pre>
+<div class="note">source file: <code>diagrams/12-8-5-ocr-specialist-lane-paddleocr-vl-1-6-0-9b.mmd</code></div>
+</div>
+<div class="card">
+<h2>13 &middot; 8.6 Embeddings lane — `qwen3-embedding:0.6b` (CPU)</h2>
+<pre class="mermaid">flowchart LR
+  DOC[&quot;KB documents&quot;] --&gt; CH[&quot;Structure/table/page-aware chunking&quot;]
+  CH --&gt; E[&quot;Qwen3-Embedding-0.6B on CPU (never fights chat model for VRAM)&quot;]
+  E --&gt; IDX[&quot;Local vector index (Qdrant/LanceDB)&quot;]
+  Q[&quot;Query&quot;] --&gt; E2[&quot;Embed on CPU&quot;] --&gt; RET[&quot;Hybrid BM25 + dense + rerank -&gt; [source, page]&quot;]</pre>
+<pre class="src" id="src13">flowchart LR
+  DOC[&quot;KB documents&quot;] --&gt; CH[&quot;Structure/table/page-aware chunking&quot;]
+  CH --&gt; E[&quot;Qwen3-Embedding-0.6B on CPU (never fights chat model for VRAM)&quot;]
+  E --&gt; IDX[&quot;Local vector index (Qdrant/LanceDB)&quot;]
+  Q[&quot;Query&quot;] --&gt; E2[&quot;Embed on CPU&quot;] --&gt; RET[&quot;Hybrid BM25 + dense + rerank -&gt; [source, page]&quot;]</pre>
+<div class="note">source file: <code>diagrams/13-8-6-embeddings-lane-qwen3-embedding-0-6b-cpu.mmd</code></div>
+</div>
+<div class="card">
+<h2>14 &middot; 8.7 Async / heavy lane (roadmap, never in the 7-minute demo)</h2>
+<pre class="mermaid">flowchart LR
+  JOB[&quot;Overnight batch: board decks, bulk scans&quot;] --&gt; Q[&quot;Job queue (resumable, progress UI)&quot;]
+  Q --&gt; ST[&quot;colibri/Edge0 streaming MoE from NAS (744B-2.8T) OR Sarvam-30B/105B&quot;]
+  ST --&gt; OUT[&quot;Bulk deliverables next morning&quot;]
+  OUT --&gt; NOTE[&quot;Labelled ASYNC - not claimed as interactive&quot;]</pre>
+<pre class="src" id="src14">flowchart LR
+  JOB[&quot;Overnight batch: board decks, bulk scans&quot;] --&gt; Q[&quot;Job queue (resumable, progress UI)&quot;]
+  Q --&gt; ST[&quot;colibri/Edge0 streaming MoE from NAS (744B-2.8T) OR Sarvam-30B/105B&quot;]
+  ST --&gt; OUT[&quot;Bulk deliverables next morning&quot;]
+  OUT --&gt; NOTE[&quot;Labelled ASYNC - not claimed as interactive&quot;]</pre>
+<div class="note">source file: <code>diagrams/14-8-7-async-heavy-lane-roadmap-never-in-the-7-minute-demo.mmd</code></div>
+</div>
+<div class="card">
+<h2>15 &middot; 9. Task board flow</h2>
+<pre class="mermaid">stateDiagram-v2
+  [*] --&gt; queued: task_created (assignee, role, inputs, due)
+  queued --&gt; in_progress: Run now (active role)
+  in_progress --&gt; waiting_on_you: plan approval | sign-off | ILLEGIBLE adjudication
+  waiting_on_you --&gt; in_progress: resolved
+  in_progress --&gt; done: artifact + sha256 + audit_ref attached
+  in_progress --&gt; failed: stop condition / error
+  failed --&gt; queued: reopen</pre>
+<pre class="src" id="src15">stateDiagram-v2
+  [*] --&gt; queued: task_created (assignee, role, inputs, due)
+  queued --&gt; in_progress: Run now (active role)
+  in_progress --&gt; waiting_on_you: plan approval | sign-off | ILLEGIBLE adjudication
+  waiting_on_you --&gt; in_progress: resolved
+  in_progress --&gt; done: artifact + sha256 + audit_ref attached
+  in_progress --&gt; failed: stop condition / error
+  failed --&gt; queued: reopen</pre>
+<div class="note">source file: <code>diagrams/15-9-task-board-flow.mmd</code></div>
+</div>
+<div class="card">
+<h2>16 &middot; 10. First-run onboarding &amp; provisioning flow</h2>
+<pre class="mermaid">flowchart TD
+  BOOT[&quot;Boot: services + header checks&quot;] --&gt; SEAL{&quot;Sealed config found?&quot;}
+  SEAL --&gt;|no| W1[&quot;Wizard: 1 Admin &gt; 2 Machine profile &gt; 3 Usage mode &gt; 4 Knowledge sources &gt; 5 Models &gt; 6 Guardrails &gt; 7 Seal&quot;]
+  SEAL --&gt;|yes| LOAD
+  W1 --&gt; LOAD[&quot;Loading: each line resolves to a REAL result (failures amber/red, name the fix)&quot;]
+  LOAD --&gt; PROV{&quot;Model provisioning probe order&quot;}
+  PROV --&gt; P1[&quot;1 staged locally&quot;]
+  P1 --&gt;|hit| READY
+  P1 --&gt;|miss| P2[&quot;2 offline SSD bundle (checksums)&quot;]
+  P2 --&gt;|hit| READY
+  P2 --&gt;|miss| P3[&quot;3 internet + admin policy allows -&gt; pull&quot;]
+  P3 --&gt;|hit| READY
+  P3 --&gt;|miss| P4[&quot;4 clear error naming the missing file (never a crash)&quot;]
+  P4 --&gt; READY[&quot;Landing = your workstation (role home + task board)&quot;]
+  READY --&gt; NEVER[&quot;Wizard re-openable as Settings &gt; Setup (admin)&quot;]</pre>
+<pre class="src" id="src16">flowchart TD
+  BOOT[&quot;Boot: services + header checks&quot;] --&gt; SEAL{&quot;Sealed config found?&quot;}
+  SEAL --&gt;|no| W1[&quot;Wizard: 1 Admin &gt; 2 Machine profile &gt; 3 Usage mode &gt; 4 Knowledge sources &gt; 5 Models &gt; 6 Guardrails &gt; 7 Seal&quot;]
+  SEAL --&gt;|yes| LOAD
+  W1 --&gt; LOAD[&quot;Loading: each line resolves to a REAL result (failures amber/red, name the fix)&quot;]
+  LOAD --&gt; PROV{&quot;Model provisioning probe order&quot;}
+  PROV --&gt; P1[&quot;1 staged locally&quot;]
+  P1 --&gt;|hit| READY
+  P1 --&gt;|miss| P2[&quot;2 offline SSD bundle (checksums)&quot;]
+  P2 --&gt;|hit| READY
+  P2 --&gt;|miss| P3[&quot;3 internet + admin policy allows -&gt; pull&quot;]
+  P3 --&gt;|hit| READY
+  P3 --&gt;|miss| P4[&quot;4 clear error naming the missing file (never a crash)&quot;]
+  P4 --&gt; READY[&quot;Landing = your workstation (role home + task board)&quot;]
+  READY --&gt; NEVER[&quot;Wizard re-openable as Settings &gt; Setup (admin)&quot;]</pre>
+<div class="note">source file: <code>diagrams/16-10-first-run-onboarding-provisioning-flow.mmd</code></div>
+</div>
+
+</div>
+<footer>Generated from domination/architecture/00-architecture-and-process-flows.md. Source files in domination/architecture/diagrams/. Diagram style preset: 04 Fathom Information Design (grey/navy, evidence-first).</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+(function(){
+  function showSource(){document.querySelectorAll('pre.mermaid').forEach(function(el){
+    var box=document.createElement('pre');box.className='src';box.style.display='block';box.textContent=el.textContent;
+    el.style.display='none';el.parentNode.insertBefore(box,el);});}
+  try{
+    if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'loose',
+      themeVariables:{fontFamily:'Segoe UI, Roboto, sans-serif',primaryColor:'#eef2f7',primaryBorderColor:'#12233f',lineColor:'#5b6675'}});}
+    else{showSource();}
+  }catch(e){showSource();}
+  setTimeout(function(){var n=document.querySelectorAll('svg').length; if(n===0){showSource();}},3500);
+})();
+</script>
+</body></html>

@@ -1,0 +1,37 @@
+# PS 26117 · role bundle — DATA, NOT CODE.
+role: internal-tools-engineer
+version: 1.0.0
+status: seed
+owner: Engineer, IT / Automation (with the requesting department)   # replace at install
+description: >
+  Build and verify internal tools: data analysis on plant logs, engineering
+  calculations with steps shown, scripts for recurring jobs. Every piece of
+  generated code runs in the sandbox with its own tests before it is handed
+  over. Use for code, spreadsheets and calculations — not for note drafting.
+ps_criteria_proven:
+  - coding task run and VERIFIED in a sandbox
+  - "calculations with steps shown"
+  - model auto-selection (coding lane vs reasoning lane)
+  - tools: file read/write, sandboxed execution, spreadsheet work
+
+reads:   [standards/**, tools/internal/**, uploads/**, workspace/**, outputs/**, SOP/MECH/**]
+denied:  [corr/**, finance/**]
+
+tools_allowed: [read_file, write_file, list_files, exec_sandbox, run_tests, kb_search, gen_excel, gen_ppt]
+tools_denied:  [gen_approval_note, ocr_vision, any_outbound]
+
+models:
+  prefer:   [code]
+  fallback: [reasoning, general, fast]
+  forbid:   [tiny]
+
+citations:        optional     # code cites the standard it implements when one applies
+refusal_policy:   strict       # unclear requirement -> ask, never invent plant data
+honesty:          never_guess, show_assumptions
+output_template:  templates/calc_sheet.xlsx     # code deliverables: plain files in outputs/
+escalation:       human_sign_required_before_send     # nothing runs outside the sandbox
+autonomy:         L1
+
+loop_budget:      {steps: 18, tool_calls: 24, wall_clock_s: 600}
+verifier:         [tests_present, tests_pass, no_network_in_code, assumptions_listed]
+evals:            evals/internal-tools-engineer.jsonl

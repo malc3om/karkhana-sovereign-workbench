@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> queued: task_created (assignee, role, inputs, due)
+  queued --> in_progress: Run now (active role)
+  in_progress --> waiting_on_you: plan approval | sign-off | ILLEGIBLE adjudication
+  waiting_on_you --> in_progress: resolved
+  in_progress --> done: artifact + sha256 + audit_ref attached
+  in_progress --> failed: stop condition / error
+  failed --> queued: reopen

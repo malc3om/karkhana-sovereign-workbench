@@ -1,0 +1,16 @@
+Criterion,TechByte_1,CoreOne_2,REFINE_3,Dravix_4,SAGE_5,AIDUO_6,AIRGAP_7,KRYPTO_8,Sovara_9,Raptor_10,INFINOVA_11,US_KARKHANA
+E1_local_deployment,LIVE@127.0.0.1:8000,LIVE@localhost:3000,LIVE@Fedora/Podman,LIVE@local-GPU,ABSENT,CLAIMED@slide,LIVE@localhost:4180,LIVE@localhost:5173,CLAIMED@slide,LIVE@localhost:1000,LIVE@localhost:3000,LIVE@single-workstation(design)
+E2_auto_model_selection,CLAIMED@static-tabs,ABSENT@single-8B,CLAIMED@rule-engines,LIVE@02:03-coder+vision,ABSENT,CLAIMED@flowchart,CLAIMED@dual-engine-label,LIVE@03:24-router-panel,CLAIMED@slide,CLAIMED@slide,LIVE@01:28-compiler-DSL,LIVE@5-lane-router(design)
+E3_scan_to_file,ABSENT@chat-text,CLAIMED@md-only,CLAIMED@sql-db,LIVE@02:01-docx+xlsx,ABSENT,CLAIMED@slide,ABSENT@dashboard-text,LIVE@02:27-docx+xlsx-opened,CLAIMED@slide,CLAIMED@06:58-manual-export,CLAIMED@json-state-only,LIVE@docx+xlsx+pptx(design)
+E4_sandboxed_code,ABSENT,ABSENT@fake-badge,ABSENT,LIVE@02:18-python-REPL,ABSENT,CLAIMED@slide,ABSENT,CLAIMED@coder-in-registry,CLAIMED@slide,ABSENT,ABSENT,LIVE@python-REPL+tests(design)
+E5_multimodal,CLAIMED@tab-only,ABSENT@text-only,LIVE@06:27-receipts+OCR,CLAIMED@llama-vision,ABSENT,CLAIMED@slide,CLAIMED@voiceover,ABSENT@text-only,LIVE@02:55-OCR+VLM-96.8pct,CLAIMED@slide,LIVE@00:31-qwen3-vl,LIVE@OCR+VLM-cascade(design)
+E6_zero_egress_proof,CLAIMED@03:25-wifi-on,CLAIMED@static-chips,LIVE@00:03-wifi-off+sockets,CLAIMED@02:18-UI-monitor,ABSENT,CLAIMED@slide,CLAIMED@static-badge,CLAIMED@UI-0-conn,CLAIMED@slide,CLAIMED@UI-counter,CLAIMED@01:11-ollama-ps+gateway-label,LIVE@kernel-monitor+firewall-LOG(design)
+zero_egress_class,ASSERTED,ASSERTED,PROVEN,ASSERTED_UI_STRONG,NONE,ASSERTED,ASSERTED,ASSERTED_UI,ASSERTED,ASSERTED_UI,ASSERTED,PENDING_PROOF
+model_selection_real_router,static,hardcoded,rule_based,real_router,absent,absent,dual_label,real_router,absent,static,compiler_router,real_router_5lane
+file_deliverables_native,chat_only,md_only,sql_db,docx_xlsx,none,none,none,docx_xlsx,none,docx,none_json,docx_xlsx_pptx
+hash_chained_audit,mysql_table,empty,console_logs,event_log,none,none,sha256_tamper_demo,hash_chain_log,none,absent,immutable_ledger,merkle_chain_verify
+role_foundry,absent,absent,absent,absent,absent,absent,absent,absent,absent,absent,oneoff_dag_compiler,designed_not_built
+honesty_engineering,refusal,citations,manual_pause,formula_verify,none,none,calibrated_refusal,grounded_refusal,none,absent,pre_run_sim,ILLEGIBLE_token_designed
+working_software,LIVE_CODE,PARTIAL,LIVE_CLI,LIVE_PROTOTYPE,MOCKUP_ONLY,SLIDES_ONLY,LIVE_CODE,LIVE_CODE,SLIDES_ONLY,LIVE_CODE,LIVE_CODE,PARTIAL_SPEC_not_runtime_verified
+ui_score_out_of_10,8.0,5.5,3.0,9.8,1.0,0.0,9.0,9.6,0.0,7.0,9.5,9.5_target
+threat_level,MEDIUM,LOW,HIGH,CRITICAL,NEGLIGIBLE,NEGLIGIBLE,HIGH,CRITICAL,NEGLIGIBLE,LOW_MEDIUM,CRITICAL,BENCHMARK

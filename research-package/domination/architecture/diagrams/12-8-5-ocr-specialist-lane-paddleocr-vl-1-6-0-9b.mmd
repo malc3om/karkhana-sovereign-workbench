@@ -1,0 +1,7 @@
+flowchart LR
+  IN["Scanned PDF (printed+handwriting+tables+formulas)"] --> M["PaddleOCR-VL-1.6 (CPU or small GPU)"]
+  M --> TXT["Text + layout + tables"]
+  TXT --> X{"Confidence/layout ok?"}
+  X -->|no| FB["Fallback: Qwen3-VL-4B as sole OCR"]
+  X -->|yes| OUT["Merged structured findings with page numbers"]
+  M -.risk.-> RISK["CPU/llama.cpp speed UNVALIDATED - validate before T0 depends on it"]

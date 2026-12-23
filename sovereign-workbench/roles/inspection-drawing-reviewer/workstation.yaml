@@ -1,0 +1,41 @@
+# Workstation half of the role bundle — PRESENTATION ONLY (cannot widen permissions).
+role: inspection-drawing-reviewer
+title: Inspection & Drawings
+subtitle: P&IDs, handwriting and photos — checked, flagged, never guessed
+persona: Inspector / Section Officer · Inspection
+icon: "▤"
+accent: "#d29922"
+
+quick_tasks:
+  - label: Review scan vs SOP/SAFE/011
+    prompt: >
+      Review this scanned inspection report against SOP/SAFE/011. List every
+      disagreement between stated findings and measured values with page refs.
+  - label: Read this P&ID
+    prompt: >
+      Read this drawing and list the tagged equipment, lines and any illegible
+      areas. Do not guess tag numbers.
+  - label: Handwritten notes
+    prompt: >
+      Extract the handwritten notes from this image. Mark anything unreadable
+      as ILLEGIBLE with the region and reason.
+
+uploads:
+  hint: Scanned reports, P&ID / drawing scans, handwriting photos, TIFFs
+  accept: [".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"]
+
+panels:
+  - router_decision
+  - sovereignty_witness
+  - my_tasks
+  - recent_artifacts
+
+artifacts: [xlsx, docx]
+todo:
+  default_view: my_tasks
+  can_assign: false
+  statuses_used: [queued, in_progress, waiting_on_you, done]
+
+plan_gate:
+  require_plan_approval: always
+  allow_step_editing: true

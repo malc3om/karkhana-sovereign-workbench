@@ -1,0 +1,24 @@
+# SIH 26117 · governed AI workbench (backend, UI, tests, and build inputs)
+.git
+.gitignore
+.agents
+.claude
+.hermes
+.tra
+.windsurf
+.zcode
+node_modules
+frontend/dist
+workspace
+logs
+bundle
+*.log
+*.pyc
+__pycache__
+ui/_archive*
+ui/_legacy*
+ui/js/data.js
+ui/js/vendor
+demo
+monitor
+*.md

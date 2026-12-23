@@ -1,0 +1,15 @@
+flowchart TD
+  BOOT["Boot: services + header checks"] --> SEAL{"Sealed config found?"}
+  SEAL -->|no| W1["Wizard: 1 Admin > 2 Machine profile > 3 Usage mode > 4 Knowledge sources > 5 Models > 6 Guardrails > 7 Seal"]
+  SEAL -->|yes| LOAD
+  W1 --> LOAD["Loading: each line resolves to a REAL result (failures amber/red, name the fix)"]
+  LOAD --> PROV{"Model provisioning probe order"}
+  PROV --> P1["1 staged locally"]
+  P1 -->|hit| READY
+  P1 -->|miss| P2["2 offline SSD bundle (checksums)"]
+  P2 -->|hit| READY
+  P2 -->|miss| P3["3 internet + admin policy allows -> pull"]
+  P3 -->|hit| READY
+  P3 -->|miss| P4["4 clear error naming the missing file (never a crash)"]
+  P4 --> READY["Landing = your workstation (role home + task board)"]
+  READY --> NEVER["Wizard re-openable as Settings > Setup (admin)"]

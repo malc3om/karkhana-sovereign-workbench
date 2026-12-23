@@ -1,0 +1,11 @@
+# Optional semantic routing lane. Not installed by the default requirements.
+# This is a separate file on purpose: `laya` pulls torch, and a CPU-only plant
+# must be able to install the base app without a multi-gigabyte ML stack.
+#
+#     pip install -r orchestrator/requirements-routing.txt
+#
+# Then set LAYA_ENABLED=auto (the shipped default) or =1. On an air-gapped
+# host, pre-stage the checkpoint into the local Hugging Face cache and set
+# HF_HOME + HF_HUB_OFFLINE=1 before the first classified prompt, otherwise the
+# first fetch fails and the engine stands down to the keyword classifier.
+laya>=0.1

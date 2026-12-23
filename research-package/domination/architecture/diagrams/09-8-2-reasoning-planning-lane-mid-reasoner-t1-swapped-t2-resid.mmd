@@ -1,0 +1,8 @@
+flowchart LR
+  IN["Multi-step objective needing planning/verification"] --> POL{"Role allowed a reasoning model?"}
+  POL -->|no| DOWN["Downgrade to fast lane (visible)"]
+  POL -->|yes| M["R1-Distill-14B / Gemma-4-26B-A4B (T2) / Qwen3.8-27B"]
+  M --> PLAN["Plan + verification reasoning"]
+  PLAN --> VER["Verifier gate"]
+  VER -->|fail| M
+  VER -->|pass| OUT["Grounded answer / artifact input"]

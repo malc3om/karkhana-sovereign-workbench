@@ -1,0 +1,5 @@
+flowchart LR
+  DOC["KB documents"] --> CH["Structure/table/page-aware chunking"]
+  CH --> E["Qwen3-Embedding-0.6B on CPU (never fights chat model for VRAM)"]
+  E --> IDX["Local vector index (Qdrant/LanceDB)"]
+  Q["Query"] --> E2["Embed on CPU"] --> RET["Hybrid BM25 + dense + rerank -> [source, page]"]

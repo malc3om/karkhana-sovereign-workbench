@@ -1,0 +1,145 @@
+Skip to workbench
+K
+KARKHANA
+Work
+History
+Files
+Tasks
+Roles
+Models
+Onboard
+Govern
+Audit
+API
+LOCAL
+DU
+Demo User
+Inspection & Drawings
+CONTEXT
+HISTORY
+2
+WORKSTATION PERSONA
+Inspection & Drawings
+Internal Tools & Data
+Approval Notes
+
+P&IDs, handwriting and photos — checked, flagged, never guessed
+
+GPU ONLY
+
+ATTACHED EVIDENCE
+IMAGE
+acceptance-01-setup.png
+128.8 KB · localcounting at run
+RUN DETAIL
+ROUTE
+TOOLS
+STEPS
+
+NEW TASK · ACTIVE WORKSTATION
+
+Inspection & Drawings
+
+Inspector / Section Officer · Inspection
+
+PLAN APPROVAL REQUIRED
+
+Nothing has run yet.
+AWAITING DECISION
+
+role policy requires operator approval before execution
+
+PRE-FLIGHT CHECK
+
+PLAN FITS THIS ROLE'S BUDGET AND TOOL GRANTS
+
+3 steps, about 1 tool calls, ~36s estimated — within budget.
+
+Verdict
+ok
+Steps
+3 of 12
+Tool steps
+1
+Estimate
+36s
+
+Unticking a step removes it from the run. The loop is a governed ReAct pass, so the model re-plans within the remaining steps — it does not execute what you removed.
+
+Task class
+vision_doc
+Model
+qwen3-vl:4b-instruct
+Budget
+12 steps · 18 tools · 540s
+Step editing
+allowed by policy
+
+Step budget: role bundle default. This is the role bundle's own limit.
+
+STEPS FOR THIS RUN
+Empty keeps the 12 shown above. The server clamps this to the role ceiling of 12.
+Optional note for the audit trail 
+Deny plan
+Approve and run
+
+Approving starts the governed loop with the budget above. Denying executes nothing and is recorded.
+
+INSPECTION & DRAWINGS
+AUTOMATIC MODEL
+1 ATTACHMENT
+IMAGE
+acceptance-01-setup.png
+128.8 KB · localcounting at run
+Task for the local agent
+1 ATTACHED
+Save deliverables to
+workspace/outputs
++
+STEPS
+role recommends 12
+The model receives only role-allowed tools and scoped files.
+Running…
+Ctrl ↵
+RUN INSPECTOR
+MODEL
+AUTOMATIC
+MODEL FOR THIS RUN
+Auto · router decides and explains
+qwen3:4b-instruct
+qwen3:4b · retired
+qwen3:8b
+qwen3:14b
+qwen2.5-coder:7b
+qwen3-vl:4b-instruct
+qwen3-vl:8b
+paddleocr-vl:0.9b · pending
+qwen3-embedding:0.6b
+phi4-mini-instruct:3.8b · pending
+
+GPU ONLY
+
+ROUTING CONFIDENCE
+HIGH
+Indicative
+100%
+EVIDENCE
+NOT ASSESSED
+POLICY
+L1
+Tools
+6 allowed · 6 denied
+BUDGET
+IDLE
+This run
+12 steps · 18 tools · 540s
+HOST CONTROLS
+CHECK
+Sandbox
+FAILED
+Egress
+UNVERIFIED HERE
+Review on Govern
+Waiting for a plan decision.
+Plan ready for your decision.
+Staging acceptance-01-setup.png…

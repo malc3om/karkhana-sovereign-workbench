@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph T1["T1 - Single workstation GPU 6-8GB (THE DEMO TIER)"]
+    CP["Control plane: Router . Agent loop . Tool registry . Role compiler<br/>Sandbox . Memory . Audit chain . Egress witness"]
+    FL["Fast lane: qwen3:4b-instruct (resident)"]
+    CD["Code lane: qwen2.5-coder:7b (swap)"]
+    VL["Vision lane: qwen3-vl-4b-instruct (swap)"]
+    OCR["OCR lane: PaddleOCR-VL-1.6 (CPU)"]
+    EMB["Embeddings: qwen3-embedding:0.6b (CPU)"]
+  end
+  subgraph T0["T0 - CPU-only fallback"]
+    F0["phi-4-mini / qwen3:1.7b  (degraded-mode banner)"]
+  end
+  subgraph T2["T2 - single on-prem server 24GB (shipped config)"]
+    R2["mid reasoner resident + vision + embeddings + async heavy lane"]
+  end
+  subgraph T3["T3 - MRPL production pool (roadmap)"]
+    R3["GPU pool + NAS + streamed frontier MoE"]
+  end
+  CP --> FL & CD & VL & OCR & EMB
+  T1 -.same codebase.- T0
+  T1 -.config only.- T2
+  T2 -.config only.- T3

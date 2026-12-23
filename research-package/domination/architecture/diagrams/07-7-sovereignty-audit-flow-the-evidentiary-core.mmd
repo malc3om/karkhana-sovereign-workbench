@@ -1,0 +1,13 @@
+flowchart TD
+  subgraph Layers["Defence in depth"]
+    L1["Topology: Docker internal:true; only loopback edge proxy published"]
+    L2["Firewall: default-deny + LOG (greppable marker) + dmesg witness"]
+    L3["Per-process witness: Falco eBPF (or Zeek conn.log) -> /ws/radar"]
+    L4["Hash-chained audit: prev_hash + hash (SHA-256 canonical)"]
+  end
+  D["Deliberate egress attempt (button)"] --> L2 --> L3 --> RED["RED per-process event on radar + audit record"]
+  T["One audit line edited"] --> V["GET /api/audit/verify re-walks chain"]
+  V -->|mismatch| R["Verify = RED"]
+  V -->|restore| G["Verify = GREEN"]
+  G --> CERT["Export integrity certificate"]
+  DEV["Dev host (no enforcement)"] --> HON["Badge: DEV - enforcement off (never fake green)"]
